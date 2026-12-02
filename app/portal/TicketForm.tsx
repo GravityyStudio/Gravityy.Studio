@@ -51,7 +51,7 @@ export default function TicketForm({ kind, services = [] }: { kind: "support" | 
         <Button type="submit" variant="accent" disabled={pending}>
           {pending ? "Sending…" : request ? "Submit request" : "Open ticket"}
         </Button>
-        <p role="status" className={`text-sm ${state.error ? "text-danger" : "text-accent"}`}>
+        <p role="status" className={`text-sm ${state.error ? "text-danger" : "text-success"}`}>
           {state.error ?? (state.ok ? (request ? "Request sent. We'll reply here with a plan and estimate." : "Ticket opened. We'll reply here.") : "")}
         </p>
       </div>

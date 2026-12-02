@@ -47,10 +47,10 @@ export default async function OutreachPage({ searchParams }: { searchParams: Pro
         <h2 className="text-2xl font-medium tracking-[-0.03em]">Outreach & automation</h2>
         <p className="mt-2 max-w-[680px] text-[15px] leading-relaxed text-muted">
           n8n prepares drafts; nothing is sent automatically. Approve a draft, then press Send. Sending is{" "}
-          <strong className={sending ? "text-accent" : "text-fg"}>{sending ? "enabled" : "disabled"}</strong>
+          <strong className={sending ? "text-success" : "text-fg"}>{sending ? "enabled" : "disabled"}</strong>
           {sending ? "." : " (set OUTREACH_SENDING_ENABLED=true on the server, plus the Gmail node in n8n, to enable)."}
         </p>
-        {sp.ok && <p role="status" className="mt-4 rounded-2xl border border-line p-4 text-sm text-accent">{sp.ok}</p>}
+        {sp.ok && <p role="status" className="mt-4 rounded-2xl border border-line p-4 text-sm text-success">{sp.ok}</p>}
         {sp.error && <p role="alert" className="mt-4 rounded-2xl border border-danger/40 p-4 text-sm text-danger">{sp.error}</p>}
       </div>
 

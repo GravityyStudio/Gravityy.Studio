@@ -18,7 +18,7 @@ function Tile({ icon, label, href, link, children, delay }: { icon: ReactNode; l
         {label}
       </p>
       <div className="flex-1">{children}</div>
-      <Link href={href} className="inline-flex min-h-[40px] w-fit items-center gap-1 text-sm font-medium hover:text-accent">
+      <Link href={href} className="inline-flex min-h-[40px] w-fit items-center gap-1 text-sm font-medium hover:text-fg">
         {link} <ArrowUpRight size={14} aria-hidden="true" />
       </Link>
     </section>
@@ -51,7 +51,7 @@ export default async function PortalOverview({ searchParams }: { searchParams: P
     <div className="flex flex-col gap-12">
       {sp.paid && (
         <p role="status" className="rise flex items-center gap-3 rounded-2xl border border-accent/40 bg-hi p-4 text-sm">
-          <CircleCheck size={18} className="shrink-0 text-accent" aria-hidden="true" />
+          <CircleCheck size={18} className="shrink-0 text-success" aria-hidden="true" />
           Payment received. Your invoice appears under Invoices as soon as the payment provider confirms it (usually a few seconds).
         </p>
       )}
@@ -109,7 +109,7 @@ export default async function PortalOverview({ searchParams }: { searchParams: P
             <li key={href} className="rise" style={{ animationDelay: `${280 + i * 50}ms` }}>
               <Link href={href} className="card card-lift spotlight group relative flex min-h-[88px] items-center justify-between gap-3 overflow-hidden p-5">
                 <span className="flex items-center gap-3 font-medium">
-                  <Icon size={18} aria-hidden="true" className="text-accent" />
+                  <Icon size={18} aria-hidden="true" className="text-success" />
                   {label}
                 </span>
                 <ArrowUpRight size={16} aria-hidden="true" className="text-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

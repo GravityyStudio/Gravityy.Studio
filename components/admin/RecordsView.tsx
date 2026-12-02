@@ -32,7 +32,7 @@ export default function RecordsView({ kind, rows, options, defaults = {} }: { ki
               </td>
             ))}
             <td className="px-5 py-3 text-right">
-              <button onClick={() => setOpen(row)} className="inline-flex min-h-[40px] items-center rounded-full px-3 font-medium transition-colors hover:text-accent">
+              <button onClick={() => setOpen(row)} className="inline-flex min-h-[40px] items-center rounded-full px-3 font-medium transition-colors hover:text-fg">
                 Edit
               </button>
             </td>

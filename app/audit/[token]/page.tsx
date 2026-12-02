@@ -25,7 +25,7 @@ const VITALS = [
   ["speedIndex", "Speed Index"],
 ] as const;
 // Lighthouse's own bands: 90+ good, 50–89 needs work, below 50 poor.
-const band = (s: number | null) => (s === null ? "text-muted" : s >= 90 ? "text-accent" : s >= 50 ? "text-[#ffb547]" : "text-danger");
+const band = (s: number | null) => (s === null ? "text-muted" : s >= 90 ? "text-success" : s >= 50 ? "text-[#ffb547]" : "text-danger");
 const SEVERITY_ORDER = { high: 0, medium: 1, low: 2 } as const;
 
 export default async function AuditReport({ params }: { params: Params }) {

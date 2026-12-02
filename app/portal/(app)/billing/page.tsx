@@ -32,7 +32,7 @@ export default async function PortalBilling() {
               <li key={s.id} className="card flex flex-col gap-2 p-6">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-lg font-medium">{plans?.find((p) => p.id === s.plan_id)?.name ?? "Retainer"}</h3>
-                  <span className={`${badge} ${s.status === "active" ? "border-accent/50 text-accent" : ""}`}>{human(s.status)}</span>
+                  <span className={`${badge} ${s.status === "active" ? "border-accent/50 text-success" : ""}`}>{human(s.status)}</span>
                 </div>
                 <p className="text-3xl font-medium tracking-[-0.03em] tabular-nums">
                   {formatMinor(s.amount_minor, s.currency)}

@@ -87,7 +87,7 @@ export default function DiscoveryDashboard({ prospects, analyses, filters, error
             {prospects.map((p) => (
               <tr key={p.id} className="cursor-pointer transition-colors hover:bg-raised/60" onClick={() => setOpenId(p.id)}>
                 <td className="px-4 py-3">
-                  <button type="button" onClick={(e) => (e.stopPropagation(), setOpenId(p.id))} className="text-left font-medium hover:text-accent">{p.name}</button>
+                  <button type="button" onClick={(e) => (e.stopPropagation(), setOpenId(p.id))} className="text-left font-medium hover:text-fg">{p.name}</button>
                   <span className="block text-[13px] text-muted">{p.domain ?? "No website"}</span>
                 </td>
                 <td className="px-4 py-3 text-muted">{[p.industry, p.category].filter(Boolean).join(" · ") || "—"}</td>

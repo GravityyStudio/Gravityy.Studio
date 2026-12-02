@@ -2,16 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ---------- Tokens ---------- */
-/* All colour, type, radius and motion values live in app/tokens.css (imported first by app/layout.tsx). */
+/* All colour, type, space, radius and motion values live in app/tokens.css (imported first by app/layout.tsx). */
 
 @layer base {
   html {
-    background: rgb(var(--bg));
+    background: rgb(var(--surface-base));
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
   }
-  /* body stays transparent: html paints the page colour, so the fixed glow layer (z -10) can show through. */
   body {
     @apply font-sans text-fg antialiased;
     font-size: var(--font-size-base);
@@ -19,13 +17,14 @@
     overflow-x: clip;
   }
   ::selection {
-    background: rgb(var(--accent));
-    color: rgb(var(--bg));
+    background: rgb(var(--action));
+    color: rgb(var(--text-on-dark));
   }
+  /* 2px focus ring, offset 3px, on every focusable element */
   :focus-visible {
-    outline: 2px solid rgb(var(--accent));
+    outline: 2px solid rgb(var(--focus-ring));
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: var(--r-chip);
   }
   h1,
   h2,
@@ -50,7 +49,7 @@
 
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-container px-6;
   }
   .section {
     @apply relative py-section;
@@ -60,34 +59,154 @@
     content-visibility: auto;
     contain-intrinsic-size: auto 1100px;
   }
-  /* Set briefly during in-page navigation so scroll targets are measured against real section heights. */
   .cv-off .cv,
   .cv-off [class*="content-visibility"] {
     content-visibility: visible !important;
   }
-  /* a surface one tone step above the ground; no outline */
   .card {
     @apply rounded-card bg-surface;
   }
   /* retired outline (surfaces separate by tone); kept so existing markup stays valid */
   .hairline {
   }
-  /* Display headlines (Funnel Sans 400, 56/56, -0.01em = -0.56px at 56px, white), from the type tokens. */
+  .glass {
+    background: rgb(var(--surface-raised));
+  }
+  /* Section headings: clamp(32px, 4vw, 56px), 700, -0.03em */
   .display {
     font-size: var(--display-size);
     font-weight: var(--display-weight);
     letter-spacing: var(--display-tracking);
     line-height: var(--display-leading);
-    color: rgb(var(--fg));
   }
-  /* formerly frosted glass: now a solid tone step */
-  .glass {
-    background: rgb(var(--surface));
+
+  /* ---- Buttons: default · hover · focus-visible · active · disabled · loading · error ----
+     [data-state] forces a state for the states page (/states). */
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm px-6 text-[16px] font-medium;
+    transition:
+      background-color var(--dur-1) var(--ease),
+      color var(--dur-1) var(--ease),
+      box-shadow var(--dur-1) var(--ease),
+      transform var(--dur-1) var(--ease),
+      opacity var(--dur-1) var(--ease);
+  }
+  .btn:active,
+  .btn[data-state="active"] {
+    transform: scale(0.98);
+  }
+  .btn:focus-visible,
+  .btn[data-state="focus"] {
+    outline: 2px solid rgb(var(--focus-ring));
+    outline-offset: 3px;
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"],
+  .btn[data-state="disabled"] {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .btn[aria-busy="true"],
+  .btn[data-state="loading"] {
+    cursor: progress;
+  }
+  /* error: a 2px red ring outside the button, darker red on light bands (.btn-dark) */
+  .btn[data-state="error"],
+  .btn[aria-invalid="true"] {
+    box-shadow: 0 0 0 2px rgb(var(--danger));
+  }
+  .btn-dark[data-state="error"],
+  .btn-dark[aria-invalid="true"] {
+    box-shadow: 0 0 0 2px rgb(var(--danger-light));
+  }
+  .btn-primary {
+    background: rgb(var(--action));
+    color: rgb(var(--text-on-dark));
+  }
+  .btn-primary:not(:disabled):hover,
+  .btn-primary[data-state="hover"],
+  .btn-primary:not(:disabled):active {
+    background: rgb(var(--action-hover));
+  }
+  .btn-ghost {
+    background: transparent;
+    color: rgb(var(--text-on-dark));
+  }
+  .btn-ghost:not(:disabled):hover,
+  .btn-ghost[data-state="hover"] {
+    background: rgb(var(--surface-raised));
+  }
+  /* white button on the blue CTA band */
+  .btn-white {
+    background: rgb(var(--text-on-dark));
+    color: rgb(var(--text-primary));
+  }
+  .btn-white:not(:disabled):hover,
+  .btn-white[data-state="hover"] {
+    background: rgb(var(--surface-muted));
+  }
+  .btn-white:focus-visible,
+  .btn-white[data-state="focus"] {
+    outline-color: rgb(var(--text-on-dark));
+  }
+  /* dark button on light bands */
+  .btn-dark {
+    background: rgb(var(--text-primary));
+    color: rgb(var(--text-on-dark));
+  }
+  .btn-dark:not(:disabled):hover,
+  .btn-dark[data-state="hover"] {
+    background: rgb(var(--text-secondary));
+  }
+  .btn-dark:focus-visible,
+  .btn-dark[data-state="focus"] {
+    outline-color: rgb(var(--action));
+  }
+
+  /* ---- Inputs: 48px, 8px radius, 1px border on dark, label always above ---- */
+  .input,
+  .field {
+    @apply min-h-[48px] w-full rounded-sm px-4 text-[16px] text-fg;
+    background: rgb(var(--surface-base));
+    border: 1px solid rgb(var(--input-line));
+    transition:
+      border-color var(--dur-1) var(--ease),
+      box-shadow var(--dur-1) var(--ease);
   }
   .field {
-    @apply min-h-[48px] w-full rounded-2xl border border-line-strong bg-bg px-4 py-3 text-base text-fg transition-colors focus:border-fg/50 aria-[invalid=true]:border-danger;
+    @apply py-3;
+  }
+  .input:hover,
+  .field:hover,
+  .input[data-state="hover"] {
+    border-color: rgb(var(--text-on-dark-muted));
+  }
+  .input:focus,
+  .field:focus,
+  .input[data-state="focus"] {
+    outline: none;
+    border-color: rgb(var(--focus-ring));
+    box-shadow: 0 0 0 1px rgb(var(--focus-ring));
+  }
+  .input[aria-invalid="true"],
+  .field[aria-invalid="true"],
+  .input[data-state="error"] {
+    border-color: rgb(var(--danger));
+  }
+  .input:disabled,
+  .field:disabled,
+  .input[data-state="disabled"] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* ---- Chips: 4px radius ---- */
+  .chip {
+    @apply inline-flex items-center rounded-chip bg-raised px-2.5 py-1 text-[14px] text-fg;
   }
 }
+
 /* Lenis */
 html.lenis,
 html.lenis body {
@@ -98,11 +217,6 @@ html.lenis body {
 }
 .lenis.lenis-stopped {
   overflow: hidden;
-}
-
-/* .glow retired (flat ground everywhere) */
-.glow {
-  background: none;
 }
 
 /* Printing an invoice: only the document. */
@@ -121,35 +235,34 @@ html.lenis body {
 
 /* App screens (portal / admin / checkout): soft rise-in; stagger with style={{ animationDelay }} */
 .rise {
-  animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rise 0.3s var(--ease) both;
 }
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(8px);
   }
 }
-
 /* App screens: children of .stagger rise one after another (rows of a table, items of a list); capped at ~12 steps. */
 .stagger > * {
-  animation: rise 0.5s var(--ease) both;
+  animation: rise 0.3s var(--ease) both;
 }
-.stagger > *:nth-child(2) { animation-delay: 40ms; }
-.stagger > *:nth-child(3) { animation-delay: 80ms; }
-.stagger > *:nth-child(4) { animation-delay: 120ms; }
-.stagger > *:nth-child(5) { animation-delay: 160ms; }
-.stagger > *:nth-child(6) { animation-delay: 200ms; }
-.stagger > *:nth-child(7) { animation-delay: 240ms; }
-.stagger > *:nth-child(8) { animation-delay: 280ms; }
-.stagger > *:nth-child(9) { animation-delay: 320ms; }
-.stagger > *:nth-child(10) { animation-delay: 360ms; }
-.stagger > *:nth-child(11) { animation-delay: 400ms; }
-.stagger > *:nth-child(n + 12) { animation-delay: 440ms; }
+.stagger > *:nth-child(2) { animation-delay: 30ms; }
+.stagger > *:nth-child(3) { animation-delay: 60ms; }
+.stagger > *:nth-child(4) { animation-delay: 90ms; }
+.stagger > *:nth-child(5) { animation-delay: 120ms; }
+.stagger > *:nth-child(6) { animation-delay: 150ms; }
+.stagger > *:nth-child(7) { animation-delay: 180ms; }
+.stagger > *:nth-child(8) { animation-delay: 210ms; }
+.stagger > *:nth-child(9) { animation-delay: 240ms; }
+.stagger > *:nth-child(10) { animation-delay: 270ms; }
+.stagger > *:nth-child(11) { animation-delay: 300ms; }
+.stagger > *:nth-child(n + 12) { animation-delay: 330ms; }
 
 /* Progress and pipeline bars grow from the left (transform only). */
 .bar-grow {
   transform-origin: left center;
-  animation: bar-grow 0.9s var(--ease) both;
+  animation: bar-grow 0.3s var(--ease) both;
 }
 @keyframes bar-grow {
   from {
@@ -157,131 +270,42 @@ html.lenis body {
   }
 }
 
-/* Cards that respond to the pointer (dashboards, links): lift + glow on hover, press-in on click. */
+/* Cards that respond to the pointer (dashboards, links): a small lift; press-in on click. */
 .card-lift {
-  transition:
-    transform var(--dur-4) var(--ease),
-    box-shadow var(--dur-4) var(--ease);
+  transition: transform var(--dur-1) var(--ease);
 }
 @media (hover: hover) {
   .card-lift:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
   }
 }
 .card-lift:active {
   transform: translateY(0) scale(0.99);
 }
-
-/* Small first-screen entrance (tagline, buttons). Never on LCP candidates: Chrome records LCP only after an element's
-   animation ends, even a transform-only one. */
-.home-rise {
-  animation: home-rise 1s var(--ease) 0.1s both;
-}
-@keyframes home-rise {
-  from {
-    transform: translateY(0.25em);
-  }
+/* retired pointer spotlight (kept as a no-op so dashboard markup stays valid) */
+.spotlight {
 }
 
 /* A changing figure settles in (the live price) */
 .step-swap {
-  animation: step-swap 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: step-swap 0.3s var(--ease) both;
 }
 @keyframes step-swap {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(8px);
   }
 }
 
-/* The navigation bar slides in once the app has mounted, only when JS + motion are on */
-@media (prefers-reduced-motion: no-preference) {
-  .js .nav-intro {
+/* The one orchestrated load: the hero's lines rise in once (transform + opacity), never on LCP-critical text. */
+.hero-in {
+  animation: hero-in 0.3s var(--ease) both;
+}
+@keyframes hero-in {
+  from {
     opacity: 0;
-    transform: translateY(-16px);
+    transform: translateY(12px);
   }
-  .js[data-ready] .nav-intro {
-    opacity: 1;
-    transform: none;
-    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-}
-
-/* Gentle float for node-network pills; each pill offsets its phase with --float-delay. Desktop motion users only. */
-@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
-  .float {
-    animation: float 6s var(--ease) var(--float-delay, 0s) infinite alternate;
-  }
-}
-/* UI mock panel: the lime outline steps from the first chip to the second (w-28 + gap-3) and back. */
-@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
-  .mock-cycle {
-    animation: mock-cycle 4.2s var(--ease) infinite;
-  }
-}
-@keyframes mock-cycle {
-  0%,
-  38% {
-    transform: none;
-  }
-  50%,
-  88% {
-    transform: translateX(calc(7rem + 0.75rem));
-  }
-  100% {
-    transform: none;
-  }
-}
-@keyframes float {
-  to {
-    transform: translateY(-8px);
-  }
-}
-
-/* Cursor spotlight for cards: a soft accent light follows the pointer (--mx/--my set by one listener in Providers). */
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--dur-4) ease;
-  background: rgb(var(--fg) / 0.04);
-}
-@media (hover: hover) {
-  .spotlight:hover::before {
-    opacity: 1;
-  }
-}
-
-/* Custom cursor: drawn only once the pointer has moved; hides the native one only where we draw our own */
-.cursor-layer {
-  opacity: 0;
-  transition: opacity var(--dur-1) ease;
-}
-html[data-cursor="on"] .cursor-layer {
-  opacity: 1;
-}
-html.has-cursor,
-html.has-cursor a,
-html.has-cursor button {
-  cursor: none;
-}
-
-/* Hero ball without three.js (phones, tablets): drops in, bounces twice with a squash, settles. Transform only. */
-.ball-drop {
-  transform-origin: 50% 100%;
-  animation: ball-drop 1.6s cubic-bezier(0.33, 0, 0.67, 1) 0.2s both;
-}
-@keyframes ball-drop {
-  0% { transform: translate(-50%, -260%); }
-  38% { transform: translate(-50%, 0) scale(1.14, 0.86); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-  58% { transform: translate(-50%, -42%) scale(0.97, 1.03); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.5); }
-  74% { transform: translate(-50%, 0) scale(1.07, 0.93); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-  86% { transform: translate(-50%, -12%); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.5); }
-  94% { transform: translate(-50%, 0) scale(1.03, 0.97); }
-  100% { transform: translate(-50%, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

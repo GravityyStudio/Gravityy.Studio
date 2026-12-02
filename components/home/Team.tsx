@@ -22,7 +22,7 @@ export default function Team({ limit = 0, empty }: { limit?: number; empty?: Rea
             The people who build it
           </h2>
           {limit > 0 && MEMBERS.length > limit && (
-            <Link href="/team" className="inline-flex min-h-[44px] items-center font-semibold underline decoration-fg/30 underline-offset-4 hover:decoration-accent">
+            <Link href="/team" className="inline-flex min-h-[44px] items-center font-semibold underline decoration-fg/30 underline-offset-4 hover:decoration-fg">
               Meet the team
             </Link>
           )}

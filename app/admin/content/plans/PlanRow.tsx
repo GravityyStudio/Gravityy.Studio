@@ -44,7 +44,7 @@ export default function PlanRow({ plan, delay }: { plan: Plan; delay: number }) 
           <Button type="submit" variant="ghost" disabled={pending}>
             {pending ? "Saving…" : "Save plan"}
           </Button>
-          <p role="status" className={`text-sm ${state.error ? "text-danger" : "text-accent"}`}>
+          <p role="status" className={`text-sm ${state.error ? "text-danger" : "text-success"}`}>
             {state.error ?? (state.ok ? "Saved." : "")}
           </p>
         </div>

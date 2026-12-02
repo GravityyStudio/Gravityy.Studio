@@ -35,7 +35,7 @@ export default async function CmsIndex() {
                 </span>
                 <span className="flex flex-wrap items-center gap-2 text-[13px] text-muted">
                   {e ? (
-                    <span className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.1em] ${e.published ? "border-accent/50 text-accent" : "border-line"}`}>
+                    <span className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.1em] ${e.published ? "border-accent/50 text-success" : "border-line"}`}>
                       {e.published ? "Published" : "Draft"}
                     </span>
                   ) : (

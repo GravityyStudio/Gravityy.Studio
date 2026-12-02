@@ -6,7 +6,7 @@ import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import { SERVICE_PHOTOS, pexelsImage } from "@/lib/pexels";
 import QuoteButton from "@/components/QuoteButton";
-import ProcessColumn from "@/components/home/ProcessColumn";
+import ProcessSteps from "@/components/home/ProcessSteps";
 import HomeServices from "@/components/home/HomeServices";
 import JsonLd from "@/components/JsonLd";
 import { fmtINR, fmtUSD, toUSD, type Scope } from "@/lib/pricing";
@@ -105,7 +105,7 @@ export default async function ServicePage({ params }: Params) {
             </dl>
             <div className="mt-2 flex flex-wrap items-center gap-3">
               <QuoteButton prefill={prefill} label="Talk to us first" />
-              <Link href="/pricing#configurator" className="group inline-flex min-h-[48px] items-center gap-2 px-2 text-[16px] font-medium underline decoration-fg/30 underline-offset-4 hover:decoration-accent">
+              <Link href="/pricing#configurator" className="group inline-flex min-h-[48px] items-center gap-2 px-2 text-[16px] font-medium underline decoration-fg/30 underline-offset-4 hover:decoration-fg">
                 Combine services <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
             </div>
@@ -143,7 +143,7 @@ export default async function ServicePage({ params }: Params) {
         </section>
       )}
 
-      <ProcessColumn />
+      <ProcessSteps />
       <WorkGrid id="recent" title="Recent work" limit={3} />
       <HomeServices
         id="more"

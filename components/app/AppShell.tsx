@@ -12,7 +12,7 @@ export default function AppShell({ eyebrow, title, email, role, tabs, aside, chi
     <main id="main" className="container-x min-h-[100svh] pb-section pt-[clamp(120px,14vw,160px)]">
       <header className="rise flex flex-col gap-6 border-b border-line pb-8 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">{eyebrow}</p>
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-success">{eyebrow}</p>
           <h1 className="mt-3 text-[clamp(36px,5vw,64px)] font-medium leading-none tracking-[-0.04em]">{title}</h1>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-sm">

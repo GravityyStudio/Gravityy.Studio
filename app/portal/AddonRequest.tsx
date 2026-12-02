@@ -11,7 +11,7 @@ export default function AddonRequest({ id, name }: { id: string; name: string })
       <Button type="submit" variant="ghost" disabled={pending || Boolean(state.ok)}>
         {state.ok ? "Requested" : pending ? "Sending…" : `Request ${name}`}
       </Button>
-      <p role="status" className={`text-[13px] ${state.error ? "text-danger" : "text-accent"}`}>
+      <p role="status" className={`text-[13px] ${state.error ? "text-danger" : "text-success"}`}>
         {state.error ?? (state.ok ? "Sent to Service requests." : "")}
       </p>
     </form>

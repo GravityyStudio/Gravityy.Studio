@@ -124,7 +124,7 @@ export default function WorkCard({ c, priority = false }: { c: Case; priority?: 
             </span>
           </span>
           {live && (
-            <a href={c.url} target="_blank" rel="noopener noreferrer" className="relative z-10 inline-flex min-h-[44px] items-center gap-1 text-[15px] text-muted underline decoration-fg/30 underline-offset-4 hover:text-fg hover:decoration-accent">
+            <a href={c.url} target="_blank" rel="noopener noreferrer" className="relative z-10 inline-flex min-h-[44px] items-center gap-1 text-[15px] text-muted underline decoration-fg/30 underline-offset-4 hover:text-fg hover:decoration-fg">
               Live site <ArrowUpRight size={14} aria-hidden="true" />
               <span className="sr-only"> (opens in a new tab)</span>
             </a>

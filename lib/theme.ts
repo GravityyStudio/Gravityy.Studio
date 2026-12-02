@@ -16,10 +16,10 @@ const num = (v: unknown, min: number, max: number, fallback: number) => (typeof 
  * CMS entry can't inject CSS. Selectors out-rank globals.css (`html:root` > `:root`) regardless of stylesheet order.
  */
 export function tokenCss(theme: Theme, t: Typography) {
-  const dark = rgb(theme.accentDark, "205 251 80");
+  const dark = rgb(theme.accentDark, "0 84 249");
   return [
     `html:root,html .theme-dark{--accent:${dark}}`,
-    `html:root{--radius-card:${num(theme.radius, 0, 48, 0)}px;--hero-max:${num(t.heroMax, 48, 220, 140)}px;--h2-max:${num(t.h2Max, 32, 120, 72)}px;` +
+    `html:root{--radius-card:${num(theme.radius, 0, 48, 24)}px;--hero-max:${num(t.heroMax, 48, 220, 140)}px;--h2-max:${num(t.h2Max, 32, 120, 72)}px;` +
       `--hero-weight:${Math.round(num(t.heroWeight, 100, 900, 600))};--h2-weight:${Math.round(num(t.h2Weight, 100, 900, 500))};--tracking:${num(t.tracking, -0.1, 0.1, -0.04)}em}`,
   ].join("");
 }

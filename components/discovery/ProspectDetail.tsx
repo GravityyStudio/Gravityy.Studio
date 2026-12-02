@@ -8,7 +8,7 @@ import { location, type AnalysisView, type ProspectView } from "./types";
 
 const chip = "inline-flex items-center whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.1em]";
 export function StatusChip({ value }: { value: string }) {
-  const tone = /approved|analyzed|in crm/.test(value) ? "border-accent/50 text-accent" : /rejected|failed|blocked/.test(value) ? "border-danger/40 text-danger" : "border-line text-muted";
+  const tone = /approved|analyzed|in crm/.test(value) ? "border-accent/50 text-success" : /rejected|failed|blocked/.test(value) ? "border-danger/40 text-danger" : "border-line text-muted";
   return <span className={`${chip} ${tone}`}>{value.replace(/_/g, " ")}</span>;
 }
 
@@ -116,7 +116,7 @@ export default function ProspectDetail({ p, analysis, threshold }: { p: Prospect
             </p>
             <FindingList items={confirmed} title="Confirmed" icon={CheckCircle2} hint="Seen directly in the page markup or an HTTP response." />
             <FindingList items={inferred} title="Needs checking" icon={HelpCircle} hint="Likely issues the markup alone can't prove (for example content added by JavaScript). Check before mentioning them to the prospect." />
-            {analysis.status === "ok" && !analysis.findings.length && <p className="text-sm text-accent">No visible issues found.</p>}
+            {analysis.status === "ok" && !analysis.findings.length && <p className="text-sm text-success">No visible issues found.</p>}
           </>
         )}
         <p className="text-[12px] text-muted">Respects robots.txt and stops at logins or access challenges. Optional AI summaries are off until a provider is approved.</p>
@@ -141,7 +141,7 @@ export default function ProspectDetail({ p, analysis, threshold }: { p: Prospect
         <button type="button" disabled={pending} onClick={() => confirm(`Delete ${p.name}? Its analyses are deleted too.`) && run(() => removeProspect(p.id))} className={`${btn} ml-auto text-danger hover:bg-danger/10`} aria-label={`Delete ${p.name}`}>
           <Trash2 size={16} aria-hidden="true" />
         </button>
-        <p role="status" className={`w-full text-sm ${state.error ? "text-danger" : "text-accent"}`}>{state.error ?? state.message}</p>
+        <p role="status" className={`w-full text-sm ${state.error ? "text-danger" : "text-success"}`}>{state.error ?? state.message}</p>
       </footer>
     </div>
   );

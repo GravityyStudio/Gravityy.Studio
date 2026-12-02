@@ -169,7 +169,7 @@ export default function HomePricing() {
               </Button>
               <Link
                 href="/pricing#configurator"
-                className="inline-flex min-h-[44px] items-center px-2 font-semibold underline decoration-fg/30 underline-offset-4 hover:decoration-accent"
+                className="inline-flex min-h-[44px] items-center px-2 font-semibold underline decoration-fg/30 underline-offset-4 hover:decoration-fg"
               >
                 Build a custom estimate
               </Link>

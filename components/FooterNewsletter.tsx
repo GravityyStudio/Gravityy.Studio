@@ -1,22 +1,22 @@
 "use client";
-import { ArrowRight } from "lucide-react";
 import { useFormSubmit } from "@/hooks/useFormSubmit";
+import Button from "./ui/Button";
 import Honeypot from "./ui/Honeypot";
 
-/** Compact footer signup: title, then a pill input with an inline round submit button. */
+/** Footer signup: a heading, a labelled email field and a "Subscribe" button; the result is announced politely. */
 export default function FooterNewsletter() {
   const { status, onSubmit, invalid } = useFormSubmit("/api/newsletter", "newsletterSchema");
 
   return (
-    <form onSubmit={onSubmit} noValidate aria-labelledby="news-h" className="relative flex w-full max-w-[420px] flex-col gap-3">
+    <form onSubmit={onSubmit} noValidate aria-labelledby="news-h" className="flex w-full max-w-[420px] flex-col gap-3">
       <Honeypot />
-      <h2 id="news-h" className="font-semibold text-fg">
+      <h2 id="news-h" className="text-[16px] font-medium text-fg">
         Growth notes, once a month
       </h2>
-      <div className="flex items-center gap-2 rounded-pill bg-surface py-1.5 pl-5 pr-1.5 transition-shadow focus-within:shadow-[inset_0_0_0_2px_rgb(var(--accent))]">
-        <label htmlFor="news-email" className="sr-only">
-          Email
-        </label>
+      <label htmlFor="news-email" className="text-[14px] text-muted">
+        Email
+      </label>
+      <div className="flex gap-2">
         <input
           id="news-email"
           type="email"
@@ -25,19 +25,14 @@ export default function FooterNewsletter() {
           placeholder="you@company.com"
           aria-invalid={invalid("email")}
           aria-describedby="news-status"
-          className="min-w-0 flex-1 bg-transparent text-[15px] text-fg outline-none focus-visible:outline-none"
+          className="input min-w-0 flex-1"
         />
-        <button
-          type="submit"
-          disabled={status.pending}
-          aria-label="Subscribe"
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent text-on-accent transition-transform duration-200 hover:scale-105 disabled:opacity-50 motion-reduce:hover:scale-100"
-        >
-          <ArrowRight size={18} aria-hidden="true" />
-        </button>
+        <Button type="submit" variant="accent" loading={status.pending} className="shrink-0">
+          {status.pending ? "Sending…" : "Subscribe"}
+        </Button>
       </div>
-      <p id="news-status" role="status" className={`min-h-5 text-[15px] ${status.ok ? "text-accent" : "text-danger"}`}>
-        {status.msg}
+      <p id="news-status" aria-live="polite" className={`min-h-5 text-[14px] ${status.ok ? "text-fg" : "text-danger"}`}>
+        {status.msg === "Sending…" ? "" : status.msg}
       </p>
     </form>
   );

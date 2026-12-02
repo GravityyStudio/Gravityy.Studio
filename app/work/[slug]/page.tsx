@@ -115,7 +115,7 @@ export default async function CaseStudy({ params }: { params: Params }) {
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
-          <Button href="#audit" variant="accent">
+          <Button href="/#audit" variant="accent">
             Get a free audit
           </Button>
         </div>

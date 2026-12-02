@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Roboto, Roboto_Flex } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import Providers from "@/components/Providers";
 import Navbar from "@/components/Navbar";
-import CustomCursor from "@/components/CustomCursor";
-import ScrollChoreo from "@/components/motion/ScrollChoreo";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { DESC, SITE, TITLE, siteLd } from "@/lib/seo";
@@ -15,16 +13,12 @@ import { ContentProvider } from "@/components/ContentProvider";
 import "./tokens.css";
 import "./globals.css";
 
-// The studio's own font files (app/fonts, SIL Open Font License): Funnel Sans variable (all weights, one file, ₹ included)
-// for all text, one family. next/font self-hosts it and builds a metric-matched fallback ("Funnel Sans Fallback").
-// The editorial theme sets no type in monospace, so app/fonts/JetBrainsMono is kept but not loaded.
-const funnel = localFont({
-  src: "./fonts/FunnelSans-VariableFont_wght.ttf",
-  weight: "300 800",
-  variable: "--font-sans",
-  display: "swap",
-  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
-});
+// Roboto for text and UI; Roboto Flex (variable, set at 800–900) only for the hero headline and footer wordmark.
+// next/font self-hosts both at build time (no request to Google from the browser) with metric-matched fallbacks.
+// Only the latin subset is preloaded; the other subsets (latin-ext carries the rupee sign) are still declared with
+// unicode-range and download on demand. The earlier brand files stay in app/fonts but are not loaded.
+const roboto = Roboto({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const robotoFlex = Roboto_Flex({ subsets: ["latin"], variable: "--font-display", display: "optional" }); // optional: never shifts the hero after load
 
 const GA = process.env.NEXT_PUBLIC_GA_ID;
 
@@ -44,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0A",
+  themeColor: "#000000",
   colorScheme: "dark",
 };
 
@@ -52,7 +46,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const content = await getContent();
   return (
-    <html lang="en-IN" className={funnel.variable} suppressHydrationWarning>
+    <html lang="en-IN" className={`${roboto.variable} ${robotoFlex.variable}`} suppressHydrationWarning>
       <head>
         {/* Before first paint: flag JS (hero intro pre-states) and apply the saved/OS theme, so neither flashes. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
@@ -68,8 +62,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Navbar />
           {children}
           <Footer />
-          <ScrollChoreo />
-          <CustomCursor />
         </Providers>
         </ContentProvider>
         <Analytics />
