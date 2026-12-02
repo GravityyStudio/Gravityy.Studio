@@ -51,7 +51,7 @@ export default function CmsEditor({ entryKey, initial, published, fromDb }: { en
         aria-invalid={Boolean(parseError)}
         className="field min-h-[60svh] resize-y font-mono text-[13px] leading-relaxed"
       />
-      <p role="status" className={`min-h-5 text-sm ${parseError || state.error ? "text-danger" : "text-accent"}`}>
+      <p role="status" className={`min-h-5 text-sm ${parseError || state.error ? "text-danger" : "text-success"}`}>
         {parseError ? `JSON: ${parseError}` : (state.error ?? (state.ok ? "Saved. The live site is updated." : ""))}
       </p>
     </form>

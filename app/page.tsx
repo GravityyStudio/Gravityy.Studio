@@ -1,11 +1,11 @@
 import { Suspense, type ReactNode } from "react";
 import HomeHero from "@/components/home/HomeHero";
-import WorkSeam from "@/components/home/WorkSeam";
-import ServicesIndex from "@/components/home/ServicesIndex";
-import ProcessColumn from "@/components/home/ProcessColumn";
-import PricingStatement from "@/components/home/PricingStatement";
+import RecentWork from "@/components/home/RecentWork";
+import ServicesBands from "@/components/home/ServicesBands";
+import ProcessSteps from "@/components/home/ProcessSteps";
+import PricingTiers from "@/components/home/PricingTiers";
 import HomeFaq from "@/components/home/HomeFaq";
-import ContactRows from "@/components/home/ContactRows";
+import CtaBand from "@/components/home/CtaBand";
 import JsonLd from "@/components/JsonLd";
 import { getContent } from "@/lib/content";
 import { faqLd } from "@/lib/seo";
@@ -14,20 +14,20 @@ import { faqLd } from "@/lib/seo";
 // interruptibly instead of in one long main-thread task.
 const Lazy = ({ children }: { children: ReactNode }) => <Suspense fallback={null}>{children}</Suspense>;
 
-// Home, in order: the name and the ball → selected work → what we do → how a project runs → the price → questions →
-// contact. The free audit form (the primary action) is in the footer (#audit) on every page.
+// Home, in order: hero with the free-audit form (#audit) → recent work → services (light band) → process → pricing
+// (light band) → FAQ → the blue call to action. The footer closes with the wordmark.
 export default async function Home() {
   const content = await getContent();
   return (
     <main id="main">
       <JsonLd data={faqLd(content)} />
       <HomeHero />
-      <Lazy><WorkSeam /></Lazy>
-      <Lazy><ServicesIndex /></Lazy>
-      <Lazy><ProcessColumn /></Lazy>
-      <Lazy><PricingStatement /></Lazy>
+      <Lazy><RecentWork /></Lazy>
+      <Lazy><ServicesBands /></Lazy>
+      <Lazy><ProcessSteps /></Lazy>
+      <Lazy><PricingTiers /></Lazy>
       <Lazy><HomeFaq /></Lazy>
-      <Lazy><ContactRows /></Lazy>
+      <Lazy><CtaBand /></Lazy>
     </main>
   );
 }

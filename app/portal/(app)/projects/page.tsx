@@ -41,7 +41,7 @@ export default async function PortalProjects() {
                 <h2 className="text-2xl font-medium tracking-[-0.03em]">{p.name}</h2>
                 {p.due_date && <p className="mt-1 text-sm text-muted">Due {shortDate(p.due_date)}</p>}
               </div>
-              <span className={`${badge} ${p.status === "delivered" ? "border-accent/50 text-accent" : ""}`}>{human(p.status)}</span>
+              <span className={`${badge} ${p.status === "delivered" ? "border-accent/50 text-success" : ""}`}>{human(p.status)}</span>
             </div>
             {p.description && <p className="max-w-[720px] text-[15px] leading-relaxed text-muted">{p.description}</p>}
             <div className="flex items-center gap-3 text-sm">

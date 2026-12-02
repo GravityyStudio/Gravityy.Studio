@@ -1,7 +1,9 @@
 import type { ReactNode, MouseEvent } from "react";
 import Link from "@/components/ui/SmartLink";
 
-type Variant = "primary" | "accent" | "ghost";
+// accent = the blue action (primary); primary = white (on the blue band and dark panels); ghost = transparent;
+// dark = near-black, for light bands. Styles and every state live in app/globals.css (.btn, .btn-*).
+type Variant = "accent" | "primary" | "ghost" | "dark";
 type Props = {
   children: ReactNode;
   variant?: Variant;
@@ -12,24 +14,27 @@ type Props = {
   loading?: boolean;
   className?: string;
   external?: boolean;
+  /** Forces a visual state on the /states page. */
+  state?: "hover" | "focus" | "active" | "disabled" | "loading" | "error";
 };
 
 const STYLES: Record<Variant, string> = {
-  primary: "bg-fg text-bg hover:bg-fg/85",
-  accent: "bg-accent text-on-accent hover:brightness-110",
-  ghost: "bg-surface text-fg hover:bg-raised",
+  accent: "btn-primary",
+  primary: "btn-white",
+  ghost: "btn-ghost",
+  dark: "btn-dark",
 };
 
 /**
- * Pill button, 48px tall (≥44px target). States: default; hover = in-place colour shift + 1.03 scale; focus-visible =
- * the global accent ring; active = 0.98; disabled = 40% and inert to the pointer; loading = spinner, aria-busy and
- * blocked clicks. Keyboard: Enter/Space (native). Touch: no hover dependency. Reduced motion keeps only the colour.
+ * Button, 48px tall (≥44px target), 8px radius. States: default; hover = darker fill; focus-visible = 2px ring offset
+ * 3px; active = 0.98; disabled = 40% and not-allowed; loading = spinner, "Sending…"-style label from the caller,
+ * aria-busy and blocked clicks; error = 2px danger inset. Keyboard: Enter/Space (native).
  */
-export default function Button({ children, variant = "primary", href, onClick, type = "button", disabled, loading, className = "", external }: Props) {
-  const cls = `inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill px-6 text-[15px] font-semibold transition-[transform,background-color,filter,opacity] duration-200 ease-[cubic-bezier(.22,1,.36,1)] hover:scale-[1.03] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 aria-busy:pointer-events-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100 ${STYLES[variant]} ${className}`;
+export default function Button({ children, variant = "accent", href, onClick, type = "button", disabled, loading, className = "", external, state }: Props) {
+  const cls = `btn ${STYLES[variant]} ${className}`;
   const body = (
     <>
-      {loading && <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent" />}
+      {(loading || state === "loading") && <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent" />}
       {children}
     </>
   );
@@ -37,18 +42,25 @@ export default function Button({ children, variant = "primary", href, onClick, t
   // Internal routes → client-side navigation (no full reload).
   if (href?.startsWith("/"))
     return (
-      <Link href={href} className={cls} onClick={onClick}>
+      <Link href={href} className={cls} onClick={onClick} data-state={state}>
         {body}
       </Link>
     );
   if (href)
     return (
-      <a href={href} className={cls} onClick={onClick} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      <a href={href} className={cls} onClick={onClick} data-state={state} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
         {body}
       </a>
     );
   return (
-    <button type={type} onClick={onClick} disabled={disabled} aria-busy={loading || undefined} className={cls}>
+    <button
+      type={type}
+      onClick={loading ? (e) => e.preventDefault() : onClick}
+      disabled={disabled}
+      aria-busy={loading || undefined}
+      data-state={state}
+      className={cls}
+    >
       {body}
     </button>
   );

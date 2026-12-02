@@ -30,7 +30,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
       </Link>
       <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
         <section aria-labelledby="co-h" className="card rise p-7 sm:p-10">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">Checkout</p>
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-success">Checkout</p>
           <h1 id="co-h" className="mt-3 text-[clamp(36px,5vw,56px)] font-medium leading-none tracking-[-0.04em]">
             {plan.name}
           </h1>
@@ -39,7 +39,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
             <ul className="mt-8 grid gap-3 border-t border-line pt-8 sm:grid-cols-2">
               {card.features.map((f) => (
                 <li key={f} className="flex gap-3 text-[15px]">
-                  <ShieldCheck size={18} className="mt-px shrink-0 text-accent" aria-hidden="true" />
+                  <ShieldCheck size={18} className="mt-px shrink-0 text-success" aria-hidden="true" />
                   {f}
                 </li>
               ))}

@@ -18,7 +18,7 @@ export default function ProfileForm({ fullName, region }: { fullName: string; re
           <option value="GLOBAL">International · USD (Stripe)</option>
         </select>
       </label>
-      <p role="status" className={`min-h-5 text-sm ${state.error ? "text-danger" : "text-accent"}`}>
+      <p role="status" className={`min-h-5 text-sm ${state.error ? "text-danger" : "text-success"}`}>
         {state.error ?? (state.ok ? "Saved." : "")}
       </p>
       <Button type="submit" variant="ghost" disabled={pending} className="sm:self-start">

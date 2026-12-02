@@ -11,7 +11,7 @@ export default function InvoiceTable({ rows }: { rows: InvoiceRow[] }) {
       {rows.map((i) => (
         <tr key={i.id} className="transition-colors hover:bg-raised/60">
           <td className="px-5 py-4">
-            <Link href={`/portal/invoices/${i.id}`} className="font-mono hover:text-accent">
+            <Link href={`/portal/invoices/${i.id}`} className="font-mono hover:text-fg">
               #{i.number}
             </Link>
           </td>

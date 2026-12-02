@@ -9,7 +9,7 @@ export const generateMetadata = () => cmsPageMeta("contact", "/contact");
 /** Contact: how to reach us. The audit form (#audit) follows directly in the footer. */
 export default async function ContactPage() {
   const { pages, site } = await getContent();
-  const link = "font-semibold underline decoration-fg/30 underline-offset-4 hover:decoration-accent";
+  const link = "font-semibold underline decoration-fg/30 underline-offset-4 hover:decoration-fg";
   return (
     <main id="main">
       <JsonLd data={breadcrumbLd([["Contact", "/contact"]])} />

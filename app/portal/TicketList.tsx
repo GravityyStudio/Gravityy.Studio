@@ -28,7 +28,7 @@ export default async function TicketList({ supabase, kind, title, empty, service
             <li key={t.id} className="card flex flex-col gap-2 p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="font-medium">{t.subject}</h3>
-                <span className={`${badge} ${t.status === "resolved" ? "border-accent/50 text-accent" : ""}`}>{human(t.status)}</span>
+                <span className={`${badge} ${t.status === "resolved" ? "border-accent/50 text-success" : ""}`}>{human(t.status)}</span>
               </div>
               <p className="text-[13px] text-muted">
                 {human(t.priority)} priority · {shortDate(t.created_at)}
@@ -36,7 +36,7 @@ export default async function TicketList({ supabase, kind, title, empty, service
               {t.body && <p className="whitespace-pre-line text-[15px] leading-relaxed text-fg/80">{t.body}</p>}
               {t.response && (
                 <div className="mt-1 rounded-2xl border border-accent/30 bg-hi p-4">
-                  <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.12em] text-accent">Gravityy</p>
+                  <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.12em] text-success">Gravityy</p>
                   <p className="whitespace-pre-line text-[15px] leading-relaxed">{t.response}</p>
                 </div>
               )}

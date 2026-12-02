@@ -34,7 +34,7 @@ export default async function PortalInvoices() {
           <td className="px-5 py-4 capitalize text-muted">{i.provider}</td>
           <td className="px-5 py-4 tabular-nums">{formatMinor(i.total_minor, i.currency)}</td>
           <td className="px-5 py-4 text-right">
-            <Link href={`/portal/invoices/${i.id}`} className="inline-flex min-h-[40px] items-center gap-1 font-medium hover:text-accent">
+            <Link href={`/portal/invoices/${i.id}`} className="inline-flex min-h-[40px] items-center gap-1 font-medium hover:text-fg">
               View <ArrowUpRight size={14} aria-hidden="true" />
             </Link>
           </td>

@@ -18,7 +18,7 @@ function Shell({ title, intro, children }: { title: string; intro: ReactNode; ch
     </div>
   );
 }
-const Status = ({ s }: { s: ActionState }) => <p role="status" className={`text-sm ${s.error ? "text-danger" : "text-accent"}`}>{s.error ?? s.message}</p>;
+const Status = ({ s }: { s: ActionState }) => <p role="status" className={`text-sm ${s.error ? "text-danger" : "text-success"}`}>{s.error ?? s.message}</p>;
 const LegalBasis = () => (
   <label className={label}>
     Lawful basis / permission
@@ -108,7 +108,7 @@ export function ScoringForm({ scoring }: { scoring: ScoringView }) {
     <Shell title="Scoring model" intro="Deterministic, 100 points. Each lead shows exactly which rules gave it points; components without data score 0 and lower the confidence.">
       <form action={action} className="flex flex-col gap-4">
         <fieldset className="grid grid-cols-2 gap-3">
-          <legend className="mb-2 text-sm font-medium">Weights <span className={sum === 100 ? "text-accent" : "text-danger"}>({sum} / 100)</span></legend>
+          <legend className="mb-2 text-sm font-medium">Weights <span className={sum === 100 ? "text-success" : "text-danger"}>({sum} / 100)</span></legend>
           {WEIGHTS.map(([k, l]) => (
             <label key={k} className={label}>{l}<input name={k} type="number" min={0} max={100} value={weights[k]} onChange={(e) => setWeights({ ...weights, [k]: Number(e.target.value) })} className="field tabular-nums" /></label>
           ))}

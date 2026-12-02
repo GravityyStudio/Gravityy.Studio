@@ -56,7 +56,7 @@ export default function ContactModal({ open, prefill, onClose }: Props) {
               aria-invalid={invalid("message")}
             />
           </label>
-          <p role="status" className={`min-h-5 text-sm ${status.ok ? "text-accent" : "text-danger"}`}>
+          <p role="status" className={`min-h-5 text-sm ${status.ok ? "text-success" : "text-danger"}`}>
             {status.msg}
           </p>
           <div className="flex flex-wrap items-center gap-4">

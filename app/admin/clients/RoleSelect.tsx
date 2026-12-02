@@ -20,7 +20,7 @@ export default function RoleSelect({ userId, role, self }: { userId: string; rol
         <option value="client">Client</option>
         <option value="admin">Admin</option>
       </select>
-      <span role="status" className={`text-[13px] ${state.error ? "text-danger" : "text-accent"}`}>
+      <span role="status" className={`text-[13px] ${state.error ? "text-danger" : "text-success"}`}>
         {state.error ?? (state.ok ? "Updated" : self ? "You" : "")}
       </span>
     </form>

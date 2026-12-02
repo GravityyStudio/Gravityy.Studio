@@ -145,7 +145,7 @@ export default function ShapeEditor({ entryKey, part, value }: { entryKey: strin
         <Button type="submit" variant="accent" disabled={pending}>
           {pending ? "Saving…" : "Save & publish"}
         </Button>
-        <p role="status" className={`text-sm ${state.error ? "text-danger" : "text-accent"}`}>
+        <p role="status" className={`text-sm ${state.error ? "text-danger" : "text-success"}`}>
           {state.error ?? (state.ok ? "Saved. The live site is updated." : "")}
         </p>
       </div>

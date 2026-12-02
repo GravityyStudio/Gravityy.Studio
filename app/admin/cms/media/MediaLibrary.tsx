@@ -64,7 +64,7 @@ export default function MediaLibrary({ items }: { items: MediaItem[] }) {
         <Button type="submit" variant="accent" disabled={pending}>
           <Upload size={16} aria-hidden="true" /> {pending ? "Uploading…" : "Upload"}
         </Button>
-        <p role="status" className={`text-sm sm:max-w-[240px] ${state.error ? "text-danger" : "text-accent"}`}>
+        <p role="status" className={`text-sm sm:max-w-[240px] ${state.error ? "text-danger" : "text-success"}`}>
           {state.error ?? (state.ok ? "Uploaded." : "")}
         </p>
       </form>

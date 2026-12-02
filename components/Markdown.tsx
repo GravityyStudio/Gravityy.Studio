@@ -17,7 +17,7 @@ function inline(text: string): ReactNode[] {
       if (!SAFE_URL.test(href)) return label;
       const ext = /^https?:/i.test(href);
       return (
-        <a key={i} href={href} className="text-accent underline underline-offset-4" {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+        <a key={i} href={href} className="text-fg underline underline-offset-4" {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
           {label}
         </a>
       );

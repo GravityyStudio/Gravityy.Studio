@@ -36,7 +36,7 @@ export default async function AdminClients() {
               <RoleSelect userId={p.id} role={p.role} self={p.id === user.id} />
             </td>
             <td className="px-5 py-3 text-right">
-              <Link href={`/admin/clients/${p.id}`} className="inline-flex min-h-[40px] items-center gap-1 font-medium hover:text-accent">
+              <Link href={`/admin/clients/${p.id}`} className="inline-flex min-h-[40px] items-center gap-1 font-medium hover:text-fg">
                 Open <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
             </td>

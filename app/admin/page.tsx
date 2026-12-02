@@ -21,7 +21,7 @@ function Heading({ id, title, href, link }: { id: string; title: string; href: s
   return (
     <div className="mb-5 flex items-end justify-between gap-4">
       <h2 id={id} className="text-2xl font-medium tracking-[-0.03em]">{title}</h2>
-      <Link href={href} className="inline-flex min-h-[40px] items-center gap-1 text-sm font-medium hover:text-accent">
+      <Link href={href} className="inline-flex min-h-[40px] items-center gap-1 text-sm font-medium hover:text-fg">
         {link} <ArrowUpRight size={14} aria-hidden="true" />
       </Link>
     </div>
@@ -61,7 +61,7 @@ export default async function AdminOverview() {
         <ul className="card stagger flex flex-col gap-4 p-5 sm:p-6">
           {byStage.map((s, i) => (
             <li key={s.stage} className="grid grid-cols-[96px_1fr_auto] items-center gap-4 text-sm sm:grid-cols-[120px_1fr_200px]">
-              <span className={s.stage === "won" ? "text-accent" : "text-muted"}>{human(s.stage)}</span>
+              <span className={s.stage === "won" ? "text-success" : "text-muted"}>{human(s.stage)}</span>
               <span className="h-2 overflow-hidden rounded-full bg-raised">
                 <span
                   className={`bar-grow block h-full rounded-full ${s.stage === "lost" ? "bg-fg/25" : "bg-accent"}`}

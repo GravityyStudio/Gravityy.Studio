@@ -42,7 +42,7 @@ export default async function PostPage({ params }: Params) {
         <h1 className="text-[clamp(30px,3.6vw,42px)] font-semibold leading-[1.05] tracking-[-0.02em]">{p.title}</h1>
         <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] text-muted">
           <span>{postDate(p)}</span>
-          <Link href="/blog" className="group inline-flex min-h-[44px] items-center gap-2 font-medium text-fg underline decoration-fg/30 underline-offset-4 hover:decoration-accent">
+          <Link href="/blog" className="group inline-flex min-h-[44px] items-center gap-2 font-medium text-fg underline decoration-fg/30 underline-offset-4 hover:decoration-fg">
             <ArrowLeft size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-x-0.5" /> All notes
           </Link>
         </p>

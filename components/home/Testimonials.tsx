@@ -27,7 +27,7 @@ export default function Testimonials({ title = "In their words", more = true }: 
           </h2>
           <div className="flex items-center gap-2">
             {more && (
-              <Link href="/testimonials" className="mr-2 inline-flex min-h-[44px] items-center font-semibold underline decoration-fg/30 underline-offset-4 hover:decoration-accent">
+              <Link href="/testimonials" className="mr-2 inline-flex min-h-[44px] items-center font-semibold underline decoration-fg/30 underline-offset-4 hover:decoration-fg">
                 All testimonials
               </Link>
             )}

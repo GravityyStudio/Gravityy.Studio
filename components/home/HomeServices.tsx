@@ -88,7 +88,7 @@ export default function HomeServices({
         </ul>
         {more && (
           <p data-enter className="mt-12 text-[16px]">
-            <Link href={more.href} className="font-medium underline decoration-fg/30 underline-offset-4 hover:decoration-accent">
+            <Link href={more.href} className="font-medium underline decoration-fg/30 underline-offset-4 hover:decoration-fg">
               {more.label}
             </Link>
           </p>

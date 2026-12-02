@@ -31,7 +31,7 @@ export default function WorkGrid({ title, id = "work", limit = 0, filters = fals
             {title}
           </h2>
           {limit > 0 && (
-            <Link href="/work" className="group inline-flex min-h-[44px] items-center gap-2 font-semibold underline decoration-fg/30 underline-offset-4 hover:decoration-accent">
+            <Link href="/work" className="group inline-flex min-h-[44px] items-center gap-2 font-semibold underline decoration-fg/30 underline-offset-4 hover:decoration-fg">
               All projects
               <ArrowUpRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>

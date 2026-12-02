@@ -66,7 +66,7 @@ export default function LeadsBoard({ rows: initial, options }: { rows: Row[]; op
                 className={`flex min-h-[360px] flex-col gap-3 rounded-card border p-3 transition-colors duration-200 ${over === stage ? "border-accent/60 bg-hi" : "border-line bg-surface-2"}`}
               >
                 <h2 id={`col-${stage}`} className="flex items-center justify-between gap-2 px-2 pt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-                  <span className={stage === "won" ? "text-accent" : ""}>{human(stage)}</span>
+                  <span className={stage === "won" ? "text-success" : ""}>{human(stage)}</span>
                   <span className="tabular-nums">
                     {items.length} · {total(items)}
                   </span>
@@ -85,7 +85,7 @@ export default function LeadsBoard({ rows: initial, options }: { rows: Row[]; op
                       <div className="flex items-start gap-2">
                         <GripVertical size={14} aria-hidden="true" className="mt-1 shrink-0 text-muted opacity-50 group-hover:opacity-100" />
                         <div className="min-w-0 flex-1">
-                          <button onClick={() => setOpen(l)} className="block max-w-full truncate text-left font-medium transition-colors hover:text-accent">
+                          <button onClick={() => setOpen(l)} className="block max-w-full truncate text-left font-medium transition-colors hover:text-fg">
                             {String(l.name)}
                           </button>
                           <p className="truncate text-[13px] text-muted">{String(l.company || l.email || human(String(l.source)))}</p>

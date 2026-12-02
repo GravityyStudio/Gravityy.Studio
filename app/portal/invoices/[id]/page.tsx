@@ -59,7 +59,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
             <div className="text-right">
               <h1 className="text-3xl font-medium tracking-[-0.03em]">Invoice #{inv.number}</h1>
               <p className="mt-1 text-sm text-muted">{new Date(inv.created_at).toLocaleDateString("en-IN", { dateStyle: "long" })}</p>
-              <span className="mt-3 inline-block rounded-full border border-accent/50 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-accent">{inv.status}</span>
+              <span className="mt-3 inline-block rounded-full border border-accent/50 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-success">{inv.status}</span>
             </div>
           </header>
           <dl className="grid gap-6 border-b border-line py-8 text-sm sm:grid-cols-2">
