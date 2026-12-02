@@ -15,7 +15,7 @@ export default function Team({ limit = 0, empty }: { limit?: number; empty?: Rea
   const list = limit ? MEMBERS.slice(0, limit) : MEMBERS;
   if (!list.length) return empty ?? null;
   return (
-    <section data-glow aria-labelledby="team-h" className="py-[clamp(56px,8vh,96px)]">
+    <section aria-labelledby="team-h" className="py-[clamp(56px,8vh,96px)]">
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 id="team-h" data-reveal className="display !text-[clamp(30px,4vw,56px)]">

@@ -72,7 +72,7 @@ export default async function AuditReport({ params }: { params: Params }) {
                 <dl className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
                   {SCORE_LABELS.map(([k, label]) => (
                     <div key={k} className="rounded-xl bg-surface p-6 shadow-hairline">
-                      <dt className="font-mono text-[13px] text-muted">{label}</dt>
+                      <dt className=" text-[13px] text-muted">{label}</dt>
                       <dd className={`mt-2 text-[clamp(36px,4vw,52px)] font-semibold leading-none ${band(r.scores[k])}`}>{r.scores[k] ?? "–"}</dd>
                     </div>
                   ))}
@@ -84,7 +84,7 @@ export default async function AuditReport({ params }: { params: Params }) {
                       {VITALS.map(([k, label]) => (
                         <div key={k} className="flex justify-between gap-4 py-2.5 text-[15px]">
                           <dt className="text-muted">{label}</dt>
-                          <dd className="font-mono">{r.vitals[k] ?? "–"}</dd>
+                          <dd className="">{r.vitals[k] ?? "–"}</dd>
                         </div>
                       ))}
                     </dl>
@@ -96,7 +96,7 @@ export default async function AuditReport({ params }: { params: Params }) {
                         {r.opportunities.map((o) => (
                           <li key={o.title} className="flex justify-between gap-4">
                             <span>{o.title}</span>
-                            <span className="shrink-0 font-mono text-muted">{o.savings}</span>
+                            <span className="shrink-0 text-muted">{o.savings}</span>
                           </li>
                         ))}
                       </ul>
@@ -119,7 +119,7 @@ export default async function AuditReport({ params }: { params: Params }) {
           <ul className="mt-8 flex flex-col gap-3">
             {findings.map((f) => (
               <li key={f.id} className="rounded-xl bg-surface p-5 shadow-hairline">
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[12px]">
+                <div className="flex flex-wrap items-center gap-2 text-[13px]">
                   <span className={`rounded-pill px-2.5 py-0.5 shadow-hairline ${f.severity === "high" ? "text-danger" : f.severity === "medium" ? "text-[#ffb547]" : "text-muted"}`}>{f.severity}</span>
                   <span className="rounded-pill px-2.5 py-0.5 text-muted shadow-hairline">{f.category}</span>
                   {f.certainty === "inferred" && <span className="rounded-pill px-2.5 py-0.5 text-muted shadow-hairline">likely</span>}

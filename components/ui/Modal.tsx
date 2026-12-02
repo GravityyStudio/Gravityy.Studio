@@ -23,7 +23,7 @@ export default function Modal({ open, onClose, labelledBy, children, className =
     <AnimatePresence>
       {open && (
         <m.div key="modal" className="fixed inset-0 z-[150] grid place-items-center p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={FM.panel}>
-          <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
+          <div className="absolute inset-0 bg-black/75" onClick={onClose} aria-hidden="true" />
           <m.div
             ref={ref}
             role="dialog"
@@ -40,7 +40,7 @@ export default function Modal({ open, onClose, labelledBy, children, className =
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className={`absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full border ${full ? "border-white/15 bg-black/50 text-white backdrop-blur-md" : "border-line"}`}
+              className={`absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full border ${full ? "border-white/15 bg-black/50 text-white" : "border-line"}`}
             >
               <X size={18} aria-hidden="true" />
             </button>

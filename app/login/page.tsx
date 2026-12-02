@@ -37,12 +37,12 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         ) : (
           <div role="note" className="rounded-2xl border border-line bg-raised p-5 text-sm leading-relaxed text-muted">
             <p className="mb-2 font-medium text-fg">Sign-in isn&apos;t configured yet</p>
-            Add <code className="font-mono text-fg">NEXT_PUBLIC_SUPABASE_URL</code> and <code className="font-mono text-fg">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to{" "}
-            <code className="font-mono text-fg">.env.local</code>, apply <code className="font-mono text-fg">supabase/migrations</code> and{" "}
-            <code className="font-mono text-fg">supabase/seed.sql</code>, then restart. See the README&apos;s Platform section.
+            Add <code className=" text-fg">NEXT_PUBLIC_SUPABASE_URL</code> and <code className=" text-fg">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to{" "}
+            <code className=" text-fg">.env.local</code>, apply <code className=" text-fg">supabase/migrations</code> and{" "}
+            <code className=" text-fg">supabase/seed.sql</code>, then restart. See the README&apos;s Platform section.
           </div>
         )}
-        <p className="mt-8 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+        <p className="mt-8 flex items-center gap-2 text-[13px] uppercase tracking-[0.12em] text-muted">
           <ShieldCheck size={14} aria-hidden="true" /> Supabase Auth · httpOnly JWT session
         </p>
       </div>

@@ -68,7 +68,7 @@ export default function HomeServices({
   );
 
   return (
-    <section ref={ref} id={id} data-glow aria-labelledby={`${id}-h`} className="py-[clamp(64px,10vh,112px)]">
+    <section ref={ref} id={id} aria-labelledby={`${id}-h`} className="py-[clamp(64px,10vh,112px)]">
       <div className="container-x">
         <h2 id={`${id}-h`} data-reveal className="display !text-[clamp(30px,4vw,56px)]">
           {heading}

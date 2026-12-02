@@ -6,7 +6,7 @@ import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import { SERVICE_PHOTOS, pexelsImage } from "@/lib/pexels";
 import QuoteButton from "@/components/QuoteButton";
-import HomeProcess from "@/components/home/HomeProcess";
+import ProcessColumn from "@/components/home/ProcessColumn";
 import HomeServices from "@/components/home/HomeServices";
 import JsonLd from "@/components/JsonLd";
 import { fmtINR, fmtUSD, toUSD, type Scope } from "@/lib/pricing";
@@ -91,12 +91,11 @@ export default async function ServicePage({ params }: Params) {
           </div>
 
           <aside aria-label="Estimate" className="flex flex-col gap-5 lg:col-span-5 lg:col-start-8">
-            <p className="text-[15px] text-muted">Standard scope, standard timeline</p>
             <p className="text-[clamp(42px,4.9vw,73px)] font-semibold leading-[1.05] tracking-[-0.02em] tabular-nums">{fmtINR(standard)}</p>
-            <p className="text-[18px] text-muted">≈ {fmtUSD(toUSD(standard, usdRate))}</p>
-            <dl className="divide-y divide-fg/10 text-[16px]">
+            <p className="text-[18px] text-muted">≈ {fmtUSD(toUSD(standard, usdRate))} · Standard scope, standard timeline</p>
+            <dl className="flex flex-col gap-1 text-[16px]">
               {cfg.SCOPES.map((o) => (
-                <div key={o.id} className="flex items-baseline justify-between gap-4 py-2.5">
+                <div key={o.id} className="flex items-baseline justify-between gap-4 bg-surface px-4 py-3">
                   <dt>{o.label}</dt>
                   <dd className="tabular-nums">
                     {fmtINR(s.prices[o.id as Scope])} <span className="text-muted">≈ {fmtUSD(toUSD(s.prices[o.id as Scope], usdRate))}</span>
@@ -144,7 +143,7 @@ export default async function ServicePage({ params }: Params) {
         </section>
       )}
 
-      <HomeProcess />
+      <ProcessColumn />
       <WorkGrid id="recent" title="Recent work" limit={3} />
       <HomeServices
         id="more"

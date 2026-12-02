@@ -28,14 +28,16 @@ export default {
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+        // system monospace, only for real code blocks (no web font is loaded for it)
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
       fontSize: {
         // Text scale from the brief: 11 / 12 / 12.48 / 13 / 14 / 17.66 (base) / 20.32 / 23.84px
         // (named t-* so Tailwind's own text-sm/base/lg used by the admin keep their sizes)
-        "t-11": "11px",
-        "t-12": "12px",
-        "t-12.5": "12.48px",
+        // nothing meant to be read goes below 13px
+        "t-11": "13px",
+        "t-12": "13px",
+        "t-12.5": "13px",
         "t-13": "13px",
         "t-14": "14px",
         "t-body": ["var(--font-size-base)", "var(--line-height-base)"],

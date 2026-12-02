@@ -13,10 +13,10 @@ type Props = { title: string; lede: string; crumbs?: [string, string][]; childre
 export default function PageHero({ title, lede, crumbs = [], children, video }: Props) {
   const parent = crumbs.length > 1 ? crumbs[crumbs.length - 2] : null;
   return (
-    <section data-glow aria-labelledby="page-h" className="relative overflow-hidden pb-[clamp(48px,7vw,96px)] pt-[clamp(120px,12vw,168px)]">
+    <section aria-labelledby="page-h" className="relative overflow-hidden pb-[clamp(48px,7vw,96px)] pt-[clamp(120px,12vw,168px)]">
       {video && <BgVideo src={video} />}
       <div className="container-x grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-x-8">
-        <h1 id="page-h" className="display lg:col-span-8">
+        <h1 id="page-h" className="text-[clamp(56px,9vw,148px)] font-semibold leading-[0.9] tracking-[-0.05em] lg:col-span-8">
           {title}
         </h1>
         <div className="flex flex-col gap-6 lg:col-span-4">

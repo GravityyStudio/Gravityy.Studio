@@ -27,14 +27,11 @@ export default function AuditForm() {
   return (
     <div id="audit" className="grid gap-10 lg:grid-cols-12 lg:gap-x-10">
       <div className="flex flex-col gap-6 lg:col-span-5">
-        <h2 data-reveal className="display !text-[clamp(30px,4vw,56px)]">Get a free audit</h2>
+        <h2 data-reveal className="text-[clamp(44px,6vw,96px)] font-semibold leading-[0.95] tracking-[-0.04em]">Get a free audit</h2>
         <ol className="flex flex-col gap-3">
-          {STEPS.map((s, i) => (
-            <li key={s} className="flex gap-4">
-              <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-pill bg-accent text-[13px] font-bold text-on-accent">
-                {i + 1}
-              </span>
-              <span className="text-fg/85">{s}</span>
+          {STEPS.map((s) => (
+            <li key={s} className="max-w-[44ch] text-[17px] leading-relaxed text-fg">
+              {s}
             </li>
           ))}
         </ol>
