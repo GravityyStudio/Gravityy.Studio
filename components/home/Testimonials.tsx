@@ -19,7 +19,7 @@ export default function Testimonials({ title = "In their words", more = true }: 
   const btn = "grid h-11 w-11 place-items-center rounded-pill shadow-hairline transition-colors hover:bg-fg/[0.06]";
 
   return (
-    <section id="voices" data-glow aria-labelledby="voices-h" className="py-[clamp(56px,8vh,96px)]">
+    <section id="voices" aria-labelledby="voices-h" className="py-[clamp(56px,8vh,96px)]">
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 id="voices-h" data-reveal className="display !text-[clamp(30px,4vw,56px)]">
@@ -59,7 +59,7 @@ export default function Testimonials({ title = "In their words", more = true }: 
                 )}
                 <figcaption className="flex flex-col text-[15px]">
                   <span className="font-semibold">{t.name}</span>
-                  <span className="font-mono text-[13px] text-muted">{t.role}</span>
+                  <span className=" text-[13px] text-muted">{t.role}</span>
                 </figcaption>
               </figure>
             </li>

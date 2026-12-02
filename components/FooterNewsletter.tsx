@@ -13,7 +13,7 @@ export default function FooterNewsletter() {
       <h2 id="news-h" className="font-semibold text-fg">
         Growth notes, once a month
       </h2>
-      <div className="flex items-center gap-2 rounded-pill bg-bg py-1.5 pl-5 pr-1.5 hairline transition-shadow focus-within:shadow-[inset_0_0_0_2px_rgb(var(--accent))]">
+      <div className="flex items-center gap-2 rounded-pill bg-surface py-1.5 pl-5 pr-1.5 transition-shadow focus-within:shadow-[inset_0_0_0_2px_rgb(var(--accent))]">
         <label htmlFor="news-email" className="sr-only">
           Email
         </label>

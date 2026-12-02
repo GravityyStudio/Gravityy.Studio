@@ -3,12 +3,11 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "@/components/ui/SmartLink";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, m } from "framer-motion";
-import { Briefcase, ChevronDown, CircleHelp, House, Layers, Lightbulb, type LucideIcon, Mail, MessageSquareQuote, Newspaper, Tag, Users, Workflow } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import SocialIcons from "./SocialIcons";
 import { useContent } from "./ContentProvider";
 import { useUI } from "./Providers";
 import Button from "./ui/Button";
-import BrandMark from "./ui/BrandMark";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { useViewer, type NavViewer } from "@/hooks/useViewer";
 import type { Case } from "@/lib/casePosters";
@@ -16,50 +15,24 @@ import type { Case } from "@/lib/casePosters";
 /** "/services/web" is inside "Services"; "/" only matches exactly. */
 const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
 const EASE = [0.22, 1, 0.36, 1] as const;
-const morph = "transition-[transform,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)]";
 type SubLink = { label: string; href: string; hint?: string };
-// Menu icons by route; unknown routes get none.
-const ICONS: Record<string, LucideIcon> = {
-  "/": House,
-  "/services": Layers,
-  "/solutions": Lightbulb,
-  "/work": Briefcase,
-  "/process": Workflow,
-  "/pricing": Tag,
-  "/faq": CircleHelp,
-  "/team": Users,
-  "/testimonials": MessageSquareQuote,
-  "/blog": Newspaper,
-  "/contact": Mail,
-};
 // Pages added in code that the CMS nav may not list yet.
 const EXTRA = [
   { label: "Team", href: "/team" },
   { label: "Testimonials", href: "/testimonials" },
 ];
 
-/** Two-line hamburger; the lines rotate into an X when `open`. */
-function Burger({ open }: { open: boolean }) {
-  const line = "absolute left-0 block h-[2px] w-[18px] rounded-full bg-current transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)]";
-  return (
-    <span aria-hidden="true" className="relative block h-3.5 w-[18px]">
-      <span className={`${line} top-[2px] ${open ? "translate-y-[4px] rotate-45" : ""}`} />
-      <span className={`${line} bottom-[2px] ${open ? "-translate-y-[4px] -rotate-45" : ""}`} />
-    </span>
-  );
-}
-
 /** Language pill. English is the only translation so far; Hindi is shown as coming soon (not selectable). */
 function LangPill({ className = "" }: { className?: string }) {
   return (
-    <div role="group" aria-label="Language" className={`inline-flex items-center rounded-pill p-1 font-mono hairline ${className}`}>
+    <div role="group" aria-label="Language" className={`inline-flex items-center rounded-pill bg-surface p-1 ${className}`}>
       <button type="button" aria-pressed="true" className="min-h-[36px] rounded-pill bg-fg px-3 text-[13px] font-semibold text-bg">
         EN
       </button>
       <button type="button" aria-disabled="true" title="Hindi is coming soon" className="group/soon relative min-h-[36px] cursor-not-allowed rounded-pill px-3 text-[13px] text-muted">
         हिं
         <span className="sr-only"> (coming soon)</span>
-        <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-pill bg-surface px-2.5 py-1 text-[12px] text-fg opacity-0 shadow-panel transition-opacity group-hover/soon:opacity-100 group-focus-visible/soon:opacity-100">
+        <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-pill bg-surface px-2.5 py-1 text-[13px] text-fg opacity-0 shadow-panel transition-opacity group-hover/soon:opacity-100 group-focus-visible/soon:opacity-100">
           Coming soon
         </span>
       </button>
@@ -143,7 +116,7 @@ function NavItem({ label, href, items, path }: { label: string; href: string; it
             transition={{ duration: 0.3, ease: EASE }}
             className="absolute left-1/2 top-full z-10 w-[min(560px,80vw)] -translate-x-1/2 pt-3"
           >
-            <ul className="grid gap-1 rounded-xl bg-surface/95 p-3 shadow-panel backdrop-blur-md sm:grid-cols-2">
+            <ul className="grid gap-1 bg-surface p-3 shadow-[var(--shadow-float)] sm:grid-cols-2">{/* taste-skill-ignore: a real floating menu */}
               {items.map((it) => (
                 <li key={it.href}>
                   <Link href={it.href} className="flex min-h-[44px] flex-col justify-center rounded-lg px-3 py-2 transition-colors hover:bg-fg/[0.06]">
@@ -166,19 +139,18 @@ function NavItem({ label, href, items, path }: { label: string; href: string; it
 }
 
 /**
- * Morphing navigation. At the top of the page a full-width bar: logo, links (Services and Work open dropdowns), the
- * language pill, client login or Dashboard, and the lime CTA. Scrolling down past ~80px morphs it into a floating,
- * centred pill with a blur backdrop (logo mark, CTA, menu button); scrolling up brings the bar back. The two swap by
- * transform + opacity and the hidden one is `inert`. Phones always get the pill. The menu button (two-line burger)
- * opens a full-screen overlay with staggered links (focus trapped, Esc closes, aria-expanded on the toggle).
+ * One plain bar: the wordmark, the links (Services and Work open dropdowns), the language toggle, client login or
+ * Dashboard, and the one lime action. Transparent over the top of the page, a solid ground once scrolled; it slides
+ * away while scrolling down and returns on any deliberate scroll up. Phones show the wordmark, the action and a "Menu"
+ * word, which opens a full-screen list (focus trapped, Esc closes, aria-expanded on the toggle).
  */
 export default function Navbar() {
   const { site, services, cases, testimonials } = useContent();
   const { lockScroll } = useUI();
   const path = usePathname();
   const viewer = useViewer(path);
-  const [scrolled, setScrolled] = useState(false);
-  const [desktop, setDesktop] = useState(false);
+  const [away, setAway] = useState(false);
+  const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const close = () => setOpen(false);
@@ -191,23 +163,17 @@ export default function Navbar() {
   };
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const sync = () => setDesktop(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-  useEffect(() => {
-    // Pill once past 80px while scrolling down; the full bar comes back on any deliberate scroll up (>6px).
+    // Away once past 80px while scrolling down; back on any deliberate scroll up (>6px). Solid as soon as the page moves.
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      if (y <= 80) setScrolled(false);
-      else if (Math.abs(y - last) > 6) setScrolled(y > last);
+      setSolid(y > 8);
+      if (y <= 80) setAway(false);
+      else if (Math.abs(y - last) > 6) setAway(y > last);
       else return;
       last = y;
     };
-    setScrolled(last > 80);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -223,54 +189,32 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="nav-intro fixed inset-x-0 top-0 z-50">
-        {/* Full bar: desktop, top of page (and on scroll up) */}
-        <nav
-          aria-label="Primary"
-          inert={!desktop || scrolled}
-          className={`container-x hidden h-[76px] items-center justify-between gap-4 lg:flex ${morph} ${scrolled ? "pointer-events-none -translate-y-6 opacity-0" : ""}`}
-        >
-          <Link href="/" className="flex min-h-[44px] shrink-0 items-center gap-2.5 text-[16px] font-semibold" aria-label="Gravityy Studio, home">
-            <BrandMark height={24} priority />
-            <span aria-hidden="true">Gravityy Studio</span>
+      <header
+        className={`nav-intro fixed inset-x-0 top-0 z-50 transition-[transform,background-color] duration-500 ease-brand ${solid || open ? "bg-bg" : "bg-transparent"} ${away && !open ? "-translate-y-full" : ""}`}
+      >
+        <nav aria-label="Primary" className="container-x flex h-[68px] items-center justify-between gap-4 lg:h-[76px]">
+          <Link href="/" className="flex min-h-[44px] shrink-0 items-center text-[22px] font-semibold tracking-[-0.04em]" aria-label="Gravityy Studio, home">
+            gravityy
           </Link>
-          <ul className="flex items-center">
-            <li className="hidden xl:block">
-              <Link href="/" aria-current={path === "/" ? "page" : undefined} className={`inline-flex min-h-[44px] items-center px-3 text-[15px] transition-colors duration-200 hover:text-fg ${path === "/" ? "text-fg" : "text-muted"}`}>
-                Home
-              </Link>
-            </li>
+          <ul className="hidden items-center lg:flex">
             {links.map((l) => (
               <NavItem key={l.href} label={l.label} href={l.href} items={dropdowns[l.href]} path={path} />
             ))}
           </ul>
           <div className="flex items-center gap-2">
             <LangPill className="hidden xl:inline-flex" />
-            <Account viewer={viewer} loginHref={site.clientLoginHref} />
-            {cta}
-          </div>
-        </nav>
-
-        {/* Floating centred pill: phones always; desktop after scrolling down */}
-        <nav
-          aria-label="Primary"
-          inert={desktop && !scrolled}
-          className={`absolute inset-x-0 top-3 flex justify-center px-3 ${morph} ${scrolled ? "" : "lg:pointer-events-none lg:-translate-y-3 lg:scale-95 lg:opacity-0"}`}
-        >
-          <div className="flex items-center gap-2 rounded-pill bg-surface/75 py-1.5 pl-3 pr-1.5 shadow-hairline backdrop-blur-xl">
-            <Link href="/" className="grid h-11 w-11 shrink-0 place-items-center" aria-label="Gravityy Studio, home">
-              <BrandMark height={22} />
-            </Link>
+            <span className="hidden lg:contents">
+              <Account viewer={viewer} loginHref={site.clientLoginHref} />
+            </span>
             {cta}
             <button
               type="button"
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-controls="site-menu"
-              aria-label="Open menu"
-              className="grid h-11 w-11 place-items-center rounded-pill shadow-hairline transition-colors hover:bg-fg/[0.06]"
+              className="inline-flex min-h-[44px] items-center px-2 text-[15px] font-semibold lg:hidden"
             >
-              <Burger open={open} />
+              Menu
             </button>
           </div>
         </nav>
@@ -287,18 +231,18 @@ export default function Navbar() {
             aria-label="Menu"
             // data-lenis-prevent: the overlay scrolls natively (smooth, momentum) while Lenis holds the page still
             data-lenis-prevent
-            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto overscroll-contain scroll-smooth bg-bg/95 px-5 pb-8 pt-4 backdrop-blur-xl"
+            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto overscroll-contain scroll-smooth bg-bg px-4 pb-8 pt-3 sm:px-6 lg:px-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 0.25 } }}
             transition={{ duration: 0.35, ease: EASE }}
           >
             <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between">
-              <Link href="/" onClick={close} className="grid h-11 w-11 place-items-center" aria-label="Gravityy Studio, home">
-                <BrandMark height={22} />
+              <Link href="/" onClick={close} className="flex min-h-[44px] items-center text-[22px] font-semibold tracking-[-0.04em]" aria-label="Gravityy Studio, home">
+                gravityy
               </Link>
-              <button type="button" onClick={close} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-pill shadow-hairline">
-                <Burger open />
+              <button type="button" onClick={close} className="inline-flex min-h-[44px] items-center px-2 text-[15px] font-semibold">
+                Close
               </button>
             </div>
             <m.ul
@@ -308,20 +252,14 @@ export default function Navbar() {
               variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.08 } } }}
             >
               {menu.map((l) => {
-                const Icon = ICONS[l.href];
                 return (
                   <m.li key={l.href} className="overflow-hidden" variants={{ hide: { y: "100%", opacity: 0 }, show: { y: 0, opacity: 1, transition: { duration: 0.6, ease: EASE } } }}>
                     <Link
                       href={l.href}
                       onClick={close}
                       aria-current={isActive(path, l.href) ? "page" : undefined}
-                      className={`group flex min-h-[56px] items-center gap-4 py-2 text-[clamp(22px,2.6vw,32px)] font-semibold transition-colors hover:text-accent ${isActive(path, l.href) ? "text-accent" : "text-fg"}`}
+                      className={`flex min-h-[56px] items-center py-2 text-[clamp(32px,4.4vw,56px)] font-semibold leading-none tracking-[-0.03em] transition-colors hover:text-fg ${isActive(path, l.href) ? "text-fg" : "text-muted"}`}
                     >
-                      {Icon && (
-                        <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full shadow-hairline transition-colors group-hover:bg-accent group-hover:text-on-accent">
-                          <Icon size={18} />
-                        </span>
-                      )}
                       {l.label}
                     </Link>
                   </m.li>

@@ -65,13 +65,12 @@
   .cv-off [class*="content-visibility"] {
     content-visibility: visible !important;
   }
+  /* a surface one tone step above the ground; no outline */
   .card {
     @apply rounded-card bg-surface;
-    box-shadow: inset 0 0 0 1px var(--hairline);
   }
-  /* Inset hairline border without a box (panels, pills, cards). */
+  /* retired outline (surfaces separate by tone); kept so existing markup stays valid */
   .hairline {
-    box-shadow: inset 0 0 0 1px var(--hairline);
   }
   /* Display headlines (Funnel Sans 400, 56/56, -0.01em = -0.56px at 56px, white), from the type tokens. */
   .display {
@@ -79,12 +78,11 @@
     font-weight: var(--display-weight);
     letter-spacing: var(--display-tracking);
     line-height: var(--display-leading);
-    color: #fff;
+    color: rgb(var(--fg));
   }
+  /* formerly frosted glass: now a solid tone step */
   .glass {
-    background: rgb(var(--surface) / 0.65);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    background: rgb(var(--surface));
   }
   .field {
     @apply min-h-[48px] w-full rounded-2xl border border-line-strong bg-bg px-4 py-3 text-base text-fg transition-colors focus:border-fg/50 aria-[invalid=true]:border-danger;
@@ -102,9 +100,9 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* One soft lime glow (login page) */
+/* .glow retired (flat ground everywhere) */
 .glow {
-  background: radial-gradient(closest-side, rgba(168, 240, 30, 0.16), rgba(168, 240, 30, 0) 70%);
+  background: none;
 }
 
 /* Printing an invoice: only the document. */
@@ -168,7 +166,6 @@ html.lenis body {
 @media (hover: hover) {
   .card-lift:hover {
     transform: translateY(-3px);
-    box-shadow: var(--shadow-glow-card);
   }
 }
 .card-lift:active {
@@ -250,7 +247,7 @@ html.lenis body {
   pointer-events: none;
   opacity: 0;
   transition: opacity var(--dur-4) ease;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / 0.12), transparent 70%);
+  background: rgb(var(--fg) / 0.04);
 }
 @media (hover: hover) {
   .spotlight:hover::before {
@@ -270,6 +267,21 @@ html.has-cursor,
 html.has-cursor a,
 html.has-cursor button {
   cursor: none;
+}
+
+/* Hero ball without three.js (phones, tablets): drops in, bounces twice with a squash, settles. Transform only. */
+.ball-drop {
+  transform-origin: 50% 100%;
+  animation: ball-drop 1.6s cubic-bezier(0.33, 0, 0.67, 1) 0.2s both;
+}
+@keyframes ball-drop {
+  0% { transform: translate(-50%, -260%); }
+  38% { transform: translate(-50%, 0) scale(1.14, 0.86); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  58% { transform: translate(-50%, -42%) scale(0.97, 1.03); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.5); }
+  74% { transform: translate(-50%, 0) scale(1.07, 0.93); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  86% { transform: translate(-50%, -12%); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.5); }
+  94% { transform: translate(-50%, 0) scale(1.03, 0.97); }
+  100% { transform: translate(-50%, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -50,37 +50,23 @@ for (const w of [360, 390, 768, 1440]) {
   assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Skip to content");
   ok("first Tab focuses the skip link");
 
-  // Morphing nav: pill after scrolling down past 80px, full bar again on scroll up
-  const bar = page.locator("header nav").first();
+  // Plain bar: slides away while scrolling down, returns (solid) on scroll up
+  const away = () => page.evaluate(() => document.querySelector("header")?.classList.contains("-translate-y-full"));
   await page.evaluate(() => window.scrollTo(0, 900));
-  await page.waitForFunction(() => document.querySelector("header nav")?.hasAttribute("inert"));
+  await page.waitForFunction(() => document.querySelector("header")?.classList.contains("-translate-y-full"));
   await page.evaluate(() => window.scrollTo(0, 600));
-  await page.waitForFunction(() => !document.querySelector("header nav")?.hasAttribute("inert"));
-  assert.ok(await bar.isVisible());
+  await page.waitForFunction(() => !document.querySelector("header")?.classList.contains("-translate-y-full"));
+  assert.equal(await away(), false);
   await page.evaluate(() => window.scrollTo(0, 0));
-  ok("nav morphs to the pill on scroll down and back to the bar on scroll up");
+  ok("nav bar slides away on scroll down and returns on scroll up");
 
-  // Utility chips: sound is off by default and remembered; the theme button swaps the accent
-  const sound = page.getByRole("button", { name: /^Sound (on|off)$/ });
-  assert.equal(await sound.getAttribute("aria-pressed"), "false");
-  await sound.click();
-  assert.equal(await page.evaluate(() => localStorage.getItem("gs-sound")), "on");
-  await sound.click();
-  const accent = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--accent").trim());
-  const before = await accent();
-  await page.getByRole("button", { name: /^Theme: / }).click();
-  assert.notEqual(await accent(), before);
-  await page.reload({ waitUntil: "networkidle" });
-  assert.notEqual(await accent(), before, "theme preset survives a reload");
-  await page.evaluate(() => (localStorage.removeItem("gs-palette"), delete document.documentElement.dataset.palette));
-  ok("sound chip is off by default and persists; theme button swaps accent + glow and persists");
-
-  // Hero: one primary and one secondary CTA; the primary goes to the audit form
+  // Hero: the name as the h1, two links in the sentence; the audit link reaches the form
   const hero = page.locator("#top");
   assert.equal(await hero.getByRole("link").count(), 2);
-  await hero.getByRole("link", { name: "Get a free audit" }).click();
+  assert.match(await hero.locator("h1").innerText(), /gravityy/i);
+  await hero.getByRole("link", { name: "free audit of your site" }).click();
   await page.locator("#audit").waitFor();
-  ok("hero has exactly two CTAs; 'Get a free audit' reaches #audit");
+  ok("hero: the name is the h1, two links in the sentence; the audit link reaches #audit");
 
   // Audit form: inline validation, then the success state (API stubbed: no real request is filed)
   await page.route("**/api/audit", (r) => r.fulfill({ json: { ok: true, message: "Got it. Your audit will arrive within 3 working days." } }));
@@ -98,7 +84,7 @@ for (const w of [360, 390, 768, 1440]) {
   await page.evaluate(() => window.scrollTo(0, 0));
   await sleep(1200);
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForFunction(() => scrollY === 0 && !document.querySelector("header nav")?.hasAttribute("inert"));
+  await page.waitForFunction(() => scrollY === 0 && !document.querySelector("header")?.classList.contains("-translate-y-full"));
   await sleep(600);
 
   // Nav → Pricing page (client-side), active state
@@ -161,14 +147,11 @@ for (const w of [360, 390, 768, 1440]) {
   assert.equal(await label(), usdBuild);
   ok("live price switches region and plan by click and arrow keys");
 
-  // FAQ page: accordion with aria-expanded
+  // FAQ page: every question with its answer open beside it (no accordion)
   await page.goto(URL + "/faq", { waitUntil: "networkidle" });
-  assert.equal(await page.locator("#faq button[aria-expanded]").count(), 6);
-  const q = page.getByRole("button", { name: "How is pricing calculated?" });
-  await q.click();
-  assert.equal(await q.getAttribute("aria-expanded"), "true");
-  assert.ok(await page.getByRole("region", { name: "How is pricing calculated?" }).isVisible());
-  ok("/faq lists all 6 questions; accordion toggles aria-expanded and shows the answer");
+  assert.equal(await page.locator("#faq h3").count(), 6);
+  assert.ok(await page.getByText(/rush timeline adds 30%/).isVisible());
+  ok("/faq lists all 6 questions with their answers open");
 
   // Work page: every project, no placeholder testimonials, showreel
   await page.goto(URL + "/work", { waitUntil: "networkidle" });
@@ -238,7 +221,7 @@ for (const w of [360, 390, 768, 1440]) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await page.goto(URL, { waitUntil: "networkidle" });
   await sleep(1200);
-  const burger = page.getByRole("button", { name: "Open menu", exact: true });
+  const burger = page.getByRole("button", { name: "Menu", exact: true });
   await burger.click();
   assert.equal(await burger.getAttribute("aria-expanded"), "true");
   const menu = page.getByRole("dialog", { name: "Menu" });

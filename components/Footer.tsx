@@ -1,72 +1,100 @@
 import Link from "@/components/ui/SmartLink";
+import Button from "@/components/ui/Button";
 import { getContent } from "@/lib/content";
 import AuditForm from "./AuditForm";
 import FooterNewsletter from "./FooterNewsletter";
-import FooterWordmark from "./FooterWordmark";
-import SocialIcons from "./SocialIcons";
 
-const linkCls = "inline-flex min-h-[44px] items-center text-fg/80 transition-colors hover:text-fg";
+const linkCls = "inline-flex min-h-[44px] items-center transition-opacity hover:opacity-60";
 
-/** Footer: the audit form (the site's one), newsletter, link columns, and the wordmark with its bouncing ball. */
+/**
+ * Footer in two fields. On the dark ground: the free audit form (the site's one, #audit) and the newsletter. Then the
+ * close, in the inverse colours: an invitation with one action, the contact links, the site links, the legal row,
+ * and the name at the bottom, larger than the screen can hold, cut by the bottom edge.
+ */
 export default async function Footer() {
   const { site } = await getContent();
+  const social = (site.social ?? []).filter((s) => s.href && !/^https?:\/\/(www\.)?(linkedin|instagram)\.com\/?$/.test(s.href));
   return (
-    <footer data-glow className="cv relative pt-[clamp(64px,8vw,112px)]">
-      <div className="container-x">
+    <footer className="cv relative">
+      <div className="container-x pb-[clamp(96px,10vw,160px)] pt-[clamp(96px,12vw,200px)]">
         <AuditForm />
-
-        <div className="mt-[clamp(56px,7vw,96px)] grid gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-4">
-            <p className="max-w-[30ch] text-[18px] leading-snug">Design, engineering and automation for teams that want one partner for the whole system.</p>
-            <div className="mt-2 max-w-[380px]">
-              <FooterNewsletter />
-            </div>
-            {/* Social profiles (Site CMS → Site settings → social): real profile URLs only, plus email */}
-            <SocialIcons social={site.social ?? []} email={site.email} className="mt-2" />
-          </div>
-          {site.FOOTER.map((c) => (
-            <nav key={c.title} aria-label={c.title} className="lg:col-span-2 lg:first-of-type:col-span-3 lg:last:col-span-3">
-              <h2 className="mb-2 font-semibold">{c.title}</h2>
-              <ul className="flex flex-col">
-                {c.links.map((l) => (
-                  <li key={l.label}>
-                    {l.href.startsWith("/") ? (
-                      <Link href={l.href} className={linkCls}>
-                        {l.label}
-                      </Link>
-                    ) : (
-                      <a href={l.href} className={linkCls}>
-                        {l.label}
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
+        <div className="mt-[clamp(72px,8vw,120px)] max-w-[420px]">
+          <FooterNewsletter />
         </div>
+      </div>
 
-        <FooterWordmark />
-        {/* Phones: one item group per line (copyright, legal links, credits) instead of words wrapping mid-row */}
-        <p className="flex flex-col gap-y-1 pb-24 pt-6 text-[15px] text-muted lg:flex-row lg:flex-wrap lg:justify-between lg:gap-x-6">
-          <span className="flex flex-wrap items-center gap-x-5">
-            <span className="w-full sm:w-auto">© 2026 Gravityy Studio. All rights reserved.</span>
-            <Link href="/privacy" className="inline-flex min-h-[44px] items-center hover:text-fg">
-              Privacy
-            </Link>
-            <Link href="/terms" className="inline-flex min-h-[44px] items-center hover:text-fg">
-              Terms
-            </Link>
-          </span>
-          <span className="flex flex-col gap-x-5 sm:flex-row sm:flex-wrap sm:items-center">
-            <span>
-              Stock photos and video:{" "}
-              <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center underline decoration-fg/30 underline-offset-4 hover:text-fg">
-                Pexels
+      <div className="relative overflow-hidden bg-fg text-bg">
+        <div className="container-x grid gap-12 pt-[clamp(72px,9vw,140px)] lg:grid-cols-12 lg:gap-x-8">
+          <div className="flex flex-col items-start gap-8 lg:col-span-7">
+            <p className="text-[clamp(40px,5vw,80px)] font-semibold leading-[0.95] tracking-[-0.04em]">
+              Have a project?
+              <br />
+              Let&apos;s land it.
+            </p>
+            <Button href="/contact" variant="accent">
+              Start a project
+            </Button>
+          </div>
+          <ul className="flex flex-col text-[16px] lg:col-span-3 lg:col-start-10">
+            <li>
+              <a href={`mailto:${site.email}`} className={linkCls}>
+                {site.email}
               </a>
+            </li>
+            {social.map((s) => (
+              <li key={s.label}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                  {s.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <Link href={site.clientLoginHref || "/login"} className={linkCls}>
+                Client login
+              </Link>
+            </li>
+          </ul>
+
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-6 text-[16px] lg:col-span-12">
+            {site.FOOTER.flatMap((c) => c.links)
+              .filter((l, i, all) => all.findIndex((x) => x.href === l.href) === i && !l.href.startsWith("mailto:") && l.href !== "#audit")
+              .map((l) =>
+                l.href.startsWith("/") ? (
+                  <Link key={l.href} href={l.href} className={linkCls}>
+                    {l.label}
+                  </Link>
+                ) : (
+                  <a key={l.href} href={l.href} className={linkCls}>
+                    {l.label}
+                  </a>
+                ),
+              )}
+          </nav>
+
+          <p className="flex flex-col gap-y-1 text-[14px] lg:col-span-12 lg:flex-row lg:flex-wrap lg:justify-between lg:gap-x-6">
+            <span className="flex flex-wrap items-center gap-x-5">
+              <span className="w-full sm:w-auto">© 2026 Gravityy Studio. All rights reserved.</span>
+              <Link href="/privacy" className={linkCls}>
+                Privacy
+              </Link>
+              <Link href="/terms" className={linkCls}>
+                Terms
+              </Link>
             </span>
-            <span>Made in India, working worldwide.</span>
-          </span>
+            <span className="flex flex-col gap-x-5 sm:flex-row sm:flex-wrap sm:items-center">
+              <span>
+                Stock photos and video:{" "}
+                <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer" className={`${linkCls} underline underline-offset-4`}>
+                  Pexels
+                </a>
+              </span>
+              <span>Made in India, working worldwide.</span>
+            </span>
+          </p>
+        </div>
+        {/* the name, cut by the bottom edge: readable from its upper two-thirds */}
+        <p aria-hidden="true" className="container-x mt-6 select-none whitespace-nowrap text-[clamp(120px,32vw,560px)] font-semibold leading-[0.8] tracking-[-0.065em] [transform:translateY(22%)]">
+          gravityy
         </p>
       </div>
     </footer>

@@ -25,7 +25,7 @@ export default function SocialButtons({ providers, next }: { providers: SocialId
           name="provider"
           value={p.id}
           disabled={pending}
-          className="inline-flex min-h-[48px] items-center justify-center gap-3 rounded-full border border-line-strong bg-bg/40 px-6 text-[15px] font-medium transition-colors duration-200 hover:border-fg/60 hover:bg-fg/[0.04] disabled:opacity-50"
+          className="inline-flex min-h-[48px] items-center justify-center gap-3 rounded-full border border-line-strong bg-bg px-6 text-[15px] font-medium transition-colors duration-200 hover:border-fg/60 hover:bg-fg/[0.04] disabled:opacity-50"
         >
           {ICON[p.id]}
           Continue with {p.label}
@@ -36,7 +36,7 @@ export default function SocialButtons({ providers, next }: { providers: SocialId
           {state.error}
         </p>
       )}
-      <p className="my-2 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted" aria-hidden="true">
+      <p className="my-2 flex items-center gap-3 text-[13px] uppercase tracking-[0.12em] text-muted" aria-hidden="true">
         <span className="h-px flex-1 bg-line" />
         or with email
         <span className="h-px flex-1 bg-line" />

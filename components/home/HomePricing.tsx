@@ -92,7 +92,7 @@ export default function HomePricing() {
   }, [plan, price]);
 
   return (
-    <section id="pricing" data-glow aria-labelledby="pricing-h" className="py-[clamp(56px,8vh,96px)]">
+    <section id="pricing" aria-labelledby="pricing-h" className="py-[clamp(56px,8vh,96px)]">
       <div className="container-x">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-8">
           <h2 id="pricing-h" data-reveal className="display !text-[clamp(30px,4vw,56px)] lg:col-span-7">
