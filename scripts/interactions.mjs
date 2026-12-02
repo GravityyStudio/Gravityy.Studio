@@ -50,36 +50,48 @@ for (const w of [360, 390, 768, 1440]) {
   assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Skip to content");
   ok("first Tab focuses the skip link");
 
-  // Plain bar: slides away while scrolling down, returns (solid) on scroll up
-  const away = () => page.evaluate(() => document.querySelector("header")?.classList.contains("-translate-y-full"));
-  await page.evaluate(() => window.scrollTo(0, 900));
-  await page.waitForFunction(() => document.querySelector("header")?.classList.contains("-translate-y-full"));
-  await page.evaluate(() => window.scrollTo(0, 600));
-  await page.waitForFunction(() => !document.querySelector("header")?.classList.contains("-translate-y-full"));
-  assert.equal(await away(), false);
+  // Sticky nav: stays on screen while scrolling; on the home page the section in view is highlighted
+  const primaryNav = page.getByRole("navigation", { name: "Primary" }).first();
+  await page.evaluate(() => document.getElementById("pricing")?.scrollIntoView());
+  await page.waitForFunction(() => document.querySelector('header a[href="/pricing"]')?.getAttribute("aria-current") === "true");
+  assert.ok(await primaryNav.isVisible());
   await page.evaluate(() => window.scrollTo(0, 0));
-  ok("nav bar slides away on scroll down and returns on scroll up");
+  ok("sticky nav stays visible and highlights the section in view (Pricing)");
 
-  // Hero: the name as the h1, two links in the sentence; the audit link reaches the form
+  // Hero: one h1, and the free-audit form inside the hero, above the fold on desktop
   const hero = page.locator("#top");
-  assert.equal(await hero.getByRole("link").count(), 2);
-  assert.match(await hero.locator("h1").innerText(), /gravityy/i);
-  await hero.getByRole("link", { name: "free audit of your site" }).click();
-  await page.locator("#audit").waitFor();
-  ok("hero: the name is the h1, two links in the sentence; the audit link reaches #audit");
+  assert.match(await hero.locator("h1").innerText(), /Websites and apps\s+that convert\./);
+  await sleep(400);
+  const box = await hero.locator("#audit").getByRole("button", { name: "Send my free audit" }).boundingBox();
+  assert.ok(box && box.y + box.height <= 900, "audit button above the fold at 1440x900");
+  ok("hero: h1 plus the audit form, its button above the fold");
 
   // Audit form: inline validation, then the success state (API stubbed: no real request is filed)
   await page.route("**/api/audit", (r) => r.fulfill({ json: { ok: true, message: "Got it. Your audit will arrive within 3 working days." } }));
   const audit = page.locator("#audit");
+  // empty submit → the field error, focus on the field
   await audit.getByRole("button", { name: "Send my free audit" }).click();
-  await audit.getByText("Enter a valid website URL.").waitFor();
+  await audit.getByText("Enter a full URL like yourcompany.com.").waitFor();
   assert.equal(await audit.getByLabel("Website URL").getAttribute("aria-invalid"), "true");
   await page.waitForFunction(() => document.activeElement?.getAttribute("name") === "url", null, { timeout: 3000 }); // focus moves after render
+  // an invalid email is caught on blur, before submitting
   await audit.getByLabel("Website URL").fill("example.com");
+  await audit.getByLabel("Work email").fill("not-an-email");
+  await audit.getByLabel("Website URL").focus();
+  await audit.getByText("Enter a work email like you@company.com.").waitFor();
   await audit.getByLabel("Work email").fill("asha@example.com");
+  await audit.getByLabel("Website URL").focus();
+  await page.waitForFunction(() => document.getElementById("audit-email")?.getAttribute("aria-invalid") === "false");
+  // server error → message and a retry; the retry then succeeds
+  let fail = true;
+  await page.unroute("**/api/audit");
+  await page.route("**/api/audit", (r) => r.fulfill(fail ? { status: 500, json: { ok: false, error: "Something went wrong on our side." } } : { json: { ok: true, message: "ok" } }));
   await audit.getByRole("button", { name: "Send my free audit" }).click();
-  await audit.getByText("Request received.").waitFor();
-  ok("audit form: inline error focuses the field, then shows the success state");
+  await audit.getByText("Something went wrong on our side.").waitFor();
+  fail = false;
+  await audit.getByRole("button", { name: "Try again" }).click();
+  await page.getByText("Audit requested.").waitFor();
+  ok("audit form: empty, invalid email on blur, server error with retry, then success");
   // Back to the top; let Lenis's smoothing settle (it can drift after a programmatic jump), then wait for the full bar
   await page.evaluate(() => window.scrollTo(0, 0));
   await sleep(1200);
@@ -94,16 +106,11 @@ for (const w of [360, 390, 768, 1440]) {
   assert.equal(await page.getByRole("navigation", { name: "Primary" }).first().getByRole("link", { name: "Pricing" }).getAttribute("aria-current"), "page");
   ok("nav link opens /pricing and marks it current");
 
-  // Nav dropdown: the chevron opens the Services panel (aria-expanded), Esc closes it and returns focus
+  // Language switch: English pressed, Hindi disabled as coming soon
   const primary = page.getByRole("navigation", { name: "Primary" }).first();
-  const servicesBtn = primary.getByRole("button", { name: "Services menu" });
-  await servicesBtn.click();
-  assert.equal(await servicesBtn.getAttribute("aria-expanded"), "true");
-  await primary.getByRole("link", { name: "All services →" }).waitFor();
-  await page.keyboard.press("Escape");
-  assert.equal(await servicesBtn.getAttribute("aria-expanded"), "false");
+  assert.equal(await primary.getByRole("button", { name: "EN" }).getAttribute("aria-pressed"), "true");
   assert.equal(await primary.getByRole("button", { name: "हिं (coming soon)" }).getAttribute("aria-disabled"), "true");
-  ok("nav dropdown opens and closes with Esc; Hindi is marked coming soon");
+  ok("language switch: EN pressed, Hindi marked coming soon");
   await sleep(800);
 
   // Configurator → quote prefill
@@ -147,11 +154,13 @@ for (const w of [360, 390, 768, 1440]) {
   assert.equal(await label(), usdBuild);
   ok("live price switches region and plan by click and arrow keys");
 
-  // FAQ page: every question with its answer open beside it (no accordion)
+  // FAQ page: native details/summary accordion, Enter toggles
   await page.goto(URL + "/faq", { waitUntil: "networkidle" });
-  assert.equal(await page.locator("#faq h3").count(), 6);
+  assert.equal(await page.locator("#faq details").count(), 6);
+  await page.locator("#faq summary", { hasText: "How is pricing calculated?" }).focus();
+  await page.keyboard.press("Enter");
   assert.ok(await page.getByText(/rush timeline adds 30%/).isVisible());
-  ok("/faq lists all 6 questions with their answers open");
+  ok("/faq: 6 native accordions; Enter opens one and shows its answer");
 
   // Work page: every project, no placeholder testimonials, showreel
   await page.goto(URL + "/work", { waitUntil: "networkidle" });
@@ -221,7 +230,7 @@ for (const w of [360, 390, 768, 1440]) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await page.goto(URL, { waitUntil: "networkidle" });
   await sleep(1200);
-  const burger = page.getByRole("button", { name: "Menu", exact: true });
+  const burger = page.getByRole("button", { name: "Open menu", exact: true });
   await burger.click();
   assert.equal(await burger.getAttribute("aria-expanded"), "true");
   const menu = page.getByRole("dialog", { name: "Menu" });

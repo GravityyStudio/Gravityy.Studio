@@ -3,7 +3,6 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { LazyMotion, MotionConfig } from "framer-motion";
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { prefersReduced } from "@/lib/motion";
 import ContactModal from "./ContactModal";
 
@@ -28,35 +27,16 @@ export default function Providers({ children }: { children: ReactNode }) {
   const [contact, setContact] = useState<{ open: boolean; prefill: string }>({ open: false, prefill: "" });
   const lenis = useRef<Lenis | null>(null);
 
-  // Lenis smooth scroll driven by GSAP's ticker so ScrollTrigger and Lenis share one clock.
+  // Lenis smooth wheel scrolling on its own animation frame (touch keeps native momentum); off under reduced motion.
+  // It scrolls the window itself, so anything listening to native scroll events (ScrollTrigger included) still works.
   useEffect(() => {
     if (prefersReduced()) return;
-    // Smooth wheel scrolling (touch keeps native momentum). Lower lerp = longer, softer glide.
-    const l = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95, smoothWheel: true });
+    const l = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95, smoothWheel: true, autoRaf: true });
     lenis.current = l;
-    l.on("scroll", ScrollTrigger.update);
-    const tick = (t: number) => l.raf(t * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
     return () => {
-      gsap.ticker.remove(tick);
       l.destroy();
       lenis.current = null;
     };
-  }, []);
-
-  // content-visibility sections change height as they render → keep ScrollTrigger positions in sync.
-  useEffect(() => {
-    let t: ReturnType<typeof setTimeout>;
-    let last = document.body.scrollHeight;
-    const ro = new ResizeObserver(() => {
-      if (Math.abs(document.body.scrollHeight - last) < 2) return;
-      last = document.body.scrollHeight;
-      clearTimeout(t);
-      t = setTimeout(() => ScrollTrigger.refresh(), 150);
-    });
-    ro.observe(document.body);
-    return () => (ro.disconnect(), clearTimeout(t));
   }, []);
 
   // Marks the app as mounted (the nav slides in). No preloader: it covered the first paint and delayed LCP.
@@ -118,7 +98,7 @@ export default function Providers({ children }: { children: ReactNode }) {
     history.replaceState(null, "", href);
   }, []);
 
-  // Route change: land at the top (or on the #hash target), then re-measure every ScrollTrigger for the new page.
+  // Route change: land at the top (or on the #hash target).
   const path = usePathname();
   useEffect(() => {
     let id = requestAnimationFrame(() => {
@@ -129,25 +109,10 @@ export default function Providers({ children }: { children: ReactNode }) {
           lenis.current?.scrollTo(0, { immediate: true, force: true });
           window.scrollTo(0, 0);
         }
-        ScrollTrigger.refresh();
       });
     });
     return () => cancelAnimationFrame(id);
   }, [path, scrollTo]);
-  // Card spotlight (.spotlight in globals.css): one delegated listener feeds the pointer position to the hovered card.
-  useEffect(() => {
-    if (!window.matchMedia("(hover: hover)").matches) return;
-    const move = (e: PointerEvent) => {
-      const card = (e.target as Element | null)?.closest?.<HTMLElement>(".spotlight");
-      if (!card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
-    };
-    document.addEventListener("pointermove", move, { passive: true });
-    return () => document.removeEventListener("pointermove", move);
-  }, []);
-
   // Every same-page "#id" link goes through scrollTo (one place, works with Lenis and pins).
   useEffect(() => {
     const onClick = (e: MouseEvent) => {

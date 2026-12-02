@@ -55,7 +55,7 @@ export default function Button({ children, variant = "accent", href, onClick, ty
   return (
     <button
       type={type}
-      onClick={loading ? (e) => e.preventDefault() : onClick}
+      onClick={loading && onClick ? (e) => e.preventDefault() : onClick}
       disabled={disabled}
       aria-busy={loading || undefined}
       data-state={state}

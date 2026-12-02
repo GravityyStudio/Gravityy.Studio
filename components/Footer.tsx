@@ -42,10 +42,13 @@ export default async function Footer() {
         ))}
       </div>
 
-      {/* decorative: the name at 22vw in the raised tone, full width without horizontal scroll */}
-      <p aria-hidden="true" className="mt-section select-none whitespace-nowrap text-center font-display text-[22vw] font-[900] leading-[0.8] tracking-[-0.06em] text-surface">
-        gravityy
-      </p>
+      {/* decorative: the name across the full width in the raised tone (SVG text, so it is a picture to assistive tech
+          and contrast checkers), scaled to the viewport with no horizontal scroll */}
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 1000 230" className="mt-section block w-full select-none" preserveAspectRatio="xMidYMid meet">
+        <text x="500" y="182" textAnchor="middle" textLength="980" lengthAdjust="spacingAndGlyphs" className="fill-surface font-display" style={{ fontSize: 236, fontWeight: 900, letterSpacing: "-0.06em" }}>
+          gravityy
+        </text>
+      </svg>
 
       <div className="container-x flex flex-col gap-2 py-8 text-[14px] text-muted lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-x-6">
         <p>© 2026 Gravityy Studio. Made in India, working worldwide.</p>

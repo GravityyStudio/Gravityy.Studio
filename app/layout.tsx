@@ -15,9 +15,10 @@ import "./globals.css";
 
 // Roboto for text and UI; Roboto Flex (variable, set at 800–900) only for the hero headline and footer wordmark.
 // next/font self-hosts both at build time (no request to Google from the browser) with metric-matched fallbacks.
-// latin-ext carries the rupee sign (₹). The earlier brand files stay in app/fonts but are not loaded.
-const roboto = Roboto({ subsets: ["latin", "latin-ext"], variable: "--font-sans", display: "swap" });
-const robotoFlex = Roboto_Flex({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+// Only the latin subset is preloaded; the other subsets (latin-ext carries the rupee sign) are still declared with
+// unicode-range and download on demand. The earlier brand files stay in app/fonts but are not loaded.
+const roboto = Roboto({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const robotoFlex = Roboto_Flex({ subsets: ["latin"], variable: "--font-display", display: "optional" }); // optional: never shifts the hero after load
 
 const GA = process.env.NEXT_PUBLIC_GA_ID;
 

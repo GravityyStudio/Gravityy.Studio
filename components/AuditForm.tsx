@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, type FocusEvent } from "react";
+import { useEffect, useRef, useState, type FocusEvent } from "react";
 import { useFormSubmit } from "@/hooks/useFormSubmit";
 import Button from "./ui/Button";
 import Honeypot from "./ui/Honeypot";
@@ -18,6 +18,11 @@ export default function AuditForm() {
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const form = useRef<HTMLFormElement>(null);
   const audit = useFormSubmit("/api/audit", "auditSchema", () => setDone(true));
+  // A failed submit moves focus to the field that needs fixing (its message is announced via aria-describedby).
+  useEffect(() => {
+    const f = audit.status.field;
+    if (f && !audit.status.ok) (form.current?.elements.namedItem(f) as HTMLInputElement | null)?.focus();
+  }, [audit.status]);
 
   // On blur: validate just this field with the shared schema (zod loads on first use).
   const check = async (e: FocusEvent<HTMLInputElement>) => {

@@ -2,8 +2,9 @@ import AuditForm from "../AuditForm";
 
 /**
  * Hero: the oversized headline (one of the page's two signature moments) across the full width, then the supporting
- * line beside the free-audit form, which stays above the fold on desktop. The headline is static (the LCP); only the
- * small line, the supporting line and the form rise in once on load.
+ * line beside the free-audit form, which stays above the fold on desktop. The headline and the supporting line are
+ * static (either can be the LCP, and Chrome records LCP only after an element's animation ends); only the small line
+ * and the form rise in once on load.
  */
 export default function HomeHero() {
   return (
@@ -15,7 +16,7 @@ export default function HomeHero() {
           that convert.
         </h1>
         <div className="mt-10 grid items-start gap-10 lg:grid-cols-12 lg:gap-x-8">
-          <p className="hero-in max-w-[40ch] text-[20px] leading-[32px] text-muted lg:col-span-5" style={{ animationDelay: "60ms" }}>
+          <p className="max-w-[40ch] text-[20px] leading-[32px] text-muted lg:col-span-5">
             We design, build and automate websites, apps and the systems behind them, for founders and growing teams. Send us your site and get a free audit by
             email in minutes.
           </p>
