@@ -1,8 +1,8 @@
 import type { ReactNode, MouseEvent } from "react";
 import Link from "@/components/ui/SmartLink";
 
-// accent = the blue action (primary); primary = white (on the blue band and dark panels); ghost = transparent;
-// dark = near-black, for light bands. Styles and every state live in app/globals.css (.btn, .btn-*).
+// accent / dark = the primary pill (the section's inverse: black on light, white on dark; hover takes the accent);
+// primary = the secondary pill (a card-tone fill); ghost = outlined. Styles and every state: app/globals.css (.btn-*).
 type Variant = "accent" | "primary" | "ghost" | "dark";
 type Props = {
   children: ReactNode;
@@ -20,15 +20,15 @@ type Props = {
 
 const STYLES: Record<Variant, string> = {
   accent: "btn-primary",
-  primary: "btn-white",
+  primary: "btn-secondary",
   ghost: "btn-ghost",
-  dark: "btn-dark",
+  dark: "btn-primary",
 };
 
 /**
- * Button, 48px tall (≥44px target), 8px radius. States: default; hover = darker fill; focus-visible = 2px ring offset
- * 3px; active = 0.98; disabled = 40% and not-allowed; loading = spinner, "Sending…"-style label from the caller,
- * aria-busy and blocked clicks; error = 2px danger inset. Keyboard: Enter/Space (native).
+ * Pill button, 48px tall (≥44px target). States: default; hover = fill change (the primary takes the accent);
+ * focus-visible = 2px accent ring, 2px offset; active = 0.97; disabled = 40% and not-allowed; loading = spinner, a
+ * "Sending…"-style label from the caller, aria-busy and blocked clicks; error = 2px danger ring. Keyboard: Enter/Space.
  */
 export default function Button({ children, variant = "accent", href, onClick, type = "button", disabled, loading, className = "", external, state }: Props) {
   const cls = `btn ${STYLES[variant]} ${className}`;

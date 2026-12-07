@@ -2,7 +2,9 @@ export const THEME_KEY = "theme";
 
 /** Inline, render-blocking snippet for <head>: flags JS (entrance pre-states). The site is dark only. */
 // Also restores the visitor's theme preset (UtilityChips) before first paint, so there is no flash of the default accent.
-export const THEME_SCRIPT = `document.documentElement.classList.add('js','dark');try{var p=localStorage.getItem('gs-palette');if(p&&p!=='lime')document.documentElement.dataset.palette=p}catch(e){}`;
+// Before first paint: flag JS, and (unless reduced motion) the js-motion gate that lets [data-reveal] elements start
+// hidden. If the motion code has not started 4s later, the gate comes off so nothing can stay hidden.
+export const THEME_SCRIPT = `var d=document.documentElement;d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js-motion');setTimeout(function(){if(!window.__motion)d.classList.remove('js-motion')},4000)}`;
 
 type Theme = { accentDark?: string; accentLight?: string; radius?: number };
 type Typography = { heroMax?: number; h2Max?: number; heroWeight?: number; h2Weight?: number; tracking?: number };
@@ -19,7 +21,7 @@ export function tokenCss(theme: Theme, t: Typography) {
   const dark = rgb(theme.accentDark, "0 84 249");
   return [
     `html:root,html .theme-dark{--accent:${dark}}`,
-    `html:root{--radius-card:${num(theme.radius, 0, 48, 24)}px;--hero-max:${num(t.heroMax, 48, 220, 140)}px;--h2-max:${num(t.h2Max, 32, 120, 72)}px;` +
+    `html:root{--radius-card:${num(theme.radius, 0, 48, 30)}px;--hero-max:${num(t.heroMax, 48, 220, 140)}px;--h2-max:${num(t.h2Max, 32, 120, 72)}px;` +
       `--hero-weight:${Math.round(num(t.heroWeight, 100, 900, 600))};--h2-weight:${Math.round(num(t.h2Weight, 100, 900, 500))};--tracking:${num(t.tracking, -0.1, 0.1, -0.04)}em}`,
   ].join("");
 }

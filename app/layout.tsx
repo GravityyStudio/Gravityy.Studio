@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Roboto, Roboto_Flex } from "next/font/google";
+import { Inter } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import Providers from "@/components/Providers";
@@ -13,12 +13,9 @@ import { ContentProvider } from "@/components/ContentProvider";
 import "./tokens.css";
 import "./globals.css";
 
-// Roboto for text and UI; Roboto Flex (variable, set at 800–900) only for the hero headline and footer wordmark.
-// next/font self-hosts both at build time (no request to Google from the browser) with metric-matched fallbacks.
-// Only the latin subset is preloaded; the other subsets (latin-ext carries the rupee sign) are still declared with
-// unicode-range and download on demand. The earlier brand files stay in app/fonts but are not loaded.
-const roboto = Roboto({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const robotoFlex = Roboto_Flex({ subsets: ["latin"], variable: "--font-display", display: "optional" }); // optional: never shifts the hero after load
+// Inter (variable, so 400/500/600 come from one file), self-hosted by next/font with a metric-matched fallback.
+// Only the latin subset is preloaded; latin-ext (which carries the rupee sign) is declared and loads on demand.
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 const GA = process.env.NEXT_PUBLIC_GA_ID;
 
@@ -38,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#f5f5f5",
   colorScheme: "dark",
 };
 
@@ -46,7 +43,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const content = await getContent();
   return (
-    <html lang="en-IN" className={`${roboto.variable} ${robotoFlex.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={inter.variable} suppressHydrationWarning>
       <head>
         {/* Before first paint: flag JS (hero intro pre-states) and apply the saved/OS theme, so neither flashes. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
