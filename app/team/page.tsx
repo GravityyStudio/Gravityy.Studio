@@ -1,4 +1,5 @@
 import PageHero from "@/components/PageHero";
+import ClosingCta from "@/components/home/ClosingCta";
 import JsonLd from "@/components/JsonLd";
 import Button from "@/components/ui/Button";
 import Team from "@/components/home/Team";
@@ -12,7 +13,12 @@ export default async function TeamPage() {
   return (
     <main id="main">
       <JsonLd data={breadcrumbLd([["Team", "/team"]])} />
-      <PageHero crumbs={[["Team", "/team"]]} title="Our team" label="The studio" lede="One team designs, builds and automates, so you deal with the same people from the first call to the last release." />
+      <PageHero
+        crumbs={[["Team", "/team"]]}
+        title="Our team"
+        label="The studio"
+        lede="One team designs, builds and automates, so you deal with the same people from the first call to the last release."
+      />
       <Team
         empty={
           <section data-theme="light" aria-label="Meet the team" className="pb-section">
@@ -25,6 +31,7 @@ export default async function TeamPage() {
           </section>
         }
       />
+      <ClosingCta />
     </main>
   );
 }

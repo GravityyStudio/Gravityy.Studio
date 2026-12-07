@@ -8,16 +8,19 @@ import { fullFor, posterIfAny, type Case } from "@/lib/casePosters";
  * into it. As a card scrolls into view the screens rise out of the folder and fan open (data-rise); hovering lifts
  * them a little further. Name and sector top-left, the year-free sector line, an arrow button bottom-right.
  */
-export default async function WorkFolders() {
-  const cases = ((await getContent()).cases as Case[]).filter((c) => posterIfAny(c.slug));
+type Props = { id?: string; eyebrow?: string; title?: string; limit?: number };
+
+export default async function WorkFolders({ id = "work", eyebrow = "Selected work", title = "Built, shipped, live.", limit = 0 }: Props) {
+  const all = ((await getContent()).cases as Case[]).filter((c) => posterIfAny(c.slug));
+  const cases = limit ? all.slice(0, limit) : all;
   return (
-    <section id="work" data-theme="light" aria-labelledby="work-h" className="py-section">
+    <section id={id} data-theme="light" aria-labelledby={`${id}-h`} className="py-section">
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow">Selected work</p>
-            <h2 id="work-h" data-split="scroll" className="mt-4 text-[clamp(36px,5vw,72px)] font-semibold leading-[1] tracking-[-0.04em]">
-              Built, shipped, live.
+            <p className="eyebrow">{eyebrow}</p>
+            <h2 id={`${id}-h`} data-split="scroll" className="mt-4 text-[clamp(36px,5vw,72px)] font-semibold leading-[1] tracking-[-0.04em]">
+              {title}
             </h2>
           </div>
           <Link href="/work" className="arrow-link inline-flex min-h-[44px] items-center text-[15px] font-medium">

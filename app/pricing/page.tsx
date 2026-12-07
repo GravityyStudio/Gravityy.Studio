@@ -1,5 +1,6 @@
 import PageHero from "@/components/PageHero";
-import WorkGrid from "@/components/work/WorkGrid";
+import ClosingCta from "@/components/home/ClosingCta";
+import WorkFolders from "@/components/home/WorkFolders";
 import HomePricing from "@/components/home/HomePricing";
 import Configurator from "@/components/Configurator";
 import HomeFaq from "@/components/home/HomeFaq";
@@ -17,8 +18,9 @@ export default async function PricingPage() {
       <PageHero crumbs={[["Pricing", "/pricing"]]} title={pages.pricing.title} lede={pages.pricing.lede} />
       <HomePricing />
       <Configurator />
-      <WorkGrid id="recent" title="Recent work" limit={3} />
+      <WorkFolders id="recent" eyebrow="Recent work" title="Built, shipped, live." limit={2} />
       <HomeFaq />
+      <ClosingCta />
     </main>
   );
 }

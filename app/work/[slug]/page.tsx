@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import Link from "@/components/ui/SmartLink";
 import PageHero from "@/components/PageHero";
+import ClosingCta from "@/components/home/ClosingCta";
 import JsonLd from "@/components/JsonLd";
 import Button from "@/components/ui/Button";
 import { getContent } from "@/lib/content";
@@ -36,11 +37,13 @@ export default async function CaseStudy({ params }: { params: Params }) {
   const next = cases[(i + 1) % cases.length];
   const name = c.title.split(":")[0];
   const live = c.url && !c.url.includes("gravityystudio.com");
-  const story = ([
-    ["The brief", c.brief],
-    ["What we did", c.approach],
-    ["The outcome", c.outcome],
-  ] as [string, string | undefined][]).filter((x): x is [string, string] => !!x[1]);
+  const story = (
+    [
+      ["The brief", c.brief],
+      ["What we did", c.approach],
+      ["The outcome", c.outcome],
+    ] as [string, string | undefined][]
+  ).filter((x): x is [string, string] => !!x[1]);
 
   return (
     <main id="main">
@@ -50,7 +53,15 @@ export default async function CaseStudy({ params }: { params: Params }) {
             ["Work", "/work"],
             [name, `/work/${c.slug}`],
           ]),
-          { "@context": "https://schema.org", "@type": "CreativeWork", name: c.title, about: c.sector, abstract: c.summary, url: `${SITE}/work/${c.slug}`, creator: { "@id": ORG } },
+          {
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            name: c.title,
+            about: c.sector,
+            abstract: c.summary,
+            url: `${SITE}/work/${c.slug}`,
+            creator: { "@id": ORG },
+          },
         ]}
       />
       <PageHero
@@ -98,7 +109,10 @@ export default async function CaseStudy({ params }: { params: Params }) {
         </dl>
       </section>
 
-      <section aria-label="Case study" className={`container-x flex flex-col gap-14 ${story.length ? "pb-[clamp(48px,7vw,96px)]" : "pb-[clamp(40px,5vw,64px)]"}`}>
+      <section
+        aria-label="Case study"
+        className={`container-x flex flex-col gap-14 ${story.length ? "pb-[clamp(48px,7vw,96px)]" : "pb-[clamp(40px,5vw,64px)]"}`}
+      >
         {/* The write-up shows only once the CMS case entry has it (brief / approach / outcome) */}
         {story.map(([h, body]) => (
           <div key={h} className="grid gap-4 lg:grid-cols-12 lg:gap-x-8">
@@ -110,7 +124,12 @@ export default async function CaseStudy({ params }: { params: Params }) {
         ))}
         <div className="flex flex-wrap gap-3">
           {live && (
-            <a href={c.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center gap-2 rounded-pill px-6 font-semibold hairline hover:bg-fg/[0.06]">
+            <a
+              href={c.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-pill px-6 font-semibold hairline hover:bg-fg/[0.06]"
+            >
               View live site <ArrowUpRight size={16} aria-hidden="true" />
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
@@ -123,17 +142,24 @@ export default async function CaseStudy({ params }: { params: Params }) {
 
       {next.slug !== c.slug && (
         <section aria-label="Next project" className="container-x">
-          <Link href={`/work/${next.slug}`} className="group flex items-center justify-between gap-6 rounded-xl bg-surface p-8 hairline transition-colors hover:bg-raised">
+          <Link
+            href={`/work/${next.slug}`}
+            className="group flex items-center justify-between gap-6 rounded-xl bg-surface p-8 hairline transition-colors hover:bg-raised"
+          >
             <span className="flex flex-col gap-2">
               <span className=" text-[13px] text-muted">Next project</span>
               <span className="display !text-[clamp(21px,2.8vw,42px)]">{next.title.split(":")[0]}</span>
             </span>
-            <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-pill hairline transition-transform duration-500 group-hover:-rotate-45">
+            <span
+              aria-hidden="true"
+              className="grid h-12 w-12 shrink-0 place-items-center rounded-pill hairline transition-transform duration-500 group-hover:-rotate-45"
+            >
               →
             </span>
           </Link>
         </section>
       )}
+      <ClosingCta />
     </main>
   );
 }

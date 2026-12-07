@@ -1,9 +1,10 @@
 import Link from "@/components/ui/SmartLink";
-import WorkGrid from "@/components/work/WorkGrid";
+import WorkFolders from "@/components/home/WorkFolders";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
+import ClosingCta from "@/components/home/ClosingCta";
 import { SERVICE_PHOTOS, pexelsImage } from "@/lib/pexels";
 import QuoteButton from "@/components/QuoteButton";
 import ProcessSteps from "@/components/home/ProcessSteps";
@@ -44,12 +45,35 @@ export default async function ServicePage({ params }: Params) {
 
   return (
     <main id="main">
-      <JsonLd data={[breadcrumbLd([["Services", "/services"], [s.name, `/services/${s.id}`]]), serviceLd(s, s.prices.lean)]} />
-      <PageHero crumbs={[["Services", "/services"], [s.name, `/services/${s.id}`]]} title={s.name} lede={s.desc} />
+      <JsonLd
+        data={[
+          breadcrumbLd([
+            ["Services", "/services"],
+            [s.name, `/services/${s.id}`],
+          ]),
+          serviceLd(s, s.prices.lean),
+        ]}
+      />
+      <PageHero
+        crumbs={[
+          ["Services", "/services"],
+          [s.name, `/services/${s.id}`],
+        ]}
+        title={s.name}
+        lede={s.desc}
+      />
       {SERVICE_PHOTOS[s.id] && (
         <div className="container-x pb-[clamp(48px,7vw,96px)]">
           <div data-panel className="relative aspect-[21/9] overflow-hidden rounded-xl bg-surface">
-            <Image src={pexelsImage(SERVICE_PHOTOS[s.id])} alt={SERVICE_PHOTOS[s.id].alt} fill priority sizes="(min-width:1280px) 1216px, 100vw" quality={65} className="object-cover" />
+            <Image
+              src={pexelsImage(SERVICE_PHOTOS[s.id])}
+              alt={SERVICE_PHOTOS[s.id].alt}
+              fill
+              priority
+              sizes="(min-width:1280px) 1216px, 100vw"
+              quality={65}
+              className="object-cover"
+            />
           </div>
         </div>
       )}
@@ -85,8 +109,8 @@ export default async function ServicePage({ params }: Params) {
               ))}
             </ul>
             <p className="max-w-[48ch] text-[16px] leading-relaxed">
-              Every {s.name.toLowerCase()} engagement follows the same fixed, visible process, ships with tracking from day one, and you own the code, design files
-              and accounts.
+              Every {s.name.toLowerCase()} engagement follows the same fixed, visible process, ships with tracking from day one, and you own the code, design
+              files and accounts.
             </p>
           </div>
 
@@ -105,7 +129,10 @@ export default async function ServicePage({ params }: Params) {
             </dl>
             <div className="mt-2 flex flex-wrap items-center gap-3">
               <QuoteButton prefill={prefill} label="Talk to us first" />
-              <Link href="/pricing#configurator" className="group inline-flex min-h-[48px] items-center gap-2 px-2 text-[16px] font-medium underline decoration-fg/30 underline-offset-4 hover:decoration-fg">
+              <Link
+                href="/pricing#configurator"
+                className="group inline-flex min-h-[48px] items-center gap-2 px-2 text-[16px] font-medium underline decoration-fg/30 underline-offset-4 hover:decoration-fg"
+              >
                 Combine services <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
             </div>
@@ -144,13 +171,15 @@ export default async function ServicePage({ params }: Params) {
       )}
 
       <ProcessSteps />
-      <WorkGrid id="recent" title="Recent work" limit={3} />
+      <WorkFolders id="recent" eyebrow="Recent work" title="Built, shipped, live." limit={2} />
       <HomeServices
         id="more"
+        eyebrow="More services"
         heading="Other services"
         items={others.map((o) => ({ label: o.name, desc: o.desc, href: `/services/${o.id}` }))}
         more={{ href: "/services", label: "All services and the live estimate" }}
       />
+      <ClosingCta />
     </main>
   );
 }

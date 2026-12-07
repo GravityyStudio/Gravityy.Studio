@@ -22,7 +22,7 @@ const ICONS: Record<string, LucideIcon> = {
  * built from the steps' measured positions (so it never stretches), and redrawn on resize. Without motion, the whole
  * line and every step are shown.
  */
-export default function ProcessPath() {
+export default function ProcessPath({ link = true }: { link?: boolean }) {
   const { process } = useContent();
   const root = useRef<HTMLElement>(null);
 
@@ -102,12 +102,14 @@ export default function ProcessPath() {
           From idea to launch, step by step.
         </h2>
         <p className="mt-5 max-w-[40ch] text-[17px] text-white/70">One team from the first call to launch day. Clear steps, no surprises.</p>
-        <Link href="/process" className="arrow-link mt-5 inline-flex min-h-[44px] items-center text-[15px] font-medium text-[rgb(var(--accent))]">
-          See how we work{" "}
-          <span aria-hidden="true" className="arrow ml-1">
-            →
-          </span>
-        </Link>
+        {link && (
+          <Link href="/process" className="arrow-link mt-5 inline-flex min-h-[44px] items-center text-[15px] font-medium text-[rgb(var(--accent))]">
+            See how we work{" "}
+            <span aria-hidden="true" className="arrow ml-1">
+              →
+            </span>
+          </Link>
+        )}
 
         <div data-path-box className="relative mt-10">
           <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
