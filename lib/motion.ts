@@ -59,7 +59,12 @@ function reveals(root: ParentNode) {
   });
 }
 
-function splits(root: ParentNode, splitters: SplitType[]) {
+/** Splitting text is costly layout work, so each element is split only as it nears the viewport, not all on load. */
+// The tweens are built later, in a callback, so they're added to `ctx` for initMotion's cleanup to revert.
+const onApproach = (ctx: gsap.Context, el: HTMLElement, fn: () => void) =>
+  ScrollTrigger.create({ trigger: el, start: "top bottom+=300", once: true, onEnter: () => ctx.add(fn) });
+
+function splits(root: ParentNode, splitters: SplitType[], ctx: gsap.Context) {
   all(root, "[data-split]").forEach((el) => {
     if (el.dataset.split === "chars") {
       const s = new SplitType(el, { types: "words,chars" });
@@ -67,24 +72,29 @@ function splits(root: ParentNode, splitters: SplitType[]) {
       gsap.from(s.chars, { opacity: 0.15, duration: 0.01, stagger: 0.03, ease: "none", delay: 0.2 });
       return;
     }
-    const s = new SplitType(el, { types: "lines" });
-    splitters.push(s);
-    (s.lines ?? []).forEach((line) => {
-      const mask = document.createElement("span");
-      mask.className = "line-mask";
-      line.parentNode?.insertBefore(mask, line);
-      mask.appendChild(line);
+    onApproach(ctx, el, () => {
+      const s = new SplitType(el, { types: "lines" });
+      splitters.push(s);
+      (s.lines ?? []).forEach((line) => {
+        const mask = document.createElement("span");
+        mask.className = "line-mask";
+        line.parentNode?.insertBefore(mask, line);
+        mask.appendChild(line);
+      });
+      gsap.from(s.lines, { yPercent: 110, duration: 1, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: el, start: "top 85%", once: true } });
     });
-    gsap.from(s.lines, { yPercent: 110, duration: 1, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: el, start: "top 85%", once: true } });
   });
 }
 
-function wordFill(root: ParentNode, splitters: SplitType[]) {
-  all(root, "[data-fill]").forEach((el) => {
-    const s = new SplitType(el, { types: "words" });
-    splitters.push(s);
-    gsap.fromTo(s.words, { opacity: 0.2 }, { opacity: 1, stagger: 0.05, ease: "none", scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 45%", scrub: true } });
-  });
+// Words start at 45%: dimmer fails text contrast (WCAG 3:1 for large text) before the scroll fills them in.
+function wordFill(root: ParentNode, splitters: SplitType[], ctx: gsap.Context) {
+  all(root, "[data-fill]").forEach((el) =>
+    onApproach(ctx, el, () => {
+      const s = new SplitType(el, { types: "words" });
+      splitters.push(s);
+      gsap.fromTo(s.words, { opacity: 0.45 }, { opacity: 1, stagger: 0.05, ease: "none", scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 45%", scrub: true } });
+    }),
+  );
 }
 
 function drift(root: ParentNode) {
@@ -134,17 +144,18 @@ export function initMotion(root: ParentNode): () => void {
   }
   const splitters: SplitType[] = [];
   reveals(root);
-  splits(root, splitters);
-  wordFill(root, splitters);
+  const lazy = gsap.context(() => {});
+  splits(root, splitters, lazy);
+  wordFill(root, splitters, lazy);
   expandVideo(root);
   drift(root);
   counters(root);
-  // measure again once fonts and images have settled
-  document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  // measure again once fonts and images have settled (one refresh: each one forces a full layout)
   const onLoad = () => ScrollTrigger.refresh();
   window.addEventListener("load", onLoad, { once: true });
   return () => {
     window.removeEventListener("load", onLoad);
+    lazy.revert();
     splitters.forEach((s) => s.revert());
   };
 }
