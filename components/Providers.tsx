@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { LazyMotion, MotionConfig } from "framer-motion";
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { prefersReduced } from "@/lib/motion";
 import ContactModal from "./ContactModal";
 
@@ -27,13 +28,18 @@ export default function Providers({ children }: { children: ReactNode }) {
   const [contact, setContact] = useState<{ open: boolean; prefill: string }>({ open: false, prefill: "" });
   const lenis = useRef<Lenis | null>(null);
 
-  // Lenis smooth wheel scrolling on its own animation frame (touch keeps native momentum); off under reduced motion.
-  // It scrolls the window itself, so anything listening to native scroll events (ScrollTrigger included) still works.
+  // Lenis smooth wheel scrolling (≈1.1s inertia, wheel only; touch keeps native momentum), driven by GSAP's ticker so
+  // Lenis and ScrollTrigger share one clock (without it, scrubbed animations jitter). Off under reduced motion.
   useEffect(() => {
     if (prefersReduced()) return;
-    const l = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95, smoothWheel: true, autoRaf: true });
+    const l = new Lenis({ duration: 1.1, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
     lenis.current = l;
+    l.on("scroll", ScrollTrigger.update);
+    const tick = (t: number) => l.raf(t * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
     return () => {
+      gsap.ticker.remove(tick);
       l.destroy();
       lenis.current = null;
     };
@@ -109,6 +115,7 @@ export default function Providers({ children }: { children: ReactNode }) {
           lenis.current?.scrollTo(0, { immediate: true, force: true });
           window.scrollTo(0, 0);
         }
+        ScrollTrigger.refresh();
       });
     });
     return () => cancelAnimationFrame(id);
