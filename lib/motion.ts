@@ -40,6 +40,10 @@ export function prefersReduced() {
 //   data-expand-video    an inset rounded frame opens to full-bleed, scrubbed
 //   data-count="11"      counts up once (the final value stays in the HTML; data-suffix appends "+", "%"…)
 //   data-drift="-8"      drifts sideways by that many % of its width while it scrolls past (the hero's strip)
+//   data-split="chars"   types in letter by letter once it enters (a caret blinks after it while typing)
+//   data-rise            work folders: the screens inside rise out of the folder as the card scrolls into view
+//   data-grow            a small rounded tile grows into the full card as it scrolls in; [data-grow-blur] siblings
+//                        (the closing wordmark) blur and fade as it covers them
 import SplitType from "split-type";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
@@ -52,7 +56,11 @@ function reveals(root: ParentNode) {
     gsap.fromTo(el, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 85%", once: true } }),
   );
   all(root, "[data-stagger]").forEach((grid) => {
-    gsap.fromTo(grid.children, { y: 48, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: grid, start: "top 85%", once: true } });
+    gsap.fromTo(
+      grid.children,
+      { y: 48, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.9, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: grid, start: "top 85%", once: true } },
+    );
     all(grid, "img").forEach((img) =>
       gsap.fromTo(img, { scale: 1.08 }, { scale: 1, ease: "none", scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: true } }),
     );
@@ -67,9 +75,19 @@ const onApproach = (ctx: gsap.Context, el: HTMLElement, fn: () => void) =>
 function splits(root: ParentNode, splitters: SplitType[], ctx: gsap.Context) {
   all(root, "[data-split]").forEach((el) => {
     if (el.dataset.split === "chars") {
-      const s = new SplitType(el, { types: "words,chars" });
-      splitters.push(s);
-      gsap.from(s.chars, { opacity: 0.15, duration: 0.01, stagger: 0.03, ease: "none", delay: 0.2 });
+      onApproach(ctx, el, () => {
+        const s = new SplitType(el, { types: "words,chars" });
+        splitters.push(s);
+        gsap.from(s.chars, {
+          opacity: 0,
+          duration: 0.01,
+          stagger: 0.06,
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top 80%", once: true },
+          onStart: () => el.classList.add("is-typing"),
+          onComplete: () => el.classList.remove("is-typing"),
+        });
+      });
       return;
     }
     onApproach(ctx, el, () => {
@@ -92,14 +110,22 @@ function wordFill(root: ParentNode, splitters: SplitType[], ctx: gsap.Context) {
     onApproach(ctx, el, () => {
       const s = new SplitType(el, { types: "words" });
       splitters.push(s);
-      gsap.fromTo(s.words, { opacity: 0.45 }, { opacity: 1, stagger: 0.05, ease: "none", scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 45%", scrub: true } });
+      gsap.fromTo(
+        s.words,
+        { opacity: 0.45 },
+        { opacity: 1, stagger: 0.05, ease: "none", scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 45%", scrub: true } },
+      );
     }),
   );
 }
 
 function drift(root: ParentNode) {
   all(root, "[data-drift]").forEach((el) =>
-    gsap.fromTo(el, { xPercent: 0 }, { xPercent: parseFloat(el.dataset.drift ?? "-8"), ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } }),
+    gsap.fromTo(
+      el,
+      { xPercent: 0 },
+      { xPercent: parseFloat(el.dataset.drift ?? "-8"), ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } },
+    ),
   );
 }
 
@@ -111,6 +137,32 @@ function expandVideo(root: ParentNode) {
       { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: wrap, start: "top 85%", end: "top 15%", scrub: true } },
     ),
   );
+}
+
+function rise(root: ParentNode) {
+  all(root, "[data-rise]").forEach((card) => {
+    const imgs = all(card, "[data-rise-img]");
+    gsap.fromTo(
+      imgs,
+      { yPercent: 70, rotate: 0 },
+      {
+        yPercent: 0,
+        rotate: (i: number) => parseFloat(imgs[i].dataset.riseImg || "0"),
+        ease: "none",
+        stagger: 0.05,
+        scrollTrigger: { trigger: card, start: "top 95%", end: "top 40%", scrub: true },
+      },
+    );
+  });
+}
+
+function grow(root: ParentNode) {
+  all(root, "[data-grow]").forEach((card) => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: card, start: "top 95%", end: "top 25%", scrub: true } });
+    tl.fromTo(card, { clipPath: "inset(0% 34% 55% 34% round 40px)" }, { clipPath: "inset(0% 0% 0% 0% round 30px)", ease: "none" });
+    const blur = card.parentElement ? all(card.parentElement, "[data-grow-blur]") : [];
+    if (blur.length) tl.fromTo(blur, { filter: "blur(0px)", opacity: 1 }, { filter: "blur(8px)", opacity: 0.35, ease: "none" }, 0.35);
+  });
 }
 
 function counters(root: ParentNode) {
@@ -149,6 +201,8 @@ export function initMotion(root: ParentNode): () => void {
   wordFill(root, splitters, lazy);
   expandVideo(root);
   drift(root);
+  rise(root);
+  grow(root);
   counters(root);
   // measure again once fonts and images have settled (one refresh: each one forces a full layout)
   const onLoad = () => ScrollTrigger.refresh();

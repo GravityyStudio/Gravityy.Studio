@@ -1,21 +1,17 @@
-import Image from "next/image";
 import Link from "@/components/ui/SmartLink";
 import { LogoIcon } from "@/components/ui/Logo";
 import { getContent } from "@/lib/content";
-import { posterIfAny, type Case } from "@/lib/casePosters";
 
 /**
  * Hero: a black rounded panel under the fixed header. Behind it, soft orbs (one in the brand green) drift slowly under
  * a dot grid (CSS only; still under reduced motion). On it: the giant "Gravityy" wordmark rising from its mask, what we
- * do on the right, three facts the site already states, the intro, and a "Let's talk" card. Under the panel, a strip of
- * the real project screens drifts sideways with the scroll; each links to its live site.
+ * do on the right, three facts the site already states, the intro, and a "Let's talk" card.
  */
 export default async function HomeHero() {
   const { cases: all, services } = await getContent();
-  const cases = (all as Case[]).filter((c) => posterIfAny(c.slug));
   const facts = [`${services.length} services, one team`, `${all.length} portfolio projects`, "30 days of support"];
   return (
-    <section id="top" aria-labelledby="hero-h" className="overflow-hidden pb-section pt-2">
+    <section id="top" aria-labelledby="hero-h" className="overflow-hidden pt-2">
       <div data-theme="dark" className="relative mx-2 overflow-hidden rounded-[var(--r-lg)] bg-black sm:mx-3">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <span className="hero-orb left-[-15%] top-[-30%] h-[80%] w-[70%] bg-[radial-gradient(closest-side,rgb(var(--brand-green)/0.28),transparent)]" />
@@ -76,36 +72,6 @@ export default async function HomeHero() {
           </div>
         </div>
       </div>
-
-      <ul aria-label="Recent projects" data-drift="-6" className="mt-16 flex w-max gap-4 pl-[var(--gutter)]">
-        {[...cases, ...cases].map((c, i) => {
-          const name = c.title.split(":")[0];
-          const dup = i >= cases.length;
-          return (
-            <li key={`${c.slug}-${i}`} aria-hidden={dup || undefined}>
-              <a
-                href={c.url && !c.url.includes("gravityystudio.com") ? c.url : `/work/${c.slug}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                tabIndex={dup ? -1 : undefined}
-                className="media-zoom block w-[min(78vw,520px)] overflow-hidden rounded-[var(--r-lg)]"
-              >
-                <span className="relative block aspect-[4/3] bg-raised">
-                  <Image
-                    src={posterIfAny(c.slug)!}
-                    alt={dup ? "" : `${name}: ${c.alt}`}
-                    fill
-                    sizes="(min-width:768px) 520px, 78vw"
-                    quality={60}
-                    className="object-cover object-top"
-                  />
-                </span>
-                {!dup && <span className="sr-only">{name}, live site (opens in a new tab)</span>}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
     </section>
   );
 }
