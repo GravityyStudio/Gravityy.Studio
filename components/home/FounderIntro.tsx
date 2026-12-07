@@ -70,10 +70,10 @@ export default async function FounderIntro() {
 
         {/* the badge: a strap from the top, a clip, and the card, swinging from the clip */}
         <div aria-hidden="true" className="relative mx-auto h-[clamp(420px,42vw,560px)] w-[clamp(220px,22vw,300px)] lg:col-span-4 lg:col-start-9">
-          <div className="badge-swing absolute inset-x-0 -top-[200px] bottom-0 origin-top">
-            <span className="absolute left-1/2 top-0 h-[260px] w-7 -translate-x-1/2 bg-[rgb(var(--ink))] [background-image:repeating-linear-gradient(0deg,transparent_0_14px,rgb(255_255_255/0.08)_14px_16px)]" />
-            <span className="absolute left-1/2 top-[250px] h-8 w-10 -translate-x-1/2 rounded-md bg-[#c9c9c9]" />
-            <div className="absolute inset-x-0 bottom-0 top-[275px] overflow-hidden rounded-[22px] bg-[rgb(var(--ink))] shadow-[0_30px_60px_rgb(0_0_0/0.25)]">
+          <div className="badge-swing absolute inset-x-0 top-0 bottom-0 origin-top lg:-top-[200px]">
+            <span className="absolute left-1/2 top-0 h-[80px] w-7 -translate-x-1/2 lg:h-[260px] bg-[rgb(var(--ink))] [background-image:repeating-linear-gradient(0deg,transparent_0_14px,rgb(255_255_255/0.08)_14px_16px)]" />
+            <span className="absolute left-1/2 top-[70px] h-8 w-10 lg:top-[250px] -translate-x-1/2 rounded-md bg-[#c9c9c9]" />
+            <div className="absolute inset-x-0 bottom-0 top-[95px] overflow-hidden lg:top-[275px] rounded-[22px] bg-[rgb(var(--ink))] shadow-[0_30px_60px_rgb(0_0_0/0.25)]">
               {f.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element -- CMS portrait URL
                 <img src={f.photo} alt="" className="h-full w-full object-cover" />
