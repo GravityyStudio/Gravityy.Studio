@@ -2,29 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
-/* All colour, type, space, radius and motion values live in app/tokens.css (imported first by app/layout.tsx). */
+/* All values live in app/tokens.css (agency-motion-design tokens), imported first by app/layout.tsx. */
 
 @layer base {
   html {
-    background: rgb(var(--surface-base));
-    color-scheme: dark;
+    background: rgb(var(--canvas));
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply font-sans text-fg antialiased;
+    @apply font-sans antialiased;
+    background: rgb(var(--bg));
+    color: rgb(var(--fg));
     font-size: var(--font-size-base);
+    font-weight: var(--font-weight-body);
     line-height: var(--line-height-base);
     overflow-x: clip;
   }
   ::selection {
-    background: rgb(var(--action));
-    color: rgb(var(--text-on-dark));
+    background: rgb(var(--accent));
+    color: rgb(var(--white));
   }
-  /* 2px focus ring, offset 3px, on every focusable element */
+  /* 2px ring, 2px offset, in the accent: visible on light and on black */
   :focus-visible {
-    outline: 2px solid rgb(var(--focus-ring));
-    outline-offset: 3px;
-    border-radius: var(--r-chip);
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+    border-radius: inherit;
   }
   h1,
   h2,
@@ -39,9 +41,8 @@
     color: rgb(var(--placeholder));
   }
   [id] {
-    scroll-margin-top: 88px;
+    scroll-margin-top: 96px;
   }
-  /* Sections focused programmatically after in-page navigation shouldn't draw a ring. */
   [tabindex="-1"]:focus {
     outline: none;
   }
@@ -49,12 +50,12 @@
 
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-container px-6;
+    @apply mx-auto w-full max-w-container;
+    padding-inline: var(--gutter);
   }
   .section {
     @apply relative py-section;
   }
-  /* Skip layout/paint of far-off sections until they approach the viewport. Not used on pinned/sticky/modal sections. */
   .cv {
     content-visibility: auto;
     contain-intrinsic-size: auto 1100px;
@@ -66,39 +67,53 @@
   .card {
     @apply rounded-card bg-surface;
   }
-  /* retired outline (surfaces separate by tone); kept so existing markup stays valid */
   .hairline {
+    box-shadow: var(--shadow-2);
   }
   .glass {
-    background: rgb(var(--surface-raised));
+    background: rgb(var(--surface));
   }
-  /* Section headings: clamp(32px, 4vw, 56px), 700, -0.03em */
+  /* Section headings */
   .display {
     font-size: var(--display-size);
     font-weight: var(--display-weight);
     letter-spacing: var(--display-tracking);
     line-height: var(--display-leading);
   }
+  /* Giant page and section titles */
+  .display-lg {
+    font-size: var(--text-display-lg);
+    font-weight: var(--font-weight-display);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
+  }
+  .display-sm {
+    font-size: var(--text-display-sm);
+    font-weight: var(--font-weight-display);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
+  }
 
-  /* ---- Buttons: default · hover · focus-visible · active · disabled · loading · error ----
-     [data-state] forces a state for the states page (/states). */
+  /* ---- Pill buttons: default · hover · focus-visible · active · disabled · loading · error ----
+     [data-state] forces a state on /states. Primary is the section's inverse (black on light, white on dark);
+     hover takes the one accent. */
   .btn {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm px-6 text-[16px] font-medium;
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill px-6 text-[16px] font-medium;
     transition:
-      background-color var(--dur-1) var(--ease),
-      color var(--dur-1) var(--ease),
-      box-shadow var(--dur-1) var(--ease),
-      transform var(--dur-1) var(--ease),
-      opacity var(--dur-1) var(--ease);
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out),
+      opacity var(--dur-fast) var(--ease-out);
   }
   .btn:active,
   .btn[data-state="active"] {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
   .btn:focus-visible,
   .btn[data-state="focus"] {
-    outline: 2px solid rgb(var(--focus-ring));
-    outline-offset: 3px;
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
   }
   .btn:disabled,
   .btn[aria-disabled="true"],
@@ -111,68 +126,53 @@
   .btn[data-state="loading"] {
     cursor: progress;
   }
-  /* error: a 2px red ring outside the button, darker red on light bands (.btn-dark) */
   .btn[data-state="error"],
   .btn[aria-invalid="true"] {
     box-shadow: 0 0 0 2px rgb(var(--danger));
   }
-  .btn-dark[data-state="error"],
-  .btn-dark[aria-invalid="true"] {
-    box-shadow: 0 0 0 2px rgb(var(--danger-light));
-  }
   .btn-primary {
-    background: rgb(var(--action));
-    color: rgb(var(--text-on-dark));
+    background: rgb(var(--fg));
+    color: rgb(var(--bg));
   }
   .btn-primary:not(:disabled):hover,
-  .btn-primary[data-state="hover"],
-  .btn-primary:not(:disabled):active {
-    background: rgb(var(--action-hover));
+  .btn-primary[data-state="hover"] {
+    background: rgb(var(--accent));
+    color: rgb(var(--white));
+  }
+  .btn-secondary {
+    background: rgb(var(--surface));
+    color: rgb(var(--fg));
+  }
+  .btn-secondary:not(:disabled):hover,
+  .btn-secondary[data-state="hover"] {
+    background: rgb(var(--fg));
+    color: rgb(var(--bg));
   }
   .btn-ghost {
     background: transparent;
-    color: rgb(var(--text-on-dark));
+    color: rgb(var(--fg));
+    box-shadow: inset 0 0 0 1px rgb(var(--line-strong));
   }
   .btn-ghost:not(:disabled):hover,
   .btn-ghost[data-state="hover"] {
-    background: rgb(var(--surface-raised));
-  }
-  /* white button on the blue CTA band */
-  .btn-white {
-    background: rgb(var(--text-on-dark));
-    color: rgb(var(--text-primary));
-  }
-  .btn-white:not(:disabled):hover,
-  .btn-white[data-state="hover"] {
-    background: rgb(var(--surface-muted));
-  }
-  .btn-white:focus-visible,
-  .btn-white[data-state="focus"] {
-    outline-color: rgb(var(--text-on-dark));
-  }
-  /* dark button on light bands */
-  .btn-dark {
-    background: rgb(var(--text-primary));
-    color: rgb(var(--text-on-dark));
-  }
-  .btn-dark:not(:disabled):hover,
-  .btn-dark[data-state="hover"] {
-    background: rgb(var(--text-secondary));
-  }
-  .btn-dark:focus-visible,
-  .btn-dark[data-state="focus"] {
-    outline-color: rgb(var(--action));
+    background: rgb(var(--fg));
+    color: rgb(var(--bg));
   }
 
-  /* ---- Inputs: 48px, 8px radius, 1px border on dark, label always above ---- */
+  /* ---- Pill inputs, label above ---- */
   .input,
   .field {
-    @apply min-h-[48px] w-full rounded-sm px-4 text-[16px] text-fg;
-    background: rgb(var(--surface-base));
-    border: 1px solid rgb(var(--input-line));
+    @apply min-h-[48px] w-full rounded-pill px-5 text-[16px];
+    background: rgb(var(--input));
+    color: rgb(var(--fg));
+    border: 1px solid transparent;
     transition:
-      border-color var(--dur-1) var(--ease),
-      box-shadow var(--dur-1) var(--ease);
+      border-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+  textarea.input,
+  textarea.field {
+    @apply rounded-[var(--r-lg)] py-3;
   }
   .field {
     @apply py-3;
@@ -180,14 +180,14 @@
   .input:hover,
   .field:hover,
   .input[data-state="hover"] {
-    border-color: rgb(var(--text-on-dark-muted));
+    border-color: rgb(var(--line-strong));
   }
   .input:focus,
   .field:focus,
   .input[data-state="focus"] {
     outline: none;
-    border-color: rgb(var(--focus-ring));
-    box-shadow: 0 0 0 1px rgb(var(--focus-ring));
+    border-color: rgb(var(--accent));
+    box-shadow: 0 0 0 1px rgb(var(--accent));
   }
   .input[aria-invalid="true"],
   .field[aria-invalid="true"],
@@ -201,10 +201,88 @@
     cursor: not-allowed;
   }
 
-  /* ---- Chips: 4px radius ---- */
+  /* ---- Chips ---- */
   .chip {
-    @apply inline-flex items-center rounded-chip bg-raised px-2.5 py-1 text-[14px] text-fg;
+    @apply inline-flex min-h-[36px] items-center rounded-pill px-4 text-[14px];
+    background: rgb(var(--surface));
+    color: rgb(var(--fg));
   }
+
+  /* ---- Hover micro-interactions ---- */
+  .arrow-link .arrow {
+    display: inline-block;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .arrow-link:hover .arrow,
+  .arrow-link:focus-visible .arrow {
+    transform: translate(2px, -2px);
+  }
+  .media-zoom img {
+    transition: transform var(--dur-slower) var(--ease-out);
+  }
+  .media-zoom:hover img {
+    transform: scale(1.03);
+  }
+  /* skeleton tile while media loads (the image covers it once painted) */
+  .skeleton {
+    background: linear-gradient(90deg, rgb(var(--raised)) 0%, rgb(var(--sunken)) 50%, rgb(var(--raised)) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---- Motion gates: content shows without JS; js-motion is set before paint only when motion is allowed ---- */
+.js-motion [data-reveal],
+.js-motion [data-stagger] > * {
+  opacity: 0;
+}
+.line-mask {
+  overflow: hidden;
+  display: block;
+  padding-bottom: 0.08em;
+}
+/* The hero's lines rise from their masks on load (CSS, so they never wait for JS) */
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.hero-line > span {
+  display: block;
+  animation: hero-line 0.8s var(--ease-out) both;
+}
+.hero-line:nth-child(2) > span {
+  animation-delay: 0.08s;
+}
+@keyframes hero-line {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+/* ---- Header: full bar → condensed floating pill, hidden on fast scroll-down, inverted over dark sections ---- */
+[data-header] {
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+[data-header].is-hidden {
+  transform: translateY(-140%);
+}
+[data-header] .nav-pill {
+  transition:
+    background-color var(--dur-normal) var(--ease-out),
+    box-shadow var(--dur-normal) var(--ease-out),
+    gap var(--dur-slow) var(--ease-out);
+}
+[data-header].is-condensed .nav-pill {
+  background: rgb(var(--white));
+  color: rgb(var(--ink));
+  box-shadow: var(--shadow-float);
 }
 
 /* Lenis */
@@ -221,7 +299,7 @@ html.lenis body {
 
 /* Printing an invoice: only the document. */
 @media print {
-  header.nav-intro,
+  header,
   footer,
   .print\:hidden {
     display: none !important;
@@ -233,7 +311,7 @@ html.lenis body {
   }
 }
 
-/* App screens (portal / admin / checkout): soft rise-in; stagger with style={{ animationDelay }} */
+/* App screens (portal / admin / checkout): soft rise-in */
 .rise {
   animation: rise 0.3s var(--ease) both;
 }
@@ -243,7 +321,6 @@ html.lenis body {
     transform: translateY(8px);
   }
 }
-/* App screens: children of .stagger rise one after another (rows of a table, items of a list); capped at ~12 steps. */
 .stagger > * {
   animation: rise 0.3s var(--ease) both;
 }
@@ -258,8 +335,6 @@ html.lenis body {
 .stagger > *:nth-child(10) { animation-delay: 270ms; }
 .stagger > *:nth-child(11) { animation-delay: 300ms; }
 .stagger > *:nth-child(n + 12) { animation-delay: 330ms; }
-
-/* Progress and pipeline bars grow from the left (transform only). */
 .bar-grow {
   transform-origin: left center;
   animation: bar-grow 0.3s var(--ease) both;
@@ -269,10 +344,8 @@ html.lenis body {
     transform: scaleX(0);
   }
 }
-
-/* Cards that respond to the pointer (dashboards, links): a small lift; press-in on click. */
 .card-lift {
-  transition: transform var(--dur-1) var(--ease);
+  transition: transform var(--dur-fast) var(--ease);
 }
 @media (hover: hover) {
   .card-lift:hover {
@@ -282,11 +355,8 @@ html.lenis body {
 .card-lift:active {
   transform: translateY(0) scale(0.99);
 }
-/* retired pointer spotlight (kept as a no-op so dashboard markup stays valid) */
 .spotlight {
 }
-
-/* A changing figure settles in (the live price) */
 .step-swap {
   animation: step-swap 0.3s var(--ease) both;
 }
@@ -296,16 +366,8 @@ html.lenis body {
     transform: translateY(8px);
   }
 }
-
-/* The one orchestrated load: the hero's lines rise in once (transform + opacity), never on LCP-critical text. */
 .hero-in {
-  animation: hero-in 0.3s var(--ease) both;
-}
-@keyframes hero-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
+  animation: rise 0.3s var(--ease) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

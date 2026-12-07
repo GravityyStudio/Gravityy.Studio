@@ -2,70 +2,82 @@ import Link from "@/components/ui/SmartLink";
 import { getContent } from "@/lib/content";
 import FooterNewsletter from "./FooterNewsletter";
 
-const linkCls = "inline-flex min-h-[44px] items-center text-muted transition-colors duration-200 hover:text-fg";
+// The bare platform home pages in the CMS are placeholders, not profiles; only real profile links are shown.
+const isProfile = (href: string) => /^https?:\/\//.test(href) && !/^https?:\/\/(www\.)?[a-z]+\.com\/?$/i.test(href);
 
 /**
- * Footer: the newsletter and the link columns, the giant "gravityy" wordmark (the page's second signature moment,
- * decorative), then the © line with Privacy, Terms and the Pexels credit.
+ * Footer (black): the links in large type, each with an arrow that shifts on hover, then the newsletter, the language
+ * note, the © line and the legal links.
  */
 export default async function Footer() {
   const { site } = await getContent();
+  const big = [
+    ...(site.social ?? []).filter((s) => isProfile(s.href)).map((s) => ({ label: s.label, href: s.href, external: true })),
+    { label: "Email", href: `mailto:${site.email}`, external: true },
+    { label: "Projects", href: "/work", external: false },
+    { label: "Services", href: "/services", external: false },
+    { label: "Pricing", href: "/pricing", external: false },
+    { label: "Free audit", href: "/contact#audit", external: false },
+    { label: "Blog", href: "/blog", external: false },
+  ];
   return (
-    <footer className="cv relative overflow-hidden bg-bg pt-section">
-      <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-8">
-        <div className="flex flex-col gap-6 lg:col-span-4">
-          <p className="max-w-[30ch] text-[20px] leading-[32px]">Design, engineering and automation for teams that want one partner for the whole system.</p>
-          <FooterNewsletter />
+    <footer data-theme="dark" className="cv">
+      <div className="container-x pb-section pt-8">
+        <ul className="grid grid-cols-2 gap-x-8 gap-y-2 sm:grid-cols-3 lg:grid-cols-4">
+          {big.map((l) => {
+            const inner = (
+              <>
+                {l.label}
+                <span aria-hidden="true" className="arrow ml-1 text-[0.5em] text-muted">
+                  ↗
+                </span>
+                {l.external && !l.href.startsWith("mailto:") && <span className="sr-only"> (opens in a new tab)</span>}
+              </>
+            );
+            const cls = "arrow-link inline-flex min-h-[48px] items-center text-[clamp(24px,2.6vw,36px)] font-medium tracking-[-0.02em] transition-opacity hover:opacity-70";
+            return (
+              <li key={l.label}>
+                {l.external ? (
+                  <a href={l.href} className={cls} {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                    {inner}
+                  </a>
+                ) : (
+                  <Link href={l.href} className={cls}>
+                    {inner}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="mt-section grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-5">
+            <FooterNewsletter />
+          </div>
+          <div className="flex flex-col gap-2 text-[14px] text-muted lg:col-span-6 lg:col-start-7 lg:items-end">
+            <p className="flex flex-wrap items-center gap-x-5">
+              <Link href="/privacy" className="inline-flex min-h-[44px] items-center hover:text-fg">
+                Privacy Policy
+              </Link>
+              <Link href="/terms" className="inline-flex min-h-[44px] items-center hover:text-fg">
+                Terms
+              </Link>
+              <Link href={site.clientLoginHref} className="inline-flex min-h-[44px] items-center hover:text-fg">
+                Client login
+              </Link>
+              <span>
+                English · <span title="Hindi is coming soon">हिं coming soon</span>
+              </span>
+            </p>
+            <p>
+              © 2026 Gravityy Studio. Made in India, working worldwide. Stock photos and video:{" "}
+              <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-fg">
+                Pexels
+              </a>
+            </p>
+          </div>
         </div>
-        {site.FOOTER.map((c) => (
-          <nav key={c.title} aria-label={c.title} className="lg:col-span-2 lg:first-of-type:col-start-7">
-            <h2 className="mb-2 text-[16px] font-medium">{c.title}</h2>
-            <ul className="flex flex-col">
-              {c.links.map((l) => {
-                const href = l.href === "#audit" ? "/#audit" : l.href;
-                return (
-                  <li key={l.label}>
-                    {href.startsWith("/") ? (
-                      <Link href={href} className={linkCls}>
-                        {l.label}
-                      </Link>
-                    ) : (
-                      <a href={href} className={linkCls}>
-                        {l.label}
-                      </a>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-        ))}
-      </div>
-
-      {/* decorative: the name across the full width in the raised tone (SVG text, so it is a picture to assistive tech
-          and contrast checkers), scaled to the viewport with no horizontal scroll */}
-      <svg aria-hidden="true" focusable="false" viewBox="0 0 1000 230" className="mt-section block w-full select-none" preserveAspectRatio="xMidYMid meet">
-        <text x="500" y="182" textAnchor="middle" textLength="980" lengthAdjust="spacingAndGlyphs" className="fill-surface font-display" style={{ fontSize: 236, fontWeight: 900, letterSpacing: "-0.06em" }}>
-          gravityy
-        </text>
-      </svg>
-
-      <div className="container-x flex flex-col gap-2 py-8 text-[14px] text-muted lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-x-6">
-        <p>© 2026 Gravityy Studio. Made in India, working worldwide.</p>
-        <p className="flex flex-wrap items-center gap-x-5">
-          <Link href="/privacy" className={linkCls}>
-            Privacy
-          </Link>
-          <Link href="/terms" className={linkCls}>
-            Terms
-          </Link>
-          <span>
-            Stock photos and video:{" "}
-            <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer" className={`${linkCls} underline underline-offset-4`}>
-              Pexels
-            </a>
-          </span>
-        </p>
       </div>
     </footer>
   );

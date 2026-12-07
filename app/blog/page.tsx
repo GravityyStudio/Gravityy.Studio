@@ -16,32 +16,29 @@ export default async function BlogPage() {
   return (
     <main id="main">
       <JsonLd data={breadcrumbLd([["Blog", "/blog"]])} />
-      <PageHero crumbs={[["Blog", "/blog"]]} title={pages.blog.title} lede={pages.blog.lede} />
-      <section aria-labelledby="posts-h" className="py-[clamp(64px,8vw,112px)]">
+      <PageHero crumbs={[["Blog", "/blog"]]} title={pages.blog.title} lede={pages.blog.lede} letters />
+      <section data-theme="light" aria-labelledby="posts-h" className="pb-section">
         <div className="container-x">
-          <h2 id="posts-h" data-reveal className="display !text-[clamp(30px,4vw,56px)]">
+          <h2 id="posts-h" data-split="scroll" className="display">
             Latest notes
           </h2>
           {posts.length ? (
-            <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+            <ul data-stagger className="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 xl:grid-cols-4">
               {posts.map((p, i) => (
-                <li key={p.slug} data-panel>
-                  <Link
-                    href={`/blog/${p.slug}`}
-                    className="group flex h-full flex-col overflow-hidden rounded-xl bg-surface shadow-hairline transition-[transform,box-shadow] duration-[400ms] ease-brand hover:-translate-y-1.5 hover:shadow-glow-card"
-                  >
-                    <span className="relative block aspect-[16/10] overflow-hidden bg-raised">
+                <li key={p.slug}>
+                  <Link href={`/blog/${p.slug}`} className="group flex h-full flex-col gap-4 rounded-[var(--r-sm)]">
+                    <span className="skeleton media-zoom relative block aspect-[4/3] overflow-hidden rounded-[var(--r-sm)]">
                       {p.cover_url ? (
                         // eslint-disable-next-line @next/next/no-img-element -- covers are CMS URLs (Supabase Storage or external)
-                        <img src={p.cover_url} alt="" loading={i < 3 ? "eager" : "lazy"} decoding="async" className="h-full w-full object-cover transition-transform duration-700 ease-brand group-hover:scale-[1.05]" />
+                        <img src={p.cover_url} alt="" loading={i < 3 ? "eager" : "lazy"} decoding="async" className="relative h-full w-full object-cover" />
                       ) : (
-                        <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(80%_80%_at_70%_20%,rgb(var(--glow)/0.35),transparent_70%)]" />
+                        <span aria-hidden="true" className="absolute inset-0 bg-raised" />
                       )}
                     </span>
-                    <span className="flex flex-1 flex-col gap-3 p-6 sm:p-7">
+                    <span className="flex flex-1 flex-col gap-2">
                       <span className="text-[14px] text-muted">{postDate(p)}</span>
-                      <span className="text-[clamp(22px,2vw,28px)] font-semibold leading-tight">{p.title}</span>
-                      {p.excerpt && <span className="line-clamp-3 text-fg/80">{p.excerpt}</span>}
+                      <span className="text-[20px] font-semibold leading-tight tracking-[-0.02em]">{p.title}</span>
+                      {p.excerpt && <span className="line-clamp-3 text-[15px] text-muted">{p.excerpt}</span>}
                       <span className="mt-auto inline-flex items-center gap-1 pt-2 font-semibold">
                         Read <ArrowUpRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       </span>

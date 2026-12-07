@@ -37,10 +37,11 @@ export default {
         "input-line": v("input-line"),
         "danger-light": v("danger-light"),
         success: v("success"),
+        input: v("input"),
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "Roboto", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
+        display: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
         // system monospace, only for real code blocks (no web font is loaded for it)
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
@@ -63,7 +64,7 @@ export default {
       },
       boxShadow: { hairline: "var(--shadow-hairline)", accent: "var(--shadow-accent)", "glow-card": "var(--shadow-glow-card)", panel: "var(--shadow-panel)" },
       transitionTimingFunction: { brand: "var(--ease)" },
-      maxWidth: { container: "1280px" },
+      maxWidth: { container: "var(--container)" },
       borderRadius: { chip: "var(--r-chip)", card: "var(--radius-card, 24px)", sm: "var(--r-sm)", md: "var(--r-md)", lg: "var(--r-lg)", xl: "var(--r-xl)", "2xl": "var(--r-2xl)", pill: "var(--r-pill)" },
       // 8pt rhythm: 56px (mobile) → 96px (desktop) per side, so sections sit 112–192px apart.
       // section padding: 64px on phones, 108px from 820px (tokens.css --section-y)

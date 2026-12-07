@@ -1,16 +1,17 @@
 # Gravityy Studio: marketing site
 
-A multi-page marketing site for Gravityy Studio with dark and light themes. It's dark and minimal, with smooth scrolling. Built with Next.js 15 (App Router), TypeScript,
-Tailwind, GSAP + ScrollTrigger + SplitText, Lenis, Framer Motion (UI state only), Chart.js (lazy) and zod.
-The hero is a crossfading reel of Pexels + Pixabay motion clips.
+A multi-page marketing site for Gravityy Studio in a premium agency motion style: light (#f5f5f5) and black sections,
+giant Inter headings, a pill navigation and scroll-driven motion. Built with Next.js 15 (App Router), TypeScript,
+Tailwind, GSAP + ScrollTrigger, SplitType, Lenis, Framer Motion (accordion and menu) and zod.
 
 ```
 app/            layout (fonts, metadata, JSON-LD), pages (home, services, solutions, work, process, pricing, faq,
                 team, testimonials, blog, contact, privacy, terms), api/{contact,audit,newsletter,me,...},
                 admin + portal (signed-in), sitemap.ts, robots.ts, llms.txt, tokens.css, globals.css
-components/     Navbar, Footer, AuditForm, ContactModal, Providers (Lenis, Framer), CustomCursor, UtilityChips,
-                SocialIcons, home/* (sections), work/* (project cards + filters), motion/* (ScrollChoreo, ScrollRail)
-components/ui/  Button, Counter, AnimatedNumber, LoopVideo, BgVideo, Modal, BrandMark, BrandIcons, Honeypot
+components/     Navbar, Footer, AuditForm, ContactModal, ContactBlock, PageHero, Providers (Lenis on the GSAP ticker),
+                home/* (sections), work/* (project cards + filters), motion/MotionProvider (per-route motion)
+components/ui/  Button, Accordion, ExpandVideo, CopyEmail, Counter, AnimatedNumber, Modal, BrandMark, BrandIcons,
+                Honeypot, SmartLink
 data/*.json     all copy and data arrays (services, solutions, cases, process, stack, testimonials, team,
                 pricing, faq, site/nav/footer, theme); the CMS (Supabase `cms_entries`) overrides them
 lib/            content.ts (CMS + local fallback), seo.ts (metadata + JSON-LD), billing.ts, pexels.ts, motion.ts,

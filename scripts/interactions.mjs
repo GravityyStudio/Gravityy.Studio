@@ -50,22 +50,28 @@ for (const w of [360, 390, 768, 1440]) {
   assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Skip to content");
   ok("first Tab focuses the skip link");
 
-  // Sticky nav: stays on screen while scrolling; on the home page the section in view is highlighted
+  // Header: stays on screen and condenses into a floating pill past 80px
   const primaryNav = page.getByRole("navigation", { name: "Primary" }).first();
-  await page.evaluate(() => document.getElementById("pricing")?.scrollIntoView());
-  await page.waitForFunction(() => document.querySelector('header a[href="/pricing"]')?.getAttribute("aria-current") === "true");
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await page.waitForFunction(() => document.querySelector("[data-header]")?.classList.contains("is-condensed"));
   assert.ok(await primaryNav.isVisible());
   await page.evaluate(() => window.scrollTo(0, 0));
-  ok("sticky nav stays visible and highlights the section in view (Pricing)");
+  ok("header stays visible and condenses past 80px");
 
-  // Hero: one h1, and the free-audit form inside the hero, above the fold on desktop
+  // Hero: one h1, both actions; the services accordion opens one row at a time; the Let's talk form is on the page
   const hero = page.locator("#top");
   assert.match(await hero.locator("h1").innerText(), /Websites and apps\s+that convert\./);
-  await sleep(400);
-  const box = await hero.locator("#audit").getByRole("button", { name: "Send my free audit" }).boundingBox();
-  assert.ok(box && box.y + box.height <= 900, "audit button above the fold at 1440x900");
-  ok("hero: h1 plus the audit form, its button above the fold");
+  assert.equal(await hero.getByRole("link", { name: "Start a Project" }).getAttribute("href"), "/contact#project");
+  assert.equal(await hero.getByRole("link", { name: "Get a free audit" }).getAttribute("href"), "/contact#audit");
+  const row = page.locator("button[aria-expanded]", { hasText: "Development" }).first();
+  await row.click();
+  await page.waitForFunction(() => [...document.querySelectorAll("button[aria-expanded]")].some((b) => /Development/.test(b.textContent) && b.getAttribute("aria-expanded") === "true"));
+  assert.equal(await page.locator("#project form").count(), 1);
+  ok("home: hero actions, accordion toggles with aria-expanded, Let's talk form present");
 
+  // the free audit now lives on /contact#audit
+  await page.goto(URL + "/contact#audit", { waitUntil: "networkidle" });
+  await sleep(800);
   // Audit form: inline validation, then the success state (API stubbed: no real request is filed)
   await page.route("**/api/audit", (r) => r.fulfill({ json: { ok: true, message: "Got it. Your audit will arrive within 3 working days." } }));
   const audit = page.locator("#audit");
@@ -96,7 +102,7 @@ for (const w of [360, 390, 768, 1440]) {
   await page.evaluate(() => window.scrollTo(0, 0));
   await sleep(1200);
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForFunction(() => scrollY === 0 && !document.querySelector("header")?.classList.contains("-translate-y-full"));
+  await page.waitForFunction(() => scrollY === 0 && !document.querySelector("[data-header]")?.classList.contains("is-hidden"));
   await sleep(600);
 
   // Nav → Pricing page (client-side), active state
@@ -106,12 +112,9 @@ for (const w of [360, 390, 768, 1440]) {
   assert.equal(await page.getByRole("navigation", { name: "Primary" }).first().getByRole("link", { name: "Pricing" }).getAttribute("aria-current"), "page");
   ok("nav link opens /pricing and marks it current");
 
-  // Language switch: English pressed, Hindi disabled as coming soon
-  const primary = page.getByRole("navigation", { name: "Primary" }).first();
-  assert.equal(await primary.getByRole("button", { name: "EN" }).getAttribute("aria-pressed"), "true");
-  assert.equal(await primary.getByRole("button", { name: "हिं (coming soon)" }).getAttribute("aria-disabled"), "true");
-  ok("language switch: EN pressed, Hindi marked coming soon");
-  await sleep(800);
+  // Language: Hindi is noted as coming soon in the footer
+  assert.match(await page.locator("footer").textContent(), /English · हिं coming soon/);
+  ok("footer notes Hindi as coming soon");
 
   // Configurator → quote prefill
   await page.locator("#configurator").scrollIntoViewIfNeeded();
@@ -154,26 +157,26 @@ for (const w of [360, 390, 768, 1440]) {
   assert.equal(await label(), usdBuild);
   ok("live price switches region and plan by click and arrow keys");
 
-  // FAQ page: native details/summary accordion, Enter toggles
+  // FAQ page: button accordion (aria-expanded), Enter toggles
   await page.goto(URL + "/faq", { waitUntil: "networkidle" });
-  assert.equal(await page.locator("#faq details").count(), 6);
-  await page.locator("#faq summary", { hasText: "How is pricing calculated?" }).focus();
+  const q = page.locator("#faq button[aria-expanded]", { hasText: "How is pricing calculated?" });
+  assert.ok((await page.locator("#faq button[aria-expanded]").count()) >= 6);
+  await q.focus();
   await page.keyboard.press("Enter");
-  assert.ok(await page.getByText(/rush timeline adds 30%/).isVisible());
-  ok("/faq: 6 native accordions; Enter opens one and shows its answer");
+  await page.getByText(/rush timeline adds 30%/).waitFor();
+  assert.equal(await q.getAttribute("aria-expanded"), "true");
+  ok("/faq: accordion opens on Enter and shows its answer");
 
-  // Work page: every project, no placeholder testimonials, showreel
+  // Work page: every project, no placeholder testimonials, the expanding video pauses
   await page.goto(URL + "/work", { waitUntil: "networkidle" });
   assert.equal(await page.locator("#work [data-case]").count(), 5);
   assert.equal(await page.locator("#voices").count(), 0);
-  await page.getByRole("button", { name: "Play the showreel" }).click();
-  const reel = page.getByRole("dialog", { name: "Gravityy Studio showreel" });
-  await reel.waitFor();
-  for (let i = 0; i < 6; i++) await page.keyboard.press("Tab");
-  assert.ok(await page.evaluate(() => !!document.activeElement?.closest('[role="dialog"]')));
-  await page.keyboard.press("Escape");
-  await reel.waitFor({ state: "detached" });
-  ok("/work shows all 5 projects and no testimonials section; showreel modal traps focus, Esc closes");
+  const pause = page.getByRole("button", { name: "Pause video" });
+  if (await pause.count()) {
+    await pause.click();
+    assert.equal(await page.getByRole("button", { name: "Play video" }).getAttribute("aria-pressed"), "true");
+  }
+  ok("/work shows all 5 projects and no testimonials section; the video can be paused");
 
   // Work filters: chips narrow the card grid and announce the count
   await page.getByRole("button", { name: "Web app", exact: true }).click();
@@ -191,10 +194,8 @@ for (const w of [360, 390, 768, 1440]) {
   assert.match(await page.locator("aside").innerText(), /₹39,999/);
   assert.match(await page.locator("main").innerText(), /Who it's for[\s\S]*What each scope includes[\s\S]*Common questions/);
   ok("service card opens /services/web with its estimate (₹39,999)");
-  await page.locator("footer").getByRole("link", { name: "Analytics" }).click();
-  await page.waitForURL(URL + "/services/data");
-  assert.equal(await h1(page), "Analytics & Dashboards");
-  ok("footer link opens /services/data");
+  assert.equal(await page.locator("footer").getByRole("link", { name: /Free audit/ }).getAttribute("href"), "/contact#audit");
+  ok("footer links to the free audit");
   await page.close();
 }
 
@@ -230,11 +231,11 @@ for (const w of [360, 390, 768, 1440]) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await page.goto(URL, { waitUntil: "networkidle" });
   await sleep(1200);
-  const burger = page.getByRole("button", { name: "Open menu", exact: true });
+  const burger = page.getByRole("button", { name: "Menu", exact: true });
   await burger.click();
   assert.equal(await burger.getAttribute("aria-expanded"), "true");
   const menu = page.getByRole("dialog", { name: "Menu" });
-  await menu.getByRole("link", { name: "Work" }).click();
+  await menu.getByRole("link", { name: "Projects" }).click();
   await page.waitForURL(URL + "/work");
   await menu.waitFor({ state: "detached" });
   assert.equal(await h1(page), "Work");

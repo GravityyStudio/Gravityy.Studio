@@ -23,7 +23,7 @@ export const SERVICE_PHOTOS: Record<string, Photo> = {
   data: photo(10020092, "Tablet showing a web analytics dashboard"),
 };
 
-/** Background loops (desktop only, see BgVideo). */
+/** Video loops used by the expanding video bands (ExpandVideo). */
 export const VIDEOS = {
   hero: "https://videos.pexels.com/video-files/34567729/14646021_1280_720_30fps.mp4", // purple particle waves
   services: "https://videos.pexels.com/video-files/30345895/13007248_1280_720_30fps.mp4", // LED circuit

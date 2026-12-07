@@ -9,6 +9,8 @@ type Props = { eyebrow: string; title: string; email: string; role: string; tabs
 /** Frame for Portal + Admin (server component): header, role badge, sign-out, section tabs or a sidebar. */
 export default function AppShell({ eyebrow, title, email, role, tabs, aside, children }: Props) {
   return (
+    // App screens keep the dark theme on the light site
+    <div data-theme="dark" className="min-h-[100svh]">
     <main id="main" className="container-x min-h-[100svh] pb-section pt-[clamp(120px,14vw,160px)]">
       <header className="rise flex flex-col gap-6 border-b border-line pb-8 md:flex-row md:items-end md:justify-between">
         <div>
@@ -43,6 +45,7 @@ export default function AppShell({ eyebrow, title, email, role, tabs, aside, chi
         <div className="mt-10">{children}</div>
       )}
     </main>
+    </div>
   );
 }
 
