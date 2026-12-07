@@ -87,10 +87,14 @@ export default function Navbar() {
         data-header
         className={`nav-intro fixed inset-x-0 top-0 z-50 ${hidden && !open ? "is-hidden" : ""} ${condensed ? "is-condensed" : ""} ${onDark ? "on-dark" : ""}`}
       >
-        <nav aria-label="Primary" className="container-x flex h-[76px] items-center justify-between gap-4">
+        {/* phones: once scrolled, the whole bar becomes one white floating pill so it never sits on top of text */}
+        <nav
+          aria-label="Primary"
+          className={`container-x flex h-[76px] items-center justify-between gap-4 transition-[background-color,box-shadow,margin] duration-300 ${condensed ? "max-lg:mx-3 max-lg:mt-3 max-lg:h-[60px] max-lg:w-auto max-lg:rounded-pill max-lg:bg-white max-lg:shadow-[var(--shadow-float)]" : ""}`}
+        >
           <Link
             href="/"
-            className={`flex min-h-[44px] shrink-0 items-center text-[22px] font-semibold tracking-[-0.04em] transition-colors duration-300 ${onDark ? "text-white" : "text-[rgb(var(--ink))]"}`}
+            className={`flex min-h-[44px] shrink-0 items-center text-[22px] font-semibold tracking-[-0.04em] transition-colors duration-300 ${onDark ? "text-white" : "text-[rgb(var(--ink))]"} ${condensed ? "max-lg:text-[rgb(var(--ink))]" : ""}`}
             aria-label="Gravityy Studio, home"
           >
             gravityy
@@ -122,7 +126,7 @@ export default function Navbar() {
             )}
             <Link
               href={CTA.href}
-              className={`inline-flex min-h-[44px] items-center rounded-pill px-5 text-[15px] font-medium transition-colors duration-200 hover:bg-[rgb(var(--accent))] hover:text-white ${ctaCls}`}
+              className={`inline-flex min-h-[44px] items-center rounded-pill px-5 text-[15px] font-medium transition-colors duration-200 hover:bg-[rgb(var(--accent))] hover:text-white ${ctaCls} ${condensed ? "max-lg:bg-[rgb(var(--ink))] max-lg:text-white" : ""}`}
             >
               {CTA.label}
             </Link>
@@ -132,7 +136,7 @@ export default function Navbar() {
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-controls="site-menu"
-              className={`inline-flex min-h-[44px] items-center rounded-pill px-4 text-[15px] font-medium transition-colors lg:hidden ${onDark ? "bg-white/10 text-white" : "bg-white text-[rgb(var(--ink))]"}`}
+              className={`inline-flex min-h-[44px] items-center rounded-pill px-4 text-[15px] font-medium transition-colors lg:hidden ${condensed ? "bg-[rgb(var(--canvas))] text-[rgb(var(--ink))]" : onDark ? "bg-white/10 text-white" : "bg-white text-[rgb(var(--ink))]"}`}
             >
               Menu
             </button>

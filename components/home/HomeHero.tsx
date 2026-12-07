@@ -13,7 +13,7 @@ export default async function HomeHero() {
   return (
     <section id="top" data-theme="light" aria-labelledby="hero-h" className="overflow-hidden pb-section pt-[132px]">
       <div className="container-x grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-x-8">
-        <h1 id="hero-h" className="display-lg lg:col-span-8">
+        <h1 id="hero-h" className="text-[clamp(52px,9vw,148px)] font-semibold leading-[0.95] tracking-[-0.045em] lg:col-span-12">
           <span className="hero-line">
             <span>Websites and apps</span>
           </span>
@@ -21,7 +21,7 @@ export default async function HomeHero() {
             <span>that convert.</span>
           </span>
         </h1>
-        <div className="flex flex-col gap-6 lg:col-span-4">
+        <div className="flex flex-col gap-6 lg:col-span-5 lg:col-start-8">
           <p className="max-w-[36ch] text-[18px] leading-[1.4] text-muted">
             Gravityy Studio designs, builds and automates websites, apps and the systems behind them, for founders and growing teams in India and worldwide.
           </p>

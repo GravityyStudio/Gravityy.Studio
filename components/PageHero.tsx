@@ -11,10 +11,12 @@ type Props = { title: string; lede: string; crumbs?: [string, string][]; childre
  */
 export default function PageHero({ title, lede, crumbs = [], children, letters = false, label = "2026" }: Props) {
   const parent = crumbs.length > 1 ? crumbs[crumbs.length - 2] : null;
+  // long titles ("Website Development") step down a size so no word is ever split mid-word
+  const long = title.length > 10;
   return (
     <section data-theme="light" aria-labelledby="page-h" className="pb-[clamp(48px,7vw,96px)] pt-[clamp(132px,14vw,184px)]">
       <div className="container-x grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-x-8">
-        <h1 id="page-h" className="display-lg break-words lg:col-span-8" {...(letters ? { "data-split": "chars" } : {})}>
+        <h1 id="page-h" className={`display-lg lg:col-span-8 ${long ? "!text-[clamp(40px,7vw,112px)]" : ""}`} {...(letters ? { "data-split": "chars" } : {})}>
           {letters ? (
             title
           ) : (

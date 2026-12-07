@@ -22,7 +22,7 @@ export default async function Footer() {
   ];
   return (
     <footer data-theme="dark" className="cv">
-      <div className="container-x py-section">
+      <div className="container-x pb-section pt-8">
         <ul className="grid grid-cols-2 gap-x-8 gap-y-2 sm:grid-cols-3 lg:grid-cols-4">
           {big.map((l) => {
             const inner = (
