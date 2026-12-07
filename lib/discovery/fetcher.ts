@@ -37,11 +37,10 @@ export function isPublicIp(ip: string): boolean {
     return !V4_BLOCKED.some(([base, bits]) => (n >>> (32 - bits)) === (ipv4ToInt(base) >>> (32 - bits)));
   }
   if (v === 6) {
+    // Allow-list: only global unicast (2000::/3). That rejects loopback, link-local, unique-local, multicast, NAT64 and
+    // every IPv4-mapped spelling (URL rewrites ::ffff:127.0.0.1 as ::ffff:7f00:1). Then drop Teredo, 6to4 and the docs ranges.
     const a = ip.toLowerCase();
-    const mapped = a.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
-    if (mapped) return isPublicIp(mapped[1]);
-    if (a === "::" || a === "::1") return false;
-    return !/^(fc|fd|fe8|fe9|fea|feb|ff|2001:db8|64:ff9b)/.test(a);
+    return /^[23][0-9a-f]{3}:/.test(a) && !/^(2001:(0:|:|db8:)|2002:|3fff:)/.test(a);
   }
   return false;
 }

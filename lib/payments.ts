@@ -104,7 +104,8 @@ export async function recordPayment(p: Paid): Promise<"recorded" | "duplicate" |
   const { data: plan } = await db.from("plans").select("*").eq("id", p.planId).single<Plan>();
   if (!plan) return "ignored";
   const t = planTotals(plan);
-  if (t.total !== p.amountPaid) console.warn(`[billing] ${p.provider} ${p.providerRef}: paid ${p.amountPaid} ≠ plan total ${t.total}`);
+  // Razorpay notes (which plan this pays for) are set in the browser, so the money must match before anything is unlocked.
+  const short = p.amountPaid < t.total || p.currency.toUpperCase() !== plan.currency.toUpperCase();
 
   let email = p.email;
   if (!email && p.userId) email = (await db.from("profiles").select("email").eq("id", p.userId).single<{ email: string }>()).data?.email;
@@ -132,6 +133,12 @@ export async function recordPayment(p: Paid): Promise<"recorded" | "duplicate" |
   }
 
   await audit(db, null, "payment", "invoices", inv.id, { provider: p.provider, plan: plan.id, amount: p.amountPaid, currency: plan.currency });
+  if (short) {
+    // The invoice above keeps the money on record for an admin to check; no subscription, no confirmation email.
+    console.error(`[billing] ${p.provider} ${p.providerRef}: paid ${p.amountPaid} ${p.currency}, plan ${plan.id} costs ${t.total} ${plan.currency}`);
+    await audit(db, null, "payment_mismatch", "invoices", inv.id, { plan: plan.id, expected: t.total, paid: p.amountPaid, currency: p.currency });
+    return "recorded";
+  }
   if (plan.interval === "month" && p.userId) await renewSubscription(db, plan, p);
 
   if (email) {
