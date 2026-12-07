@@ -79,7 +79,7 @@ function Fields({ value, set }: { value: Obj; set: (v: Obj) => void }) {
   );
 }
 
-function List({ name, items, set }: { name: string; items: Json[]; set: (v: Json[]) => void }) {
+function List({ name, items, set, template }: { name: string; items: Json[]; set: (v: Json[]) => void; template?: Obj }) {
   const swap = (i: number, j: number) => {
     const next = [...items];
     [next[i], next[j]] = [next[j], next[i]];
@@ -116,7 +116,7 @@ function List({ name, items, set }: { name: string; items: Json[]; set: (v: Json
       ))}
       <button
         type="button"
-        onClick={() => set([...items, blank(items[0] ?? "")])}
+        onClick={() => set([...items, blank(items[0] ?? template ?? "")])}
         className="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full border border-dashed border-line-strong px-4 text-sm transition-colors hover:border-fg/60"
       >
         <Plus size={14} aria-hidden="true" /> Add item
@@ -129,7 +129,7 @@ function List({ name, items, set }: { name: string; items: Json[]; set: (v: Json
  * Form editor for a CMS value: inputs are inferred from the JSON shape (text, long text, color, number, toggle,
  * line lists, nested groups, reorderable item lists). Saves through saveCmsPart and publishes.
  */
-export default function ShapeEditor({ entryKey, part, value }: { entryKey: string; part?: string; value: Json }) {
+export default function ShapeEditor({ entryKey, part, value, template }: { entryKey: string; part?: string; value: Json; template?: Obj }) {
   const [data, setData] = useState<Json>(value);
   const [state, action, pending] = useActionState<Result, FormData>(saveCmsPart, {});
   // Line lists keep blank lines while typing; drop them on save.
@@ -140,7 +140,14 @@ export default function ShapeEditor({ entryKey, part, value }: { entryKey: strin
       <input type="hidden" name="key" value={entryKey} />
       {part && <input type="hidden" name="part" value={part} />}
       <input type="hidden" name="value" value={JSON.stringify(clean(data))} />
-      <div className="card flex flex-col gap-5 p-5 sm:p-6">{isObj(data) ? <Fields value={data} set={setData} /> : <Node name={entryKey} value={data} set={setData} />}</div>
+      <div className="card flex flex-col gap-5 p-5 sm:p-6">{isObj(data) ? (
+          <Fields value={data} set={setData} />
+        ) : Array.isArray(data) && template ? (
+          // a list of records: the template gives "Add item" its fields even while the list is empty
+          <List name={label(entryKey)} items={data} set={setData} template={template} />
+        ) : (
+          <Node name={entryKey} value={data} set={setData} />
+        )}</div>
       <div className="sticky bottom-4 z-10 flex flex-wrap items-center gap-4 rounded-full border border-line bg-surface/90 p-2 pr-5 backdrop-blur w-fit">
         <Button type="submit" variant="accent" disabled={pending}>
           {pending ? "Saving…" : "Save & publish"}

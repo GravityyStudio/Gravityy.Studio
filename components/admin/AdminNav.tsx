@@ -39,6 +39,7 @@ const NAV: NavGroup[] = [
       ["Case studies", "/admin/content/case_studies", Briefcase],
       ["Blog", "/admin/content/posts", PenLine],
       ["Testimonials", "/admin/content/testimonials", Quote],
+      ["Team", "/admin/content/team", Users],
       ["Plans", "/admin/content/plans", Tag],
       ["Add-ons", "/admin/content/addons", Puzzle],
     ],

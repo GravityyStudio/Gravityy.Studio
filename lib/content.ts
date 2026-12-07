@@ -9,6 +9,9 @@ import steps from "@/data/process.json"; // not `process`: would shadow the Node
 import stack from "@/data/stack.json";
 import funnel from "@/data/funnel.json";
 import testimonials from "@/data/testimonials.json";
+import team from "@/data/team.json";
+import type { Testimonial } from "@/components/home/Testimonials";
+import type { Member } from "@/components/home/Team";
 import pricing from "@/data/pricing.json";
 import faq from "@/data/faq.json";
 import charts from "@/data/charts.json";
@@ -24,13 +27,15 @@ import { USD_RATE } from "./pricing";
 
 /** Local data/*.json = the shape of every CMS entry and the fallback when Supabase isn't configured or is down. */
 export const LOCAL = {
-  site, services, configurator, solutions, cases, process: steps, stack, funnel, testimonials, pricing, faq, charts, pages, theme, typography,
+  site, services, configurator, solutions, cases, process: steps, stack, funnel, pricing, faq, charts, pages, theme, typography,
+  testimonials: testimonials as Testimonial[],
+  team: team as Member[],
   plans: plans as Plan[],
   addons: addons as Addon[],
   usdRate: USD_RATE,
 };
 export type Content = typeof LOCAL;
-export const CMS_KEYS = ["site", "services", "configurator", "solutions", "cases", "process", "stack", "funnel", "testimonials", "pricing", "faq", "charts", "pages", "theme", "typography"] as const;
+export const CMS_KEYS = ["site", "services", "configurator", "solutions", "cases", "process", "stack", "funnel", "testimonials", "team", "pricing", "faq", "charts", "pages", "theme", "typography"] as const;
 export type CmsKey = (typeof CMS_KEYS)[number];
 
 export const CMS_TAG = "cms";

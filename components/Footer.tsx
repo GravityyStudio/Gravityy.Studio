@@ -6,8 +6,8 @@ import FooterNewsletter from "./FooterNewsletter";
 const isProfile = (href: string) => /^https?:\/\//.test(href) && !/^https?:\/\/(www\.)?[a-z]+\.com\/?$/i.test(href);
 
 /**
- * Footer (black): the links in large type, each with an arrow that shifts on hover, then the newsletter, the language
- * note, the © line and the legal links.
+ * Footer (black): the links in large type, each with an arrow that shifts on hover, then the newsletter, the legal
+ * links and the © line.
  */
 export default async function Footer() {
   const { site } = await getContent();
@@ -66,16 +66,8 @@ export default async function Footer() {
               <Link href={site.clientLoginHref} className="inline-flex min-h-[44px] items-center hover:text-fg">
                 Client login
               </Link>
-              <span>
-                English · <span title="Hindi is coming soon">हिं coming soon</span>
-              </span>
             </p>
-            <p>
-              © 2026 Gravityy Studio. Made in India, working worldwide. Stock photos and video:{" "}
-              <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-fg">
-                Pexels
-              </a>
-            </p>
+            <p>© 2026 Gravityy Studio. Made in India, working worldwide.</p>
           </div>
         </div>
       </div>

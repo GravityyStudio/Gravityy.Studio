@@ -112,9 +112,9 @@ for (const w of [360, 390, 768, 1440]) {
   assert.equal(await page.getByRole("navigation", { name: "Primary" }).first().getByRole("link", { name: "Pricing" }).getAttribute("aria-current"), "page");
   ok("nav link opens /pricing and marks it current");
 
-  // Language: Hindi is noted as coming soon in the footer
-  assert.match(await page.locator("footer").textContent(), /English · हिं coming soon/);
-  ok("footer notes Hindi as coming soon");
+  // Footer: no language note and no stock-photo credit
+  assert.doesNotMatch(await page.locator("footer").textContent(), /coming soon|Pexels/);
+  ok("footer has no language note or stock credit");
 
   // Configurator → quote prefill
   await page.locator("#configurator").scrollIntoViewIfNeeded();
