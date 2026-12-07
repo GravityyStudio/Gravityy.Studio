@@ -112,9 +112,9 @@ for (const w of [360, 390, 768, 1440]) {
   assert.equal(await page.getByRole("navigation", { name: "Primary" }).first().getByRole("link", { name: "Pricing" }).getAttribute("aria-current"), "page");
   ok("nav link opens /pricing and marks it current");
 
-  // Language: Hindi is noted as coming soon in the footer
-  assert.match(await page.locator("footer").textContent(), /English · हिं coming soon/);
-  ok("footer notes Hindi as coming soon");
+  // Footer: no language note and no stock-photo credit
+  assert.doesNotMatch(await page.locator("footer").textContent(), /coming soon|Pexels/);
+  ok("footer has no language note or stock credit");
 
   // Configurator → quote prefill
   await page.locator("#configurator").scrollIntoViewIfNeeded();
@@ -226,12 +226,32 @@ for (const w of [360, 390, 768, 1440]) {
   await page.close();
 }
 
+// ---------- Theme: Light / Dark / System, saved and applied before paint ----------
+{
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: "light" });
+  await page.goto(URL, { waitUntil: "networkidle" });
+  const mode = () => page.evaluate(() => document.documentElement.dataset.mode);
+  assert.equal(await page.getByRole("radio", { name: "System theme" }).getAttribute("aria-checked"), "true");
+  assert.equal(await mode(), "light");
+  await page.getByRole("radio", { name: "Dark theme" }).click();
+  assert.equal(await mode(), "dark");
+  await page.reload({ waitUntil: "networkidle" });
+  assert.equal(await mode(), "dark", "the choice survives a reload");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.getByRole("radio", { name: "System theme" }).click();
+  assert.equal(await mode(), "dark", "System follows the OS");
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.waitForFunction(() => document.documentElement.dataset.mode === "light");
+  ok("theme switch: Dark persists across reloads; System follows the OS live");
+  await page.close();
+}
+
 // ---------- Mobile ----------
 {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await page.goto(URL, { waitUntil: "networkidle" });
   await sleep(1200);
-  const burger = page.getByRole("button", { name: "Menu", exact: true });
+  const burger = page.getByRole("button", { name: "Open menu", exact: true });
   await burger.click();
   assert.equal(await burger.getAttribute("aria-expanded"), "true");
   const menu = page.getByRole("dialog", { name: "Menu" });
@@ -241,6 +261,10 @@ for (const w of [360, 390, 768, 1440]) {
   assert.equal(await h1(page), "Work");
   assert.ok((await page.evaluate(() => scrollY)) < 5, "new page starts at the top");
   ok("mobile menu link opens /work at the top and closes the menu");
+  await burger.click();
+  await page.getByRole("dialog", { name: "Menu" }).getByRole("radio", { name: "Dark" }).click();
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.mode), "dark");
+  ok("the phone menu holds the theme switch");
   await page.close();
 }
 

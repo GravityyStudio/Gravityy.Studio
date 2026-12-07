@@ -8,6 +8,10 @@ import { useUI } from "./Providers";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { useViewer } from "@/hooks/useViewer";
 import { prefersReduced } from "@/lib/motion";
+import { useThemeMode } from "@/hooks/useThemeMode";
+import { LogoIcon } from "@/components/ui/Logo";
+import ThemeSwitch from "@/components/ui/ThemeSwitch";
+import { Menu as MenuIcon, X } from "lucide-react";
 
 /** "/services/web" is inside "Services"; "/" only matches exactly. */
 const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
@@ -29,10 +33,11 @@ const MORE = [
 const CTA = { label: "Start a Project", href: "/contact#project" };
 
 /**
- * Header. At the top of a page: the wordmark, the links spread in a transparent bar, the black "Start a Project" pill.
- * Past 80px the links condense into a floating white pill. It hides on a fast scroll down and returns on any scroll up,
- * and over a data-theme="dark" section the wordmark and the CTA invert. Phones: a "Menu" pill opens a full-screen
- * list whose links rise in one after another (focus trapped, Esc closes).
+ * Header. At the top of a page: the logo, the links spread in a transparent bar, the theme switch (Light / Dark /
+ * System) and the "Start a Project" pill. Past 80px the links condense into a floating pill. It hides on a fast scroll
+ * down and returns on any scroll up; over a dark section, or in dark mode, the logo and the CTA invert. Phones: a
+ * hamburger opens a full-screen list whose links rise in one after another, with the theme switch below them
+ * (focus trapped, Esc closes).
  */
 export default function Navbar() {
   const { site } = useContent();
@@ -43,6 +48,7 @@ export default function Navbar() {
   const [condensed, setCondensed] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [onDark, setOnDark] = useState(false);
+  const { resolved } = useThemeMode();
   const panel = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
@@ -78,8 +84,12 @@ export default function Navbar() {
 
   const linkCls = (href: string) =>
     `inline-flex min-h-[44px] items-center rounded-pill px-3 text-[15px] transition-opacity duration-200 hover:opacity-60 ${isActive(path, href) ? "font-semibold" : ""}`;
-  const ink = onDark && !condensed ? "text-white" : "text-[rgb(var(--ink))]";
-  const ctaCls = onDark ? "bg-white text-[rgb(var(--ink))]" : "bg-[rgb(var(--ink))] text-white";
+  // the bar sits on a dark surface: a data-theme="dark" section, or any section in dark mode
+  const overDark = onDark || resolved === "dark";
+  const ink = overDark ? "text-white" : "text-[rgb(var(--ink))]";
+  const ctaCls = overDark ? "bg-white text-[rgb(var(--ink))]" : "bg-[rgb(var(--ink))] text-white";
+  // phones, condensed: the whole bar is one floating pill in the mode's surface colour
+  const pillInk = "max-lg:text-[rgb(var(--nav-ink))]";
 
   return (
     <>
@@ -90,14 +100,14 @@ export default function Navbar() {
         {/* phones: once scrolled, the whole bar becomes one white floating pill so it never sits on top of text */}
         <nav
           aria-label="Primary"
-          className={`container-x flex h-[76px] items-center justify-between gap-4 transition-[background-color,box-shadow,margin] duration-300 ${condensed ? "max-lg:mx-3 max-lg:mt-3 max-lg:h-[60px] max-lg:w-auto max-lg:rounded-pill max-lg:bg-white max-lg:shadow-[var(--shadow-float)]" : ""}`}
+          className={`container-x flex h-[76px] items-center justify-between gap-4 transition-[background-color,box-shadow,margin] duration-300 ${condensed ? "max-lg:mx-3 max-lg:mt-3 max-lg:h-[60px] max-lg:w-auto max-lg:rounded-pill max-lg:bg-[rgb(var(--nav-pill))] max-lg:shadow-[var(--shadow-float)]" : ""}`}
         >
           <Link
             href="/"
-            className={`flex min-h-[44px] shrink-0 items-center text-[22px] font-semibold tracking-[-0.04em] transition-colors duration-300 ${onDark ? "text-white" : "text-[rgb(var(--ink))]"} ${condensed ? "max-lg:text-[rgb(var(--ink))]" : ""}`}
+            className={`flex min-h-[44px] shrink-0 items-center transition-colors duration-300 ${ink} ${condensed ? pillInk : ""}`}
             aria-label="Gravityy Studio, home"
           >
-            gravityy
+            <LogoIcon className="h-9 w-auto max-lg:h-8" />
           </Link>
           <ul className={`nav-pill hidden items-center rounded-pill px-2 lg:flex ${condensed ? "gap-0" : "gap-4"} ${ink}`}>
             {LINKS.map((l) => (
@@ -109,24 +119,25 @@ export default function Navbar() {
             ))}
           </ul>
           <div className="flex items-center gap-2">
+            <ThemeSwitch className={`hidden lg:inline-flex ${ink}`} />
             {!viewer.signedIn ? (
               <Link
                 href={site.clientLoginHref}
-                className={`hidden min-h-[44px] items-center rounded-pill px-3 text-[15px] transition-opacity hover:opacity-60 xl:inline-flex ${onDark ? "text-white" : "text-[rgb(var(--ink))]"}`}
+                className={`hidden min-h-[44px] items-center rounded-pill px-3 text-[15px] transition-opacity hover:opacity-60 xl:inline-flex ${ink}`}
               >
                 Client login
               </Link>
             ) : (
               <Link
                 href={viewer.href}
-                className={`hidden min-h-[44px] items-center rounded-pill px-3 text-[15px] transition-opacity hover:opacity-60 xl:inline-flex ${onDark ? "text-white" : "text-[rgb(var(--ink))]"}`}
+                className={`hidden min-h-[44px] items-center rounded-pill px-3 text-[15px] transition-opacity hover:opacity-60 xl:inline-flex ${ink}`}
               >
                 Dashboard<span className="sr-only">, signed in as {viewer.name}</span>
               </Link>
             )}
             <Link
               href={CTA.href}
-              className={`inline-flex min-h-[44px] items-center rounded-pill px-5 text-[15px] font-medium transition-colors duration-200 hover:bg-[rgb(var(--accent))] hover:text-white ${ctaCls} ${condensed ? "max-lg:bg-[rgb(var(--ink))] max-lg:text-white" : ""}`}
+              className={`inline-flex min-h-[44px] items-center rounded-pill px-5 text-[15px] font-medium transition-colors duration-200 hover:bg-[rgb(var(--accent))] hover:text-[rgb(var(--ink))] max-sm:px-4 max-sm:text-[14px] ${ctaCls} ${condensed ? "max-lg:bg-[rgb(var(--nav-ink))] max-lg:text-[rgb(var(--nav-pill))]" : ""}`}
             >
               {CTA.label}
             </Link>
@@ -136,9 +147,10 @@ export default function Navbar() {
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-controls="site-menu"
-              className={`inline-flex min-h-[44px] items-center rounded-pill px-4 text-[15px] font-medium transition-colors lg:hidden ${condensed ? "bg-[rgb(var(--canvas))] text-[rgb(var(--ink))]" : onDark ? "bg-white/10 text-white" : "bg-white text-[rgb(var(--ink))]"}`}
+              aria-label="Open menu"
+              className={`grid h-11 w-11 place-items-center rounded-pill transition-colors lg:hidden ${condensed ? "bg-[rgb(var(--nav-ink)/0.08)] text-[rgb(var(--nav-ink))]" : overDark ? "bg-white/10 text-white" : "bg-white text-[rgb(var(--ink))]"}`}
             >
-              Menu
+              <MenuIcon size={20} aria-hidden="true" />
             </button>
           </div>
         </nav>
@@ -163,11 +175,11 @@ export default function Navbar() {
             transition={{ duration: 0.3, ease: EASE }}
           >
             <div className="flex h-[64px] items-center justify-between">
-              <Link href="/" onClick={close} className="flex min-h-[44px] items-center text-[22px] font-semibold tracking-[-0.04em]" aria-label="Gravityy Studio, home">
-                gravityy
+              <Link href="/" onClick={close} className="flex min-h-[44px] items-center" aria-label="Gravityy Studio, home">
+                <LogoIcon className="h-8 w-auto" />
               </Link>
-              <button type="button" onClick={close} className="inline-flex min-h-[44px] items-center rounded-pill bg-white/10 px-4 text-[15px] font-medium">
-                Close
+              <button type="button" onClick={close} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-pill bg-white/10">
+                <X size={20} aria-hidden="true" />
               </button>
             </div>
             <m.ul className="mt-8 flex flex-col" initial="hide" animate="show" variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } } }}>
@@ -184,6 +196,10 @@ export default function Navbar() {
                 </m.li>
               ))}
             </m.ul>
+            <div className="mt-10 flex flex-col gap-3">
+              <p className="text-[14px] text-muted">Theme</p>
+              <ThemeSwitch labels className="w-fit" />
+            </div>
             <div className="mt-auto flex flex-wrap items-center gap-3 pt-10">
               <Link href={CTA.href} onClick={close} className="btn btn-primary">
                 {CTA.label}

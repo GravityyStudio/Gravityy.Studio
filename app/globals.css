@@ -6,7 +6,7 @@
 
 @layer base {
   html {
-    background: rgb(var(--canvas));
+    background: rgb(var(--bg));
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -20,11 +20,11 @@
   }
   ::selection {
     background: rgb(var(--accent));
-    color: rgb(var(--white));
+    color: rgb(var(--ink));
   }
-  /* 2px ring, 2px offset, in the accent: visible on light and on black */
+  /* 2px ring, 2px offset: ink on light, the green on dark (green on white has no contrast) */
   :focus-visible {
-    outline: 2px solid rgb(var(--accent));
+    outline: 2px solid rgb(var(--focus));
     outline-offset: 2px;
     border-radius: inherit;
   }
@@ -112,7 +112,7 @@
   }
   .btn:focus-visible,
   .btn[data-state="focus"] {
-    outline: 2px solid rgb(var(--accent));
+    outline: 2px solid rgb(var(--focus));
     outline-offset: 2px;
   }
   .btn:disabled,
@@ -137,7 +137,7 @@
   .btn-primary:not(:disabled):hover,
   .btn-primary[data-state="hover"] {
     background: rgb(var(--accent));
-    color: rgb(var(--white));
+    color: rgb(var(--ink));
   }
   .btn-secondary {
     background: rgb(var(--surface));
@@ -186,8 +186,8 @@
   .field:focus,
   .input[data-state="focus"] {
     outline: none;
-    border-color: rgb(var(--accent));
-    box-shadow: 0 0 0 1px rgb(var(--accent));
+    border-color: rgb(var(--focus));
+    box-shadow: 0 0 0 1px rgb(var(--focus));
   }
   .input[aria-invalid="true"],
   .field[aria-invalid="true"],
@@ -280,8 +280,8 @@
     gap var(--dur-slow) var(--ease-out);
 }
 [data-header].is-condensed .nav-pill {
-  background: rgb(var(--white));
-  color: rgb(var(--ink));
+  background: rgb(var(--nav-pill));
+  color: rgb(var(--nav-ink));
   box-shadow: var(--shadow-float);
 }
 

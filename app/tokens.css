@@ -3,7 +3,10 @@
    Colours are RGB triplets so Tailwind opacity modifiers (text-fg/60) keep working.
    Themes: the page is light (canvas #f5f5f5). A section with data-theme="dark" redefines the same variables, so every
    component inside it (text-fg, bg-surface, buttons, inputs…) flips to the black surface without its own dark styles.
-   One accent, used only for focus rings, small dots and the call-to-action hover. */
+   Brand colours come from the logo: black, white and the green bar (#B2F911). Green is used as a fill (dots, the
+   CTA hover, active chips) with black on it; never as text on white, where it has no contrast.
+   Modes: html[data-mode="dark"] (set before paint from the visitor's Light / Dark / System choice) turns the light
+   sections charcoal (#111) while data-theme="dark" sections stay black, so the alternation survives in dark mode. */
 
 :root,
 [data-theme="light"] {
@@ -20,7 +23,8 @@
   --muted: 110 110 115; /* #6e6e73, 14px and up only */
   --soft: 110 110 115;
   --placeholder: 140 140 145;
-  --on-accent: 255 255 255;
+  --on-accent: 10 10 10; /* black on the green */
+  --focus: 10 10 10; /* focus rings: ink on light, green on dark */
   --danger: 217 45 32; /* #d92d20 */
   --success: 31 157 85; /* #1f9d55 */
   --hi: 230 238 255;
@@ -41,7 +45,30 @@
   --muted: 158 158 158; /* rgba(255,255,255,.62) */
   --soft: 158 158 158;
   --placeholder: 120 120 120;
-  --on-accent: 255 255 255;
+  --on-accent: 10 10 10;
+  --focus: 178 249 17;
+  --danger: 255 107 107;
+  --success: 76 217 100;
+  --hi: 10 20 46;
+  color-scheme: dark;
+}
+
+/* Dark mode: the light sections (and the page itself) become charcoal; black sections above stay black. */
+html[data-mode="dark"],
+html[data-mode="dark"] [data-theme="light"] {
+  --bg: 17 17 17; /* #111 */
+  --sunken: 10 10 10;
+  --surface: 28 28 28; /* cards #1c1c1c */
+  --surface-2: 28 28 28;
+  --raised: 40 40 40;
+  --input: 34 34 34;
+  --line: 48 48 48;
+  --line-strong: 80 80 80;
+  --fg: 255 255 255;
+  --muted: 163 163 163;
+  --soft: 163 163 163;
+  --placeholder: 120 120 120;
+  --focus: 178 249 17;
   --danger: 255 107 107;
   --success: 76 217 100;
   --hi: 10 20 46;
@@ -49,9 +76,13 @@
 }
 
 :root {
-  /* the one brand accent (CMS: Theme → accent): focus rings, small dots, CTA hover */
-  --accent: 0 84 249; /* #0054F9 */
+  /* the brand green from the logo (CMS: Theme → accent): small dots, CTA hover, active chips */
+  --brand-green: 178 249 17; /* #B2F911, the logo's green bar (fixed: the logo never changes colour) */
+  --accent: 178 249 17;
   --brand-accent: rgb(var(--accent));
+  /* the header's floating pill */
+  --nav-pill: 255 255 255;
+  --nav-ink: 10 10 10;
 
   /* fixed values for places that must not flip with the section (light bands inside dark pages, the CTA) */
   --ink: 10 10 10;
@@ -69,8 +100,8 @@
   --text-on-dark: var(--white);
   --text-on-dark-muted: 158 158 158;
   --action: var(--accent);
-  --action-hover: 0 71 212;
-  --focus-ring: var(--accent);
+  --action-hover: 160 230 0;
+  --focus-ring: var(--focus);
   --line-dark: 40 40 40;
   --line-light: 224 224 224;
   --input-line: var(--line-strong);
@@ -152,4 +183,9 @@
 [data-theme] {
   background-color: rgb(var(--bg));
   color: rgb(var(--fg));
+}
+
+html[data-mode="dark"] {
+  --nav-pill: 28 28 28;
+  --nav-ink: 255 255 255;
 }

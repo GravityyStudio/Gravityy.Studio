@@ -12,14 +12,17 @@ export default async function TeamPage() {
   return (
     <main id="main">
       <JsonLd data={breadcrumbLd([["Team", "/team"]])} />
-      <PageHero crumbs={[["Team", "/team"]]} title="Our team" lede="One team designs, builds and automates, so you deal with the same people from the first call to the last release." />
+      <PageHero crumbs={[["Team", "/team"]]} title="Our team" label="The studio" lede="One team designs, builds and automates, so you deal with the same people from the first call to the last release." />
       <Team
+        title="The people who build it"
         empty={
-          <section className="container-x flex flex-col items-start gap-6 pb-[clamp(56px,8vh,96px)]">
-            <p className="max-w-[48ch] text-[18px] text-fg/85">Team profiles are being added. Until then, the fastest way to meet us is a short call.</p>
-            <Button href={`mailto:${site.email}`} variant="ghost">
-              {site.email}
-            </Button>
+          <section data-theme="light" aria-label="Meet the team" className="pb-section">
+            <div className="container-x flex flex-col items-start gap-6">
+              <p className="max-w-[48ch] text-[18px] text-muted">Team profiles are being added. Until then, the fastest way to meet us is a short call.</p>
+              <Button href={`mailto:${site.email}`} variant="ghost">
+                {site.email}
+              </Button>
+            </div>
           </section>
         }
       />
