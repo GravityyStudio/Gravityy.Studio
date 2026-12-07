@@ -24,7 +24,7 @@ export default function WorkGrid({ title, id = "work", limit = 0, filters = fals
   const shown = (limit ? all.slice(0, limit) : all).filter((c) => kind === "All" || kinds(c).includes(kind));
 
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className={`${surface ? "bg-surface/40" : ""} py-[clamp(56px,8vh,96px)]`}>
+    <section id={id} data-theme="light" aria-labelledby={`${id}-h`} className={`${surface ? "bg-surface/40" : ""} py-section`}>
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 id={`${id}-h`} data-reveal className="display !text-[clamp(30px,4vw,56px)]">
@@ -60,7 +60,7 @@ export default function WorkGrid({ title, id = "work", limit = 0, filters = fals
             {`Showing ${shown.length} ${shown.length === 1 ? "project" : "projects"}`}
           </p>
         )}
-        <m.ul layout={!reduce} className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+        <m.ul layout={!reduce} className="mt-12 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:mt-14">
           <AnimatePresence mode="popLayout" initial={false}>
             {shown.map((c, i) => (
               <m.li
