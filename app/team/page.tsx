@@ -14,7 +14,6 @@ export default async function TeamPage() {
       <JsonLd data={breadcrumbLd([["Team", "/team"]])} />
       <PageHero crumbs={[["Team", "/team"]]} title="Our team" label="The studio" lede="One team designs, builds and automates, so you deal with the same people from the first call to the last release." />
       <Team
-        title="The people who build it"
         empty={
           <section data-theme="light" aria-label="Meet the team" className="pb-section">
             <div className="container-x flex flex-col items-start gap-6">
