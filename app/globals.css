@@ -266,13 +266,31 @@
   }
 }
 
-/* ---- Header: full bar → condensed floating pill, hidden on fast scroll-down, inverted over dark sections ---- */
-[data-header] {
-  transition: transform var(--dur-slow) var(--ease-out);
+/* ---- Header: fixed; full bar → condensed floating pill, inverted over dark sections ---- */
+/* Nav links: a green underline draws in from the left on hover/focus and stays under the current page. */
+.nav-link {
+  position: relative;
 }
-[data-header].is-hidden {
-  transform: translateY(-140%);
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 9px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgb(var(--accent));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease-out);
 }
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
 [data-header] .nav-pill {
   transition:
     background-color var(--dur-normal) var(--ease-out),
@@ -283,6 +301,59 @@
   background: rgb(var(--nav-pill));
   color: rgb(var(--nav-ink));
   box-shadow: var(--shadow-float);
+}
+
+/* Team portraits: name and role slide up on hover/focus; always shown where there is no hover (touch). */
+.team-cap {
+  opacity: 0;
+  transform: translateY(calc(100% + 12px));
+  transition:
+    opacity 0.4s var(--ease-out),
+    transform 0.5s var(--ease-out);
+}
+.group:hover .team-cap,
+.group:focus-visible .team-cap,
+.group:focus-within .team-cap {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .team-cap {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Home hero background: soft light orbs drifting behind a dot grid (transform only, so it stays on the compositor). */
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+  animation: orb 22s ease-in-out infinite alternate;
+}
+.hero-orb:nth-child(2) {
+  animation-duration: 28s;
+  animation-delay: -9s;
+}
+.hero-orb:nth-child(3) {
+  animation-duration: 34s;
+  animation-delay: -17s;
+}
+@keyframes orb {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12%, -10%, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(-10%, 8%, 0) scale(0.92);
+  }
+}
+.hero-dots {
+  background-image: radial-gradient(rgb(255 255 255 / 0.14) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 80%);
 }
 
 /* Lenis */

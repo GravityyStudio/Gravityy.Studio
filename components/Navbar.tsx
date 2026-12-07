@@ -7,7 +7,6 @@ import { useContent } from "./ContentProvider";
 import { useUI } from "./Providers";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { useViewer } from "@/hooks/useViewer";
-import { prefersReduced } from "@/lib/motion";
 import { useThemeMode } from "@/hooks/useThemeMode";
 import { LogoIcon } from "@/components/ui/Logo";
 import ThemeSwitch from "@/components/ui/ThemeSwitch";
@@ -34,8 +33,9 @@ const CTA = { label: "Start a Project", href: "/contact#project" };
 
 /**
  * Header. At the top of a page: the logo, the links spread in a transparent bar, the theme switch (Light / Dark /
- * System) and the "Start a Project" pill. Past 80px the links condense into a floating pill. It hides on a fast scroll
- * down and returns on any scroll up; over a dark section, or in dark mode, the logo and the CTA invert. Phones: a
+ * System) and the "Start a Project" pill, with the links centred. It stays fixed while scrolling: past 80px the links
+ * condense into a floating pill; over a dark section, or in dark mode, the logo and the CTA invert. Links get a green
+ * underline on hover and under the current page. Phones: a
  * hamburger opens a full-screen list whose links rise in one after another, with the theme switch below them
  * (focus trapped, Esc closes).
  */
@@ -46,7 +46,6 @@ export default function Navbar() {
   const viewer = useViewer(path);
   const [open, setOpen] = useState(false);
   const [condensed, setCondensed] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [onDark, setOnDark] = useState(false);
   const { resolved } = useThemeMode();
   const panel = useRef<HTMLDivElement>(null);
@@ -57,24 +56,14 @@ export default function Navbar() {
   useEffect(() => lockScroll(open), [open, lockScroll]);
   useFocusTrap(panel, open, () => (close(), toggle.current?.focus()));
 
-  // One scroll handler: condensed past 80px; hidden on a fast scroll down past 400px; shown on any scroll up;
-  // inverted when the section under the bar is dark.
+  // One scroll handler: condensed past 80px; inverted when the section under the bar is dark.
   useEffect(() => {
-    let lastY = window.scrollY;
-    let lastT = performance.now();
     let frame = 0;
     const update = () => {
       frame = 0;
-      const y = window.scrollY;
-      const t = performance.now();
-      const v = ((y - lastY) / Math.max(1, t - lastT)) * 1000; // px/s
-      setCondensed(y > 80);
-      if (y < lastY) setHidden(false);
-      else if (v > 900 && y > 400 && !prefersReduced()) setHidden(true);
+      setCondensed(window.scrollY > 80);
       const under = document.elementsFromPoint(window.innerWidth / 2, 40).find((el) => !el.closest("[data-header]"));
       setOnDark(under?.closest("[data-theme]")?.getAttribute("data-theme") === "dark");
-      lastY = y;
-      lastT = t;
     };
     const onScroll = () => (frame ||= requestAnimationFrame(update));
     update();
@@ -83,7 +72,7 @@ export default function Navbar() {
   }, [path]);
 
   const linkCls = (href: string) =>
-    `inline-flex min-h-[44px] items-center rounded-pill px-3 text-[15px] transition-opacity duration-200 hover:opacity-60 ${isActive(path, href) ? "font-semibold" : ""}`;
+    `nav-link inline-flex min-h-[44px] items-center rounded-pill px-3 text-[15px] ${isActive(path, href) ? "font-semibold" : ""}`;
   // the bar sits on a dark surface: a data-theme="dark" section, or any section in dark mode
   const overDark = onDark || resolved === "dark";
   const ink = overDark ? "text-white" : "text-[rgb(var(--ink))]";
@@ -93,23 +82,20 @@ export default function Navbar() {
 
   return (
     <>
-      <header
-        data-header
-        className={`nav-intro fixed inset-x-0 top-0 z-50 ${hidden && !open ? "is-hidden" : ""} ${condensed ? "is-condensed" : ""} ${onDark ? "on-dark" : ""}`}
-      >
+      <header data-header className={`nav-intro fixed inset-x-0 top-0 z-50 ${condensed ? "is-condensed" : ""} ${onDark ? "on-dark" : ""}`}>
         {/* phones: once scrolled, the whole bar becomes one white floating pill so it never sits on top of text */}
         <nav
           aria-label="Primary"
-          className={`container-x flex h-[76px] items-center justify-between gap-4 transition-[background-color,box-shadow,margin] duration-300 ${condensed ? "max-lg:mx-3 max-lg:mt-3 max-lg:h-[60px] max-lg:w-auto max-lg:rounded-pill max-lg:bg-[rgb(var(--nav-pill))] max-lg:shadow-[var(--shadow-float)]" : ""}`}
+          className={`container-x flex h-[76px] items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] transition-[background-color,box-shadow,margin] duration-300 ${condensed ? "max-lg:mx-3 max-lg:mt-3 max-lg:h-[60px] max-lg:w-auto max-lg:rounded-pill max-lg:bg-[rgb(var(--nav-pill))] max-lg:shadow-[var(--shadow-float)]" : ""}`}
         >
           <Link
             href="/"
-            className={`flex min-h-[44px] shrink-0 items-center transition-colors duration-300 ${ink} ${condensed ? pillInk : ""}`}
+            className={`flex min-h-[44px] w-fit shrink-0 items-center transition-colors duration-300 ${ink} ${condensed ? pillInk : ""}`}
             aria-label="Gravityy Studio, home"
           >
             <LogoIcon className="h-9 w-auto max-lg:h-8" />
           </Link>
-          <ul className={`nav-pill hidden items-center rounded-pill px-2 lg:flex ${condensed ? "gap-0" : "gap-4"} ${ink}`}>
+          <ul className={`nav-pill hidden items-center rounded-pill px-2 lg:flex ${condensed ? "gap-0" : "gap-1 xl:gap-4"} ${ink}`}>
             {LINKS.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} aria-current={isActive(path, l.href) ? "page" : undefined} className={linkCls(l.href)}>
@@ -118,7 +104,7 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 lg:justify-self-end">
             <ThemeSwitch className={`hidden lg:inline-flex ${ink}`} />
             {!viewer.signedIn ? (
               <Link
@@ -137,7 +123,7 @@ export default function Navbar() {
             )}
             <Link
               href={CTA.href}
-              className={`inline-flex min-h-[44px] items-center rounded-pill px-5 text-[15px] font-medium transition-colors duration-200 hover:bg-[rgb(var(--accent))] hover:text-[rgb(var(--ink))] max-sm:px-4 max-sm:text-[14px] ${ctaCls} ${condensed ? "max-lg:bg-[rgb(var(--nav-ink))] max-lg:text-[rgb(var(--nav-pill))]" : ""}`}
+              className={`inline-flex min-h-[44px] items-center whitespace-nowrap rounded-pill px-5 text-[15px] font-medium transition-colors duration-200 hover:bg-[rgb(var(--accent))] hover:text-[rgb(var(--ink))] max-sm:px-4 max-sm:text-[14px] ${ctaCls} ${condensed ? "max-lg:bg-[rgb(var(--nav-ink))] max-lg:text-[rgb(var(--nav-pill))]" : ""}`}
             >
               {CTA.label}
             </Link>
@@ -182,7 +168,12 @@ export default function Navbar() {
                 <X size={20} aria-hidden="true" />
               </button>
             </div>
-            <m.ul className="mt-8 flex flex-col" initial="hide" animate="show" variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } } }}>
+            <m.ul
+              className="mt-8 flex flex-col"
+              initial="hide"
+              animate="show"
+              variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } } }}
+            >
               {[...LINKS, ...MORE].map((l) => (
                 <m.li key={l.href} className="overflow-hidden" variants={{ hide: { y: "100%" }, show: { y: 0, transition: { duration: 0.6, ease: EASE } } }}>
                   <Link
