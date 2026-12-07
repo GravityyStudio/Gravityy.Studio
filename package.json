@@ -24,18 +24,16 @@
   "dependencies": {
     "@gsap/react": "^2.1.2",
     "@supabase/ssr": "^0.6.1",
-    "@supabase/supabase-js": "^2.117.3",
+    "@supabase/supabase-js": "^2.120.0",
     "@vercel/analytics": "^2.0.1",
-    "clsx": "^2.1.1",
     "framer-motion": "^12.23.0",
-    "gsap": "^3.13.0",
-    "lenis": "^1.3.0",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
     "lucide-react": "^0.540.0",
-    "next": "15.5.27",
+    "next": "15.5.29",
     "react": "19.1.1",
     "react-dom": "19.1.1",
     "split-type": "^0.3.4",
-    "tailwind-merge": "^2.6.0",
     "zod": "^3.25.0"
   },
   "devDependencies": {
@@ -43,13 +41,18 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "autoprefixer": "^10.4.21",
+    "autoprefixer": "^10.7.1",
     "eslint": "^9",
-    "eslint-config-next": "15.5.27",
+    "eslint-config-next": "15.5.29",
     "ffmpeg-static": "^5.2.0",
     "playwright": "^1.55.0",
-    "postcss": "^8.5.6",
+    "postcss": "^8.5.34",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.9.0"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "$postcss"
+    }
   }
 }

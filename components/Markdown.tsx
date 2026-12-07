@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 // Blocks: #/##/### headings, - or * lists, 1. lists, > quotes, ``` code fences, paragraphs.
 // Inline: **bold**, *italic*, `code`, [text](https://… | /path | mailto:…).
 
-const SAFE_URL = /^(https?:\/\/|\/(?!\/)|mailto:)/i;
+const SAFE_URL = /^(https?:\/\/|\/(?![\/\\])|mailto:)/i;
 const INLINE = /(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g;
 
 function inline(text: string): ReactNode[] {
