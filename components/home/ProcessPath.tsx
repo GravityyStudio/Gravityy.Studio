@@ -43,8 +43,10 @@ export default function ProcessPath() {
           const r = s.querySelector("[data-dot]")!.getBoundingClientRect();
           return { x: r.left + r.width / 2 - b.left, y: r.top + r.height / 2 - b.top };
         });
-        // start above the first step, swing through every step, run off the bottom
-        const all = [{ x: b.width * 0.5, y: 0 }, ...pts, { x: b.width * 0.5, y: b.height }];
+        // start above the first step, swing through every step, run on down
+        // ...to the bottom of the section, where the founder section picks the line up
+        const end = root.current!.getBoundingClientRect().bottom - b.top;
+        const all = [{ x: b.width * 0.5, y: 0 }, ...pts, { x: b.width * 0.5, y: end }];
         let d = `M${all[0].x},${all[0].y}`;
         for (let i = 1; i < all.length; i++) {
           const p = all[i - 1];

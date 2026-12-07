@@ -3,6 +3,10 @@ import { LogoIcon } from "@/components/ui/Logo";
 import { socialIcon } from "@/components/ui/BrandIcons";
 import { getContent } from "@/lib/content";
 import type { Member } from "./Team";
+import FounderLine from "./FounderLine";
+
+// polished steel, for the rings and the clip
+const steel = "absolute rounded-full border-[#d4d8dc] shadow-[inset_0_1px_2px_rgb(0_0_0/0.35),0_2px_4px_rgb(0_0_0/0.2)]";
 
 const isProfile = (href: string) => /^https?:\/\//.test(href) && !/^https?:\/\/(www\.)?[a-z]+\.com\/?$/i.test(href);
 
@@ -18,8 +22,9 @@ export default async function FounderIntro() {
   const social = (site.social ?? []).filter((s) => s.label && isProfile(s.href));
   const tools = (stack as { items: string[] }[]).flatMap((g) => g.items);
   return (
-    <section id="founder" data-theme="light" aria-labelledby="founder-h" className="overflow-hidden py-section">
-      <div className="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
+    <section id="founder" data-theme="light" aria-labelledby="founder-h" className="relative overflow-hidden py-section">
+      <FounderLine />
+      <div className="container-x relative grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-7">
           <h2 id="founder-h" className="text-[clamp(40px,5.6vw,80px)] font-semibold leading-[1] tracking-[-0.045em]">
             Hello,
@@ -68,17 +73,34 @@ export default async function FounderIntro() {
           )}
         </div>
 
-        {/* the badge: a strap from the top, a clip, and the card, swinging from the clip */}
-        <div aria-hidden="true" className="relative mx-auto h-[clamp(420px,42vw,560px)] w-[clamp(220px,22vw,300px)] lg:col-span-4 lg:col-start-9">
-          <div className="badge-swing absolute inset-x-0 top-0 bottom-0 origin-top lg:-top-[200px]">
-            <span className="absolute left-1/2 top-0 h-[80px] w-7 -translate-x-1/2 lg:h-[260px] bg-[rgb(var(--ink))] [background-image:repeating-linear-gradient(0deg,transparent_0_14px,rgb(255_255_255/0.08)_14px_16px)]" />
-            <span className="absolute left-1/2 top-[70px] h-8 w-10 lg:top-[250px] -translate-x-1/2 rounded-md bg-[#c9c9c9]" />
-            <div className="absolute inset-x-0 bottom-0 top-[95px] overflow-hidden lg:top-[275px] rounded-[22px] bg-[rgb(var(--ink))] shadow-[0_30px_60px_rgb(0_0_0/0.25)]">
+        {/* the badge, hung on the green line: a steel ring, the strap with the logo, a small ring and a clip, then the
+            card by its slot. On phones it comes first, above the words. Swings from the ring. */}
+        <div
+          aria-hidden="true"
+          className="relative mx-auto h-[clamp(500px,46vw,620px)] w-[clamp(220px,22vw,300px)] max-lg:order-first lg:col-span-4 lg:col-start-9 lg:self-start"
+        >
+          <div className="badge-swing absolute inset-0 [transform-origin:50%_18px]">
+            <span className="absolute left-1/2 top-[22px] flex h-[150px] w-12 -translate-x-1/2 flex-col items-center justify-between rounded-md bg-[#111] py-2.5 text-white shadow-[0_6px_14px_rgb(0_0_0/0.25)]">
+              <span className="w-8 border-t-2 border-dotted border-white/60" />
+              <LogoIcon className="h-6 w-auto" />
+              <span className="w-8 border-t-2 border-dotted border-white/60" />
+            </span>
+            <span data-ring className={`${steel} left-1/2 top-0 h-9 w-9 -translate-x-1/2 border-[5px]`} />
+            <span className={`${steel} left-1/2 top-[164px] h-6 w-6 -translate-x-1/2 border-4`} />
+            <span className={`${steel} left-1/2 top-[180px] z-10 h-12 w-7 -translate-x-1/2 border-4`} />
+            <div className="absolute inset-x-0 bottom-0 top-[214px] overflow-hidden rounded-[22px] bg-[rgb(var(--ink))] shadow-[0_30px_60px_rgb(0_0_0/0.25)]">
+              <span className="absolute left-1/2 top-3 z-10 h-2.5 w-14 -translate-x-1/2 rounded-full bg-white/90 shadow-inner" />
               {f.photo ? (
-                // eslint-disable-next-line @next/next/no-img-element -- CMS portrait URL
-                <img src={f.photo} alt="" className="h-full w-full object-cover" />
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- CMS portrait URL */}
+                  <img src={f.photo} alt="" className="h-full w-full object-cover object-[50%_20%]" />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-5 pt-16 text-white">
+                    <p className="text-[22px] font-semibold leading-tight tracking-[-0.02em]">{f.name}</p>
+                    <p className="text-[13px] text-white/75">{f.role}</p>
+                  </div>
+                </>
               ) : (
-                <div className="flex h-full flex-col justify-between bg-[radial-gradient(120%_80%_at_80%_10%,rgb(var(--brand-green)/0.55),transparent_60%)] p-6 text-white">
+                <div className="flex h-full flex-col justify-between bg-[radial-gradient(120%_80%_at_80%_10%,rgb(var(--brand-green)/0.55),transparent_60%)] p-6 pt-10 text-white">
                   <LogoIcon className="h-12 w-auto" />
                   <div>
                     <p className="text-[24px] font-semibold leading-tight tracking-[-0.02em]">{f.name}</p>
