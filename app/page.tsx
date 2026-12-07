@@ -1,11 +1,11 @@
 import { Suspense, type ReactNode } from "react";
 import HomeHero from "@/components/home/HomeHero";
-import RecentWork from "@/components/home/RecentWork";
-import ServicesBands from "@/components/home/ServicesBands";
-import ProcessSteps from "@/components/home/ProcessSteps";
-import PricingTiers from "@/components/home/PricingTiers";
+import ValueStatement from "@/components/home/ValueStatement";
+import ServicesAccordion from "@/components/home/ServicesAccordion";
+import WhyUs from "@/components/home/WhyUs";
+import StatsRow from "@/components/home/StatsRow";
 import HomeFaq from "@/components/home/HomeFaq";
-import CtaBand from "@/components/home/CtaBand";
+import ContactBlock from "@/components/ContactBlock";
 import JsonLd from "@/components/JsonLd";
 import { getContent } from "@/lib/content";
 import { faqLd } from "@/lib/seo";
@@ -14,20 +14,21 @@ import { faqLd } from "@/lib/seo";
 // interruptibly instead of in one long main-thread task.
 const Lazy = ({ children }: { children: ReactNode }) => <Suspense fallback={null}>{children}</Suspense>;
 
-// Home, in order: hero with the free-audit form (#audit) → recent work → services (light band) → process → pricing
-// (light band) → FAQ → the blue call to action. The footer closes with the wordmark.
+// Home (agency-motion-design order): light hero + project strip → light value statement + stat cards → dark services
+// accordion → light "why us" cards → stats count-up → FAQ pills → dark "Let's talk" contact block → black footer.
+// Testimonials are left out until there are real ones.
 export default async function Home() {
   const content = await getContent();
   return (
     <main id="main">
       <JsonLd data={faqLd(content)} />
       <HomeHero />
-      <Lazy><RecentWork /></Lazy>
-      <Lazy><ServicesBands /></Lazy>
-      <Lazy><ProcessSteps /></Lazy>
-      <Lazy><PricingTiers /></Lazy>
+      <Lazy><ValueStatement /></Lazy>
+      <Lazy><ServicesAccordion /></Lazy>
+      <Lazy><WhyUs /></Lazy>
+      <Lazy><StatsRow /></Lazy>
       <Lazy><HomeFaq /></Lazy>
-      <Lazy><CtaBand /></Lazy>
+      <ContactBlock />
     </main>
   );
 }

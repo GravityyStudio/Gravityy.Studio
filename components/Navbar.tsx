@@ -3,94 +3,36 @@ import { useEffect, useRef, useState } from "react";
 import Link from "@/components/ui/SmartLink";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, m } from "framer-motion";
-import { Menu, X } from "lucide-react";
 import { useContent } from "./ContentProvider";
 import { useUI } from "./Providers";
-import Button from "./ui/Button";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
-import { useViewer, type NavViewer } from "@/hooks/useViewer";
+import { useViewer } from "@/hooks/useViewer";
+import { prefersReduced } from "@/lib/motion";
 
 /** "/services/web" is inside "Services"; "/" only matches exactly. */
 const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
 const EASE = [0.22, 1, 0.36, 1] as const;
-// Page links; on the home page each also has a section (id) that is highlighted while it is in view.
 const LINKS = [
-  { label: "Services", href: "/services", id: "services" },
-  { label: "Work", href: "/work", id: "work" },
-  { label: "Process", href: "/process", id: "process" },
-  { label: "Pricing", href: "/pricing", id: "pricing" },
-  { label: "FAQ", href: "/faq", id: "faq" },
+  { label: "Projects", href: "/work" },
+  { label: "Services", href: "/services" },
+  { label: "Process", href: "/process" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Contact", href: "/contact" },
 ];
 const MORE = [
   { label: "Solutions", href: "/solutions" },
-  { label: "Team", href: "/team" },
+  { label: "Studio", href: "/team" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Free website audit", href: "/contact#audit" },
 ];
-const AUDIT = "/#audit";
-
-/** Language switch. English is the only translation so far; Hindi is disabled with a "coming soon" tooltip. */
-function LangSwitch({ className = "" }: { className?: string }) {
-  return (
-    <div role="group" aria-label="Language" className={`inline-flex items-center rounded-sm bg-surface p-1 ${className}`}>
-      <button type="button" aria-pressed="true" className="min-h-[36px] rounded-chip bg-fg px-3 text-[14px] font-medium text-ink">
-        EN
-      </button>
-      <button type="button" aria-disabled="true" aria-describedby="lang-soon" className="group/soon relative min-h-[36px] cursor-not-allowed rounded-chip px-3 text-[14px] text-muted">
-        हिं
-        <span className="sr-only"> (coming soon)</span>
-        <span
-          id="lang-soon"
-          role="tooltip"
-          className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-chip bg-surface px-2.5 py-1 text-[14px] text-fg opacity-0 transition-opacity duration-200 group-hover/soon:opacity-100 group-focus-visible/soon:opacity-100"
-        >
-          Coming soon
-        </span>
-      </button>
-    </div>
-  );
-}
-
-/** "Client login" (ghost button), or once signed in "Dashboard" with a profile initial. */
-function Account({ viewer, loginHref }: { viewer: NavViewer; loginHref: string }) {
-  if (!viewer.signedIn)
-    return (
-      <Button href={loginHref} variant="ghost" className="!min-h-[44px] !px-4 text-[15px]">
-        Client login
-      </Button>
-    );
-  return (
-    <Link href={viewer.href} className="btn btn-ghost !min-h-[44px] gap-2 !pl-1.5 !pr-4 text-[15px]">
-      <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-chip bg-action text-[14px] font-bold uppercase text-fg">
-        {viewer.name.slice(0, 1)}
-      </span>
-      Dashboard
-      <span className="sr-only">, signed in as {viewer.name}</span>
-    </Link>
-  );
-}
-
-/** Highlights the home section in view (IntersectionObserver on the sections the links point to). */
-function useSectionInView(active: boolean) {
-  const [inView, setInView] = useState<string | null>(null);
-  useEffect(() => {
-    if (!active) return setInView(null);
-    const els = LINKS.map((l) => document.getElementById(l.id)).filter((e): e is HTMLElement => !!e);
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setInView(e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
-  }, [active]);
-  return inView;
-}
+const CTA = { label: "Start a Project", href: "/contact#project" };
 
 /**
- * Sticky navigation on a blurred black bar: wordmark, five links, the language switch, client login and the one
- * primary action (the free audit, which lives in the home hero). On the home page the link for the section in view is
- * highlighted; elsewhere the current page is. Below 1024px a menu button opens a full-screen sheet (focus trapped,
- * Esc closes, aria-expanded on the toggle).
+ * Header. At the top of a page: the wordmark, the links spread in a transparent bar, the black "Start a Project" pill.
+ * Past 80px the links condense into a floating white pill. It hides on a fast scroll down and returns on any scroll up,
+ * and over a data-theme="dark" section the wordmark and the CTA invert. Phones: a "Menu" pill opens a full-screen
+ * list whose links rise in one after another (focus trapped, Esc closes).
  */
 export default function Navbar() {
   const { site } = useContent();
@@ -98,56 +40,101 @@ export default function Navbar() {
   const path = usePathname();
   const viewer = useViewer(path);
   const [open, setOpen] = useState(false);
+  const [condensed, setCondensed] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [onDark, setOnDark] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-  const inView = useSectionInView(path === "/");
   const close = () => setOpen(false);
 
   useEffect(() => setOpen(false), [path]);
   useEffect(() => lockScroll(open), [open, lockScroll]);
   useFocusTrap(panel, open, () => (close(), toggle.current?.focus()));
 
-  const current = (l: (typeof LINKS)[number]) => (path === "/" ? inView === l.id : isActive(path, l.href));
+  // One scroll handler: condensed past 80px; hidden on a fast scroll down past 400px; shown on any scroll up;
+  // inverted when the section under the bar is dark.
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let lastT = performance.now();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const t = performance.now();
+      const v = ((y - lastY) / Math.max(1, t - lastT)) * 1000; // px/s
+      setCondensed(y > 80);
+      if (y < lastY) setHidden(false);
+      else if (v > 900 && y > 400 && !prefersReduced()) setHidden(true);
+      const under = document.elementsFromPoint(window.innerWidth / 2, 40).find((el) => !el.closest("[data-header]"));
+      setOnDark(under?.closest("[data-theme]")?.getAttribute("data-theme") === "dark");
+      lastY = y;
+      lastT = t;
+    };
+    const onScroll = () => (frame ||= requestAnimationFrame(update));
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => (window.removeEventListener("scroll", onScroll), cancelAnimationFrame(frame));
+  }, [path]);
+
+  const linkCls = (href: string) =>
+    `inline-flex min-h-[44px] items-center rounded-pill px-3 text-[15px] transition-opacity duration-200 hover:opacity-60 ${isActive(path, href) ? "font-semibold" : ""}`;
+  const ink = onDark && !condensed ? "text-white" : "text-[rgb(var(--ink))]";
+  const ctaCls = onDark ? "bg-white text-[rgb(var(--ink))]" : "bg-[rgb(var(--ink))] text-white";
 
   return (
     <>
-      {/* taste-skill-ignore: the brief asks for a blurred black bar */}
-      <header className="nav-intro fixed inset-x-0 top-0 z-50 bg-bg/80 backdrop-blur-md">
-        <nav aria-label="Primary" className="container-x flex h-[72px] items-center justify-between gap-4">
-          <Link href="/" className="flex min-h-[44px] shrink-0 items-center font-display text-[24px] font-[850] tracking-[-0.04em]" aria-label="Gravityy Studio, home">
+      <header
+        data-header
+        className={`nav-intro fixed inset-x-0 top-0 z-50 ${hidden && !open ? "is-hidden" : ""} ${condensed ? "is-condensed" : ""} ${onDark ? "on-dark" : ""}`}
+      >
+        <nav aria-label="Primary" className="container-x flex h-[76px] items-center justify-between gap-4">
+          <Link
+            href="/"
+            className={`flex min-h-[44px] shrink-0 items-center text-[22px] font-semibold tracking-[-0.04em] transition-colors duration-300 ${onDark ? "text-white" : "text-[rgb(var(--ink))]"}`}
+            aria-label="Gravityy Studio, home"
+          >
             gravityy
           </Link>
-          <ul className="hidden items-center gap-1 lg:flex">
+          <ul className={`nav-pill hidden items-center rounded-pill px-2 lg:flex ${condensed ? "gap-0" : "gap-4"} ${ink}`}>
             {LINKS.map((l) => (
               <li key={l.href}>
-                <Link
-                  href={l.href}
-                  aria-current={current(l) ? (path === "/" ? "true" : "page") : undefined}
-                  className={`inline-flex min-h-[44px] items-center rounded-sm px-3 text-[16px] transition-colors duration-200 hover:bg-surface hover:text-fg ${current(l) ? "text-fg" : "text-muted"}`}
-                >
+                <Link href={l.href} aria-current={isActive(path, l.href) ? "page" : undefined} className={linkCls(l.href)}>
                   {l.label}
                 </Link>
               </li>
             ))}
           </ul>
           <div className="flex items-center gap-2">
-            <LangSwitch className="hidden xl:inline-flex" />
-            <span className="hidden lg:contents">
-              <Account viewer={viewer} loginHref={site.clientLoginHref} />
-            </span>
-            <Button href={AUDIT} variant="accent" className="!min-h-[44px] !px-4 text-[15px]">
-              Get a free audit
-            </Button>
+            {!viewer.signedIn ? (
+              <Link
+                href={site.clientLoginHref}
+                className={`hidden min-h-[44px] items-center rounded-pill px-3 text-[15px] transition-opacity hover:opacity-60 xl:inline-flex ${onDark ? "text-white" : "text-[rgb(var(--ink))]"}`}
+              >
+                Client login
+              </Link>
+            ) : (
+              <Link
+                href={viewer.href}
+                className={`hidden min-h-[44px] items-center rounded-pill px-3 text-[15px] transition-opacity hover:opacity-60 xl:inline-flex ${onDark ? "text-white" : "text-[rgb(var(--ink))]"}`}
+              >
+                Dashboard<span className="sr-only">, signed in as {viewer.name}</span>
+              </Link>
+            )}
+            <Link
+              href={CTA.href}
+              className={`inline-flex min-h-[44px] items-center rounded-pill px-5 text-[15px] font-medium transition-colors duration-200 hover:bg-[rgb(var(--accent))] hover:text-white ${ctaCls}`}
+            >
+              {CTA.label}
+            </Link>
             <button
               ref={toggle}
               type="button"
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-controls="site-menu"
-              aria-label="Open menu"
-              className="grid h-11 w-11 place-items-center rounded-sm transition-colors hover:bg-surface lg:hidden"
+              className={`inline-flex min-h-[44px] items-center rounded-pill px-4 text-[15px] font-medium transition-colors lg:hidden ${onDark ? "bg-white/10 text-white" : "bg-white text-[rgb(var(--ink))]"}`}
             >
-              <Menu size={22} aria-hidden="true" />
+              Menu
             </button>
           </div>
         </nav>
@@ -162,42 +149,44 @@ export default function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
+            data-theme="dark"
             // data-lenis-prevent: the sheet scrolls natively while Lenis holds the page still
             data-lenis-prevent
-            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto overscroll-contain bg-bg px-6 pb-8 pt-3"
+            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto overscroll-contain px-[var(--gutter)] pb-8 pt-3"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 0.2 } }}
             transition={{ duration: 0.3, ease: EASE }}
           >
-            <div className="flex h-[60px] items-center justify-between">
-              <Link href="/" onClick={close} className="flex min-h-[44px] items-center font-display text-[24px] font-[850] tracking-[-0.04em]" aria-label="Gravityy Studio, home">
+            <div className="flex h-[64px] items-center justify-between">
+              <Link href="/" onClick={close} className="flex min-h-[44px] items-center text-[22px] font-semibold tracking-[-0.04em]" aria-label="Gravityy Studio, home">
                 gravityy
               </Link>
-              <button type="button" onClick={close} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-sm transition-colors hover:bg-surface">
-                <X size={22} aria-hidden="true" />
+              <button type="button" onClick={close} className="inline-flex min-h-[44px] items-center rounded-pill bg-white/10 px-4 text-[15px] font-medium">
+                Close
               </button>
             </div>
-            <ul className="mt-8 flex flex-col">
+            <m.ul className="mt-8 flex flex-col" initial="hide" animate="show" variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } } }}>
               {[...LINKS, ...MORE].map((l) => (
-                <li key={l.href}>
+                <m.li key={l.href} className="overflow-hidden" variants={{ hide: { y: "100%" }, show: { y: 0, transition: { duration: 0.6, ease: EASE } } }}>
                   <Link
                     href={l.href}
                     onClick={close}
                     aria-current={isActive(path, l.href) ? "page" : undefined}
-                    className={`flex min-h-[56px] items-center text-[32px] font-bold tracking-[-0.03em] transition-colors hover:text-fg ${isActive(path, l.href) ? "text-fg" : "text-muted"}`}
+                    className={`flex min-h-[56px] items-center text-[clamp(36px,9vw,56px)] font-semibold leading-none tracking-[-0.04em] transition-opacity hover:opacity-60 ${isActive(path, l.href) ? "" : "text-muted"}`}
                   >
                     {l.label}
                   </Link>
-                </li>
+                </m.li>
               ))}
-            </ul>
-            <div className="mt-auto flex flex-col gap-3 pt-10">
-              <Button href={AUDIT} variant="accent" onClick={close}>
-                Get a free audit
-              </Button>
-              <Account viewer={viewer} loginHref={site.clientLoginHref} />
-              <LangSwitch className="self-start" />
+            </m.ul>
+            <div className="mt-auto flex flex-wrap items-center gap-3 pt-10">
+              <Link href={CTA.href} onClick={close} className="btn btn-primary">
+                {CTA.label}
+              </Link>
+              <Link href={viewer.signedIn ? viewer.href : site.clientLoginHref} onClick={close} className="btn btn-ghost">
+                {viewer.signedIn ? "Dashboard" : "Client login"}
+              </Link>
             </div>
           </m.div>
         )}

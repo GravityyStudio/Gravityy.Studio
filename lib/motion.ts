@@ -39,6 +39,7 @@ export function prefersReduced() {
 //   data-stagger         a grid's children rise in at 80ms; images settle from 1.08 to 1 while scrolling past
 //   data-expand-video    an inset rounded frame opens to full-bleed, scrubbed
 //   data-count="11"      counts up once (the final value stays in the HTML; data-suffix appends "+", "%"…)
+//   data-drift="-8"      drifts sideways by that many % of its width while it scrolls past (the hero's strip)
 import SplitType from "split-type";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
@@ -86,6 +87,12 @@ function wordFill(root: ParentNode, splitters: SplitType[]) {
   });
 }
 
+function drift(root: ParentNode) {
+  all(root, "[data-drift]").forEach((el) =>
+    gsap.fromTo(el, { xPercent: 0 }, { xPercent: parseFloat(el.dataset.drift ?? "-8"), ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } }),
+  );
+}
+
 function expandVideo(root: ParentNode) {
   all(root, "[data-expand-video]").forEach((wrap) =>
     gsap.fromTo(
@@ -130,6 +137,7 @@ export function initMotion(root: ParentNode): () => void {
   splits(root, splitters);
   wordFill(root, splitters);
   expandVideo(root);
+  drift(root);
   counters(root);
   // measure again once fonts and images have settled
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
