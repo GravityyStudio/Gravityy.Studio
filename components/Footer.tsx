@@ -3,13 +3,14 @@ import { getContent } from "@/lib/content";
 import FooterNewsletter from "./FooterNewsletter";
 import { LogoHorizontal } from "./ui/Logo";
 import { socialIcon } from "./ui/BrandIcons";
+import DotWordmark from "./ui/DotWordmark";
 
 // The bare platform home pages in the CMS are placeholders, not profiles; only real profile links are shown.
 const isProfile = (href: string) => /^https?:\/\//.test(href) && !/^https?:\/\/(www\.)?[a-z]+\.com\/?$/i.test(href);
 
 /**
  * Footer (black): the horizontal logo with the social icons (every real profile URL set in Admin → Site settings), the links in large type, each with an arrow that shifts on hover, then the newsletter, the legal
- * links and the © line.
+ * links and the © line, and the dot-matrix wordmark that reacts to the pointer.
  */
 export default async function Footer() {
   const { site } = await getContent();
@@ -96,8 +97,14 @@ export default async function Footer() {
               </Link>
             </p>
             <p>© 2026 Gravityy Studio. Made in India, working worldwide.</p>
+            <a href="#" className="inline-flex min-h-[44px] items-center font-mono text-[12px] uppercase tracking-[0.12em] hover:text-fg">
+              Back to top ↑
+            </a>
           </div>
         </div>
+      </div>
+      <div className="container-x pb-6">
+        <DotWordmark />
       </div>
     </footer>
   );

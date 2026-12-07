@@ -25,6 +25,7 @@
   --placeholder: 140 140 145;
   --on-accent: 10 10 10; /* black on the green */
   --focus: 10 10 10; /* focus rings: ink on light, green on dark */
+  --brand-green-ink: 38 110 22; /* green text on light: AA on #f5f5f5 / white */
   --danger: 217 45 32; /* #d92d20 */
   --success: 31 157 85; /* #1f9d55 */
   --hi: 230 238 255;
@@ -47,6 +48,7 @@
   --placeholder: 120 120 120;
   --on-accent: 10 10 10;
   --focus: 178 249 17;
+  --brand-green-ink: 178 249 17;
   --danger: 255 107 107;
   --success: 76 217 100;
   --hi: 10 20 46;
@@ -69,6 +71,7 @@ html[data-mode="dark"] [data-theme="light"] {
   --soft: 163 163 163;
   --placeholder: 120 120 120;
   --focus: 178 249 17;
+  --brand-green-ink: 178 249 17;
   --danger: 255 107 107;
   --success: 76 217 100;
   --hi: 10 20 46;

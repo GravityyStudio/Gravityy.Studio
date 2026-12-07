@@ -356,6 +356,175 @@
   mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 80%);
 }
 
+/* ---- Reference-style pieces ---- */
+/* small mono label with a green star, above section headings */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.eyebrow::before {
+  content: "»1";
+  color: rgb(var(--brand-green-ink));
+  font-size: 13px;
+}
+
+/* work folders: frosted front panel with a tab rising from its top-left edge */
+.folder {
+  background: rgb(var(--surface) / 0.72);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  box-shadow: 0 20px 40px rgb(0 0 0 / 0.08);
+}
+.folder::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  bottom: 100%;
+  width: 46%;
+  height: 26px;
+  background: inherit;
+  backdrop-filter: inherit;
+  -webkit-backdrop-filter: inherit;
+  border: inherit;
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+  clip-path: polygon(0 0, 86% 0, 100% 100%, 0 100%);
+}
+html[data-mode="dark"] .folder {
+  border-color: rgb(255 255 255 / 0.08);
+}
+
+/* process: deep green with a faint grid */
+.process-bg {
+  background-color: #0a3a20;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(180deg, #0e4a28, #062814);
+  background-size:
+    48px 48px,
+    48px 48px,
+    100% 100%;
+}
+.process-step {
+  opacity: 0.35;
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
+}
+.process-step.is-lit,
+html:not(.js-motion) .process-step {
+  opacity: 1;
+}
+.process-step.is-lit [data-dot] {
+  box-shadow: 0 0 24px rgb(var(--brand-green) / 0.6);
+}
+
+/* dark cards with a faint grid (testimonial, closing card) */
+.grid-bg {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* a caret after text while it is typed in */
+.type-caret.is-typing::after {
+  content: "";
+  display: inline-block;
+  width: 0.06em;
+  height: 0.9em;
+  margin-left: 0.04em;
+  vertical-align: -0.08em;
+  background: currentColor;
+  animation: caret 0.8s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* founder badge swinging from its lanyard */
+.badge-swing {
+  animation: swing 5s ease-in-out infinite;
+}
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(3deg);
+  }
+  50% {
+    transform: rotate(-3deg);
+  }
+}
+
+/* closing wordmark: the mark turns slowly */
+.logo-spin > svg {
+  animation: spin 12s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* tools marquee */
+.marquee {
+  overflow: hidden;
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* FAQ folders: a dark tab on each card's top edge */
+.faq-folder::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  border-radius: 22px 22px 0 0;
+  background: rgb(var(--fg));
+  clip-path: polygon(0 100%, 0 30%, 2% 0, 26% 0, 30% 40%, 100% 40%, 100% 100%);
+}
+
+/* closing wall: soft curved edges top and bottom */
+.curve-wall::before,
+.curve-wall::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  height: 60px;
+  z-index: 1;
+  background: rgb(var(--bg));
+  pointer-events: none;
+}
+.curve-wall::before {
+  top: -30px;
+  border-radius: 0 0 50% 50%;
+}
+.curve-wall::after {
+  bottom: -30px;
+  border-radius: 50% 50% 0 0;
+}
+
 /* Lenis */
 html.lenis,
 html.lenis body {

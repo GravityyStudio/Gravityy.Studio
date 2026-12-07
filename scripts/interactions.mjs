@@ -3,7 +3,23 @@ import { chromium } from "playwright";
 import assert from "node:assert/strict";
 
 const URL = (process.argv[2] ?? "http://localhost:3000").replace(/\/$/, "");
-const ROUTES = ["/", "/services", "/services/web", "/solutions", "/work", "/process", "/pricing", "/faq", "/contact", "/work/viara", "/work/morsiqo", "/work/stadiora", "/privacy", "/terms", "/team"];
+const ROUTES = [
+  "/",
+  "/services",
+  "/services/web",
+  "/solutions",
+  "/work",
+  "/process",
+  "/pricing",
+  "/faq",
+  "/contact",
+  "/work/viara",
+  "/work/morsiqo",
+  "/work/stadiora",
+  "/privacy",
+  "/terms",
+  "/team",
+];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const browser = await chromium.launch();
 // Pexels background videos hold a streaming connection open for as long as the page lives, so "networkidle" would never
@@ -58,16 +74,26 @@ for (const w of [360, 390, 768, 1440]) {
   await page.evaluate(() => window.scrollTo(0, 0));
   ok("header stays visible and condenses past 80px");
 
-  // Hero: one h1, both actions; the services accordion opens one row at a time; the Let's talk form is on the page
+  // Hero: one h1, both actions; FAQ folders open one at a time; the process line is drawn; the closing card links on
   const hero = page.locator("#top");
   assert.match(await hero.locator("h1").textContent(), /Gravityy\s*Studio: websites and apps that convert/);
   assert.equal(await hero.getByRole("link", { name: "Let’s talk" }).getAttribute("href"), "/contact#project");
   assert.equal(await hero.getByRole("link", { name: "Get the audit" }).getAttribute("href"), "/contact#audit");
-  const row = page.locator("button[aria-expanded]", { hasText: "Development" }).first();
-  await row.click();
-  await page.waitForFunction(() => [...document.querySelectorAll("button[aria-expanded]")].some((b) => /Development/.test(b.textContent) && b.getAttribute("aria-expanded") === "true"));
-  assert.equal(await page.locator("#project form").count(), 1);
-  ok("home: hero actions, accordion toggles with aria-expanded, Let's talk form present");
+  assert.ok((await page.locator("#work li[data-rise]").count()) >= 5);
+  assert.ok((await page.locator("#services ol > li").count()) >= 8);
+  const second = page.locator("#faq button[aria-expanded]").nth(1);
+  await second.click();
+  assert.equal(await second.getAttribute("aria-expanded"), "true");
+  assert.equal(await page.locator("#faq button[aria-expanded='true']").count(), 1);
+  assert.ok((await page.locator("#process svg.pointer-events-none > path").getAttribute("d"))?.startsWith("M"));
+  assert.equal(
+    await page
+      .locator("#contact-cta")
+      .getByRole("link", { name: /Start a Project/ })
+      .getAttribute("href"),
+    "/contact#project",
+  );
+  ok("home: hero actions, work folders, services rows, FAQ folders (one open), process line, closing call to action");
 
   // the free audit now lives on /contact#audit
   await page.goto(URL + "/contact#audit", { waitUntil: "networkidle" });
@@ -91,7 +117,9 @@ for (const w of [360, 390, 768, 1440]) {
   // server error → message and a retry; the retry then succeeds
   let fail = true;
   await page.unroute("**/api/audit");
-  await page.route("**/api/audit", (r) => r.fulfill(fail ? { status: 500, json: { ok: false, error: "Something went wrong on our side." } } : { json: { ok: true, message: "ok" } }));
+  await page.route("**/api/audit", (r) =>
+    r.fulfill(fail ? { status: 500, json: { ok: false, error: "Something went wrong on our side." } } : { json: { ok: true, message: "ok" } }),
+  );
   await audit.getByRole("button", { name: "Send my free audit" }).click();
   await audit.getByText("Something went wrong on our side.").waitFor();
   fail = false;
@@ -194,7 +222,13 @@ for (const w of [360, 390, 768, 1440]) {
   assert.match(await page.locator("aside").innerText(), /₹39,999/);
   assert.match(await page.locator("main").innerText(), /Who it's for[\s\S]*What each scope includes[\s\S]*Common questions/);
   ok("service card opens /services/web with its estimate (₹39,999)");
-  assert.equal(await page.locator("footer").getByRole("link", { name: /Free audit/ }).getAttribute("href"), "/contact#audit");
+  assert.equal(
+    await page
+      .locator("footer")
+      .getByRole("link", { name: /Free audit/ })
+      .getAttribute("href"),
+    "/contact#audit",
+  );
   ok("footer links to the free audit");
   await page.close();
 }
@@ -206,7 +240,10 @@ for (const w of [360, 390, 768, 1440]) {
   const page = await ctx.newPage();
   await page.route("**/api/me", (r) => r.fulfill({ json: { signedIn: true, name: "Asha", href: "/portal" } }));
   await page.goto(URL, { waitUntil: "networkidle" });
-  const dash = page.getByRole("navigation", { name: "Primary" }).first().getByRole("link", { name: /^Dashboard/ });
+  const dash = page
+    .getByRole("navigation", { name: "Primary" })
+    .first()
+    .getByRole("link", { name: /^Dashboard/ });
   await dash.waitFor();
   assert.equal(await dash.getAttribute("href"), "/portal");
   assert.equal(await page.getByRole("navigation", { name: "Primary" }).first().getByRole("link", { name: "Client login" }).count(), 0);
@@ -219,7 +256,7 @@ for (const w of [360, 390, 768, 1440]) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const res = await page.goto(URL + "/work/case-2", { waitUntil: "domcontentloaded" });
   assert.equal(res.url(), URL + "/work", "/work/case-2 redirects to /work");
-  assert.equal(await page.locator("[data-case]").count() >= 5, true);
+  assert.equal((await page.locator("[data-case]").count()) >= 5, true);
   const t = await page.request.get(URL + "/testimonials");
   assert.ok([200, 404].includes(t.status())); // 200 once real testimonials exist in the CMS, 404 while there are none
   ok("removed case studies redirect to /work, which lists the real projects; /testimonials only shows with real quotes");
