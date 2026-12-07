@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import Button from "@/components/ui/Button";
 import { posterFor } from "@/lib/casePosters";
 
@@ -28,6 +29,7 @@ const Cell = ({ label, children }: { label: string; children: React.ReactNode })
 );
 
 export default function StatesPage() {
+  if (process.env.VERCEL_ENV === "production") notFound(); // QA sheet: local and preview builds only
   const poster = posterFor("morsiqo");
   return (
     <main id="main" className="container-x flex flex-col gap-8 pb-section pt-[112px]">

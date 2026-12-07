@@ -326,3 +326,10 @@ ItemList of the live work. All of it is built from the data files, so it stays i
     a provider reports differs from the plan total, the invoice records what was actually paid and logs a warning.
 20. **Portal/Admin UI** was verified to build, type-check and guard correctly (signed-out redirects, RBAC); its
     data views need a configured Supabase project to render with real rows.
+
+## Security
+
+- `node scripts/security-check.mjs` checks the address filter of the website auditor and the post-login redirect rules. Run it after touching either.
+- Security headers and the Content-Security-Policy are in `next.config.ts`; add a new third-party script, frame or API origin there or the browser blocks it.
+- Sign-in and sign-up are limited per address and per email (`app/login/actions.ts`); the site forms are limited in `lib/api.ts`.
+- `/states` is a QA sheet and returns 404 in production.

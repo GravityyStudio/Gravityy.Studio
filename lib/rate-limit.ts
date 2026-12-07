@@ -5,7 +5,7 @@ import { createSupabaseService } from "./supabase/service";
 export const hashKey = (value: string) => createHash("sha256").update(value).digest("hex");
 
 /** First hop of x-forwarded-for (set by Vercel's edge), else x-real-ip. */
-export const clientIp = (req: Request) => req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || null;
+export const clientIp = (req: { headers: Pick<Headers, "get"> }) => req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || null;
 
 /**
  * Shared fixed-window limiter (Postgres `rate_limit_hit`, service role only), so limits hold across serverless instances.

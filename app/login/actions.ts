@@ -1,9 +1,11 @@
 "use server";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { supabaseConfigured } from "@/lib/supabase/env";
 import { safeNext } from "@/lib/safe-next";
+import { allow, clientIp, hashKey } from "@/lib/rate-limit";
 import { SITE } from "@/lib/seo";
 import { SOCIAL, enabledSocial, type SocialId } from "@/lib/auth-providers";
 
@@ -22,6 +24,11 @@ export async function authenticate(mode: "signin" | "signup", _: AuthState, form
   const parsed = creds.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message };
   const { email, password, full_name, next } = parsed.data;
+  // Slows password guessing and sign-up spam: 20 attempts per address and 10 per email in 10 minutes.
+  const ip = clientIp({ headers: await headers() });
+  if ((ip && !(await allow(`auth:ip:${hashKey(ip)}`, 20, 600))) || !(await allow(`auth:email:${hashKey(email.toLowerCase())}`, 10, 600))) {
+    return { error: "Too many attempts. Wait a few minutes and try again." };
+  }
   const supabase = await createSupabaseServer();
 
   if (mode === "signin") {
