@@ -1,4 +1,5 @@
 import PageHero from "@/components/PageHero";
+import ClosingCta from "@/components/home/ClosingCta";
 import WorkGrid from "@/components/work/WorkGrid";
 import ExpandVideo from "@/components/ui/ExpandVideo";
 import Testimonials from "@/components/home/Testimonials";
@@ -24,6 +25,7 @@ export default async function WorkPage() {
       />
       <WorkGrid title="Projects" filters />
       <Testimonials />
+      <ClosingCta />
     </main>
   );
 }

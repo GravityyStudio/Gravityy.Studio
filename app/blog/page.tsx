@@ -1,7 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
-import WorkGrid from "@/components/work/WorkGrid";
+import WorkFolders from "@/components/home/WorkFolders";
 import Link from "@/components/ui/SmartLink";
 import PageHero from "@/components/PageHero";
+import ClosingCta from "@/components/home/ClosingCta";
 import FooterNewsletter from "@/components/FooterNewsletter";
 import JsonLd from "@/components/JsonLd";
 import { cmsPageMeta, getContent } from "@/lib/content";
@@ -40,7 +41,12 @@ export default async function BlogPage() {
                       <span className="text-[20px] font-semibold leading-tight tracking-[-0.02em]">{p.title}</span>
                       {p.excerpt && <span className="line-clamp-3 text-[15px] text-muted">{p.excerpt}</span>}
                       <span className="mt-auto inline-flex items-center gap-1 pt-2 font-semibold">
-                        Read <ArrowUpRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        Read{" "}
+                        <ArrowUpRight
+                          size={16}
+                          aria-hidden="true"
+                          className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        />
                       </span>
                     </span>
                   </Link>
@@ -59,7 +65,8 @@ export default async function BlogPage() {
           )}
         </div>
       </section>
-      <WorkGrid id="recent" title="Recent work" limit={3} />
+      <WorkFolders id="recent" eyebrow="Recent work" title="Built, shipped, live." limit={2} />
+      <ClosingCta />
     </main>
   );
 }

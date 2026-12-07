@@ -1,6 +1,7 @@
 import PageHero from "@/components/PageHero";
+import ClosingCta from "@/components/home/ClosingCta";
 import HomeServices from "@/components/home/HomeServices";
-import WorkGrid from "@/components/work/WorkGrid";
+import WorkFolders from "@/components/home/WorkFolders";
 import JsonLd from "@/components/JsonLd";
 import { cmsPageMeta, getContent } from "@/lib/content";
 import { breadcrumbLd } from "@/lib/seo";
@@ -15,11 +16,13 @@ export default async function SolutionsPage() {
       <PageHero crumbs={[["Solutions", "/solutions"]]} title={pages.solutions.title} lede={pages.solutions.lede} />
       <HomeServices
         id="engagements"
+        eyebrow="Solutions"
         heading="Five engagements"
         items={solutions.map((s) => ({ label: s.name, desc: s.desc }))}
         more={{ href: "/services", label: "The services they are built from" }}
       />
-      <WorkGrid title="Selected work" limit={3} />
+      <WorkFolders id="recent" eyebrow="Selected work" title="Built, shipped, live." limit={2} />
+      <ClosingCta />
     </main>
   );
 }

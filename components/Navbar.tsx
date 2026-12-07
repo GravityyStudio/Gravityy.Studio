@@ -10,24 +10,42 @@ import { useViewer } from "@/hooks/useViewer";
 import { useThemeMode } from "@/hooks/useThemeMode";
 import { LogoIcon } from "@/components/ui/Logo";
 import ThemeSwitch from "@/components/ui/ThemeSwitch";
-import { Menu as MenuIcon, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  CircleHelp,
+  FolderKanban,
+  House,
+  Layers,
+  LayoutDashboard,
+  Lightbulb,
+  LogIn,
+  Mail,
+  Menu as MenuIcon,
+  Tag,
+  Users,
+  Workflow,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 
 /** "/services/web" is inside "Services"; "/" only matches exactly. */
 const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
 const EASE = [0.22, 1, 0.36, 1] as const;
-const LINKS = [
-  { label: "Projects", href: "/work" },
-  { label: "Services", href: "/services" },
-  { label: "Process", href: "/process" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Contact", href: "/contact" },
+type NavLink = { label: string; href: string; icon: LucideIcon };
+const LINKS: NavLink[] = [
+  { label: "Home", href: "/", icon: House },
+  { label: "Projects", href: "/work", icon: FolderKanban },
+  { label: "Services", href: "/services", icon: Layers },
+  { label: "Process", href: "/process", icon: Workflow },
+  { label: "Pricing", href: "/pricing", icon: Tag },
+  { label: "Contact", href: "/contact", icon: Mail },
 ];
-const MORE = [
-  { label: "Solutions", href: "/solutions" },
-  { label: "Studio", href: "/team" },
-  { label: "Blog", href: "/blog" },
-  { label: "FAQ", href: "/faq" },
-  { label: "Free website audit", href: "/contact#audit" },
+const MORE: NavLink[] = [
+  { label: "Solutions", href: "/solutions", icon: Lightbulb },
+  { label: "Studio", href: "/team", icon: Users },
+  { label: "Blog", href: "/blog", icon: BookOpen },
+  { label: "FAQ", href: "/faq", icon: CircleHelp },
 ];
 const CTA = { label: "Start a Project", href: "/contact#project" };
 
@@ -36,7 +54,7 @@ const CTA = { label: "Start a Project", href: "/contact#project" };
  * System) and the "Start a Project" pill, with the links centred. It stays fixed while scrolling: past 80px the links
  * condense into a floating pill; over a dark section, or in dark mode, the logo and the CTA invert. Links get a green
  * underline on hover and under the current page. Phones: a
- * hamburger opens a full-screen list whose links rise in one after another, with the theme switch below them
+ * hamburger opens a full-screen list, each link with its icon, whose links rise in one after another, with the theme switch below them
  * (focus trapped, Esc closes).
  */
 export default function Navbar() {
@@ -109,15 +127,17 @@ export default function Navbar() {
             {!viewer.signedIn ? (
               <Link
                 href={site.clientLoginHref}
-                className={`hidden min-h-[44px] items-center rounded-pill px-3 text-[15px] transition-opacity hover:opacity-60 xl:inline-flex ${ink}`}
+                className={`hidden min-h-[44px] items-center whitespace-nowrap rounded-pill px-3 text-[15px] transition-opacity hover:opacity-60 xl:inline-flex ${ink}`}
               >
+                <LogIn size={16} aria-hidden="true" className="mr-1.5" />
                 Client login
               </Link>
             ) : (
               <Link
                 href={viewer.href}
-                className={`hidden min-h-[44px] items-center rounded-pill px-3 text-[15px] transition-opacity hover:opacity-60 xl:inline-flex ${ink}`}
+                className={`hidden min-h-[44px] items-center whitespace-nowrap rounded-pill px-3 text-[15px] transition-opacity hover:opacity-60 xl:inline-flex ${ink}`}
               >
+                <LayoutDashboard size={16} aria-hidden="true" className="mr-1.5" />
                 Dashboard<span className="sr-only">, signed in as {viewer.name}</span>
               </Link>
             )}
@@ -169,7 +189,7 @@ export default function Navbar() {
               </button>
             </div>
             <m.ul
-              className="mt-8 flex flex-col"
+              className="mt-6 flex flex-col gap-1"
               initial="hide"
               animate="show"
               variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } } }}
@@ -180,8 +200,14 @@ export default function Navbar() {
                     href={l.href}
                     onClick={close}
                     aria-current={isActive(path, l.href) ? "page" : undefined}
-                    className={`flex min-h-[56px] items-center text-[clamp(36px,9vw,56px)] font-semibold leading-none tracking-[-0.04em] transition-opacity hover:opacity-60 ${isActive(path, l.href) ? "" : "text-muted"}`}
+                    className={`flex min-h-[52px] items-center gap-4 text-[clamp(22px,6vw,30px)] font-semibold leading-none tracking-[-0.03em] transition-opacity hover:opacity-60 ${isActive(path, l.href) ? "" : "text-muted"}`}
                   >
+                    <span
+                      aria-hidden="true"
+                      className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${isActive(path, l.href) ? "bg-[rgb(var(--brand-green))] text-[rgb(var(--ink))]" : "bg-white/10 text-white"}`}
+                    >
+                      <l.icon size={18} />
+                    </span>
                     {l.label}
                   </Link>
                 </m.li>
@@ -192,10 +218,11 @@ export default function Navbar() {
               <ThemeSwitch labels className="w-fit" />
             </div>
             <div className="mt-auto flex flex-wrap items-center gap-3 pt-10">
-              <Link href={CTA.href} onClick={close} className="btn btn-primary">
-                {CTA.label}
+              <Link href={CTA.href} onClick={close} className="btn btn-primary gap-2">
+                {CTA.label} <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
-              <Link href={viewer.signedIn ? viewer.href : site.clientLoginHref} onClick={close} className="btn btn-ghost">
+              <Link href={viewer.signedIn ? viewer.href : site.clientLoginHref} onClick={close} className="btn btn-ghost gap-2">
+                {viewer.signedIn ? <LayoutDashboard size={18} aria-hidden="true" /> : <LogIn size={18} aria-hidden="true" />}
                 {viewer.signedIn ? "Dashboard" : "Client login"}
               </Link>
             </div>
