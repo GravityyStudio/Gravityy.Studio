@@ -16,7 +16,7 @@ export default function Testimonials({ title = "In their words", more = true }: 
   const track = useRef<HTMLUListElement>(null);
   if (!items.length) return null;
   const go = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.8, behavior: "smooth" });
-  const arrow = "grid h-12 w-12 place-items-center rounded-pill bg-white/10 transition-colors hover:bg-[rgb(var(--accent))]";
+  const arrow = "grid h-12 w-12 place-items-center rounded-pill bg-white/10 transition-colors hover:bg-[rgb(var(--accent))] hover:text-[rgb(var(--ink))]";
   const initials = (n: string) =>
     n
       .split(/\s+/)

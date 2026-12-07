@@ -1,12 +1,13 @@
 import Link from "@/components/ui/SmartLink";
 import { getContent } from "@/lib/content";
 import FooterNewsletter from "./FooterNewsletter";
+import { LogoHorizontal } from "./ui/Logo";
 
 // The bare platform home pages in the CMS are placeholders, not profiles; only real profile links are shown.
 const isProfile = (href: string) => /^https?:\/\//.test(href) && !/^https?:\/\/(www\.)?[a-z]+\.com\/?$/i.test(href);
 
 /**
- * Footer (black): the links in large type, each with an arrow that shifts on hover, then the newsletter, the legal
+ * Footer (black): the horizontal logo, the links in large type, each with an arrow that shifts on hover, then the newsletter, the legal
  * links and the © line.
  */
 export default async function Footer() {
@@ -22,8 +23,11 @@ export default async function Footer() {
   ];
   return (
     <footer data-theme="dark" className="cv">
-      <div className="container-x pb-section pt-8">
-        <ul className="grid grid-cols-2 gap-x-8 gap-y-2 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="container-x pb-section pt-[clamp(48px,7vw,96px)]">
+        <Link href="/" aria-label="Gravityy Studio, home" className="inline-flex">
+          <LogoHorizontal className="h-[clamp(44px,7vw,88px)] w-auto max-w-full" />
+        </Link>
+        <ul className="mt-[clamp(40px,6vw,80px)] grid grid-cols-2 gap-x-8 gap-y-2 sm:grid-cols-3 lg:grid-cols-4">
           {big.map((l) => {
             const inner = (
               <>
