@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Funnel_Display, Funnel_Sans, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import Providers from "@/components/Providers";
@@ -15,10 +15,11 @@ import { ContentProvider } from "@/components/ContentProvider";
 import "./tokens.css";
 import "./globals.css";
 
-// Geist (variable: 400 body, 500 headings from one file) and Geist Mono for the small labels, self-hosted by
-// next/font with metric-matched fallbacks. Only the latin subset is preloaded.
-const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+// Funnel Sans for text, Funnel Display (same family, cut for large sizes) for headings, JetBrains Mono for the
+// small labels. All variable fonts from Google Fonts, self-hosted by next/font with metric-matched fallbacks.
+const sans = Funnel_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const display = Funnel_Display({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 const GA = process.env.NEXT_PUBLIC_GA_ID;
 
@@ -48,7 +49,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const content = await getContent();
   return (
-    <html lang="en-IN" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${sans.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         {/* Before first paint: flag JS (hero intro pre-states) and apply the saved/OS theme, so neither flashes. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />

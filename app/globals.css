@@ -28,9 +28,14 @@
     outline-offset: 2px;
     border-radius: inherit;
   }
+  /* headings in Funnel Display; text, buttons and forms stay in Funnel Sans */
   h1,
   h2,
-  h3 {
+  h3,
+  .display,
+  .display-lg,
+  .display-sm {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
     text-wrap: balance;
   }
   p {
