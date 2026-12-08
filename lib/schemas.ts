@@ -10,6 +10,12 @@ export const contactSchema = z.object({
   name: z.string().trim().min(1, "Tell us your name.").max(120),
   email,
   message: z.string().trim().min(10, "Add a line or two about the project.").max(5000),
+  phone: z
+    .string()
+    .trim()
+    .max(20)
+    .regex(/^(\+?[\d\s()-]{7,20})?$/, "Enter a valid mobile number, or leave it empty.")
+    .optional(),
   website: z.string().optional(),
 });
 

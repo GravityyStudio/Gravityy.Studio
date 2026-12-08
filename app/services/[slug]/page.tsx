@@ -11,6 +11,7 @@ import ProcessSteps from "@/components/home/ProcessSteps";
 import HomeServices from "@/components/home/HomeServices";
 import JsonLd from "@/components/JsonLd";
 import { fmtINR, fmtUSD, toUSD, type Scope } from "@/lib/pricing";
+import Approx from "@/components/ui/Approx";
 import { breadcrumbLd, pageMeta, serviceLd } from "@/lib/seo";
 import { getContent } from "@/lib/content";
 import serviceCopy from "@/data/service-copy.json";
@@ -116,13 +117,18 @@ export default async function ServicePage({ params }: Params) {
 
           <aside aria-label="Estimate" className="flex flex-col gap-5 lg:col-span-5 lg:col-start-8">
             <p className="text-[clamp(42px,4.9vw,73px)] font-semibold leading-[1.05] tracking-[-0.02em] tabular-nums">{fmtINR(standard)}</p>
-            <p className="text-[18px] text-muted">≈ {fmtUSD(toUSD(standard, usdRate))} · Standard scope, standard timeline</p>
+            <p className="text-[18px] text-muted">
+              <Approx inr={standard} /> · Standard scope, standard timeline
+            </p>
             <dl className="flex flex-col gap-1 text-[16px]">
               {cfg.SCOPES.map((o) => (
                 <div key={o.id} className="flex items-baseline justify-between gap-4 bg-surface px-4 py-3">
                   <dt>{o.label}</dt>
                   <dd className="tabular-nums">
-                    {fmtINR(s.prices[o.id as Scope])} <span className="text-muted">≈ {fmtUSD(toUSD(s.prices[o.id as Scope], usdRate))}</span>
+                    {fmtINR(s.prices[o.id as Scope])}{" "}
+                    <span className="text-muted">
+                      <Approx inr={s.prices[o.id as Scope]} />
+                    </span>
                   </dd>
                 </div>
               ))}

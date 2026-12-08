@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { REGION_COOKIE, regionFromCountry } from "./lib/billing";
+import { CURRENCY_COOKIE, currencyFromCountry, isCurrency } from "./lib/currency";
 import { SUPABASE_ANON_KEY, SUPABASE_URL, supabaseConfigured } from "./lib/supabase/env";
 
 // Edge proxy (diagram: "Edge proxy · proxy.ts · region + auth"). Mounted by middleware.ts on Next 15;
@@ -16,8 +17,13 @@ export async function proxy(req: NextRequest) {
   // 1) Region: country header from the edge (Vercel / Cloudflare) → sticky cookie → pricing tab + payment provider.
   const saved = req.cookies.get(REGION_COOKIE)?.value;
   const region = saved === "IN" || saved === "GLOBAL" ? saved : regionFromCountry(req.headers.get("x-vercel-ip-country") ?? req.headers.get("cf-ipcountry"));
+  // Display currency from the same country (India, US, Canada, UK, Europe); the contact form can change it.
+  const country = req.headers.get("x-vercel-ip-country") ?? req.headers.get("cf-ipcountry");
+  const hasCurrency = isCurrency(req.cookies.get(CURRENCY_COOKIE)?.value);
   const setRegion = (r: NextResponse) => {
     if (saved !== region) r.cookies.set(REGION_COOKIE, region, { path: "/", maxAge: 60 * 60 * 24 * 30, sameSite: "lax" });
+    if (!hasCurrency)
+      r.cookies.set(CURRENCY_COOKIE, saved === "IN" ? "INR" : currencyFromCountry(country), { path: "/", maxAge: 60 * 60 * 24 * 30, sameSite: "lax" });
     return r;
   };
 
