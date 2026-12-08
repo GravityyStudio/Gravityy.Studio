@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import Providers from "@/components/Providers";
@@ -15,9 +15,10 @@ import { ContentProvider } from "@/components/ContentProvider";
 import "./tokens.css";
 import "./globals.css";
 
-// Inter (variable, so 400/500/600 come from one file), self-hosted by next/font with a metric-matched fallback.
-// Only the latin subset is preloaded; latin-ext (which carries the rupee sign) is declared and loads on demand.
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+// Geist (variable: 400 body, 500 headings from one file) and Geist Mono for the small labels, self-hosted by
+// next/font with metric-matched fallbacks. Only the latin subset is preloaded.
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 const GA = process.env.NEXT_PUBLIC_GA_ID;
 
@@ -44,11 +45,10 @@ export const viewport: Viewport = {
   colorScheme: "light dark",
 };
 
-
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const content = await getContent();
   return (
-    <html lang="en-IN" className={inter.variable} suppressHydrationWarning>
+    <html lang="en-IN" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         {/* Before first paint: flag JS (hero intro pre-states) and apply the saved/OS theme, so neither flashes. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
@@ -56,19 +56,22 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <JsonLd data={siteLd(content)} />
       </head>
       <body>
-        <a href="#main" className="sr-only z-[100] rounded-lg bg-accent px-4 py-2 font-medium text-on-accent focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+        <a
+          href="#main"
+          className="sr-only z-[100] rounded-lg bg-accent px-4 py-2 font-medium text-on-accent focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
           Skip to content
         </a>
         <ContentProvider value={content}>
-        <Providers>
-          <HideOnApp>
-            <Navbar />
-          </HideOnApp>
-          <MotionProvider>{children}</MotionProvider>
-          <HideOnApp>
-            <Footer />
-          </HideOnApp>
-        </Providers>
+          <Providers>
+            <HideOnApp>
+              <Navbar />
+            </HideOnApp>
+            <MotionProvider>{children}</MotionProvider>
+            <HideOnApp>
+              <Footer />
+            </HideOnApp>
+          </Providers>
         </ContentProvider>
         <Analytics />
         {GA && (

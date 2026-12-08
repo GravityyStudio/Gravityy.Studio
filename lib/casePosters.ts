@@ -18,4 +18,4 @@ export const posterIfAny = (slug: string): StaticImageData | undefined => POSTER
 const FULL: Record<string, StaticImageData> = { morsiqo: morsiqoFull, reelorbit: reelorbitFull, athlex: athlexFull };
 export const fullFor = (slug: string): StaticImageData | undefined => FULL[slug];
 
-export type Case = { slug: string; video?: boolean; sector: string; title: string; summary: string; url?: string; alt: string; tags?: string[]; metrics?: { v: string; l: string }[]; brief?: string; approach?: string; outcome?: string };
+export type Case = { slug: string; video?: boolean; sector: string; title: string; summary: string; url?: string; alt: string; tags?: string[]; metrics?: { v: string; l: string }[]; brief?: string; approach?: string; outcome?: string; benefits?: string[]; stack?: string[] };

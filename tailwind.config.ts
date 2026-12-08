@@ -40,10 +40,10 @@ export default {
         input: v("input"),
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
-        display: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
-        // system monospace, only for real code blocks (no web font is loaded for it)
-        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+        sans: ["var(--font-sans)", "Geist", "system-ui", "sans-serif"],
+        display: ["var(--font-sans)", "Geist", "system-ui", "sans-serif"],
+        // Geist Mono: small labels and code
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
       fontSize: {
         // Text scale from the brief: 11 / 12 / 12.48 / 13 / 14 / 17.66 (base) / 20.32 / 23.84px
@@ -58,14 +58,29 @@ export default {
         "t-20": "20.32px",
         "t-24": "23.84px",
         // Max size, weight and tracking are CMS-driven (Site CMS → Typography → CSS vars in app/layout.tsx).
-        hero: ["clamp(44px, 9vw, var(--hero-max, 140px))", { lineHeight: "0.92", letterSpacing: "var(--tracking, -0.04em)", fontWeight: "var(--hero-weight, 600)" }],
-        h2: ["clamp(34px, 5.2vw, var(--h2-max, 72px))", { lineHeight: "1.02", letterSpacing: "var(--tracking, -0.04em)", fontWeight: "var(--h2-weight, 500)" }],
+        hero: [
+          "clamp(44px, 9vw, var(--hero-max, 112px))",
+          { lineHeight: "0.92", letterSpacing: "var(--tracking, -0.035em)", fontWeight: "var(--hero-weight, 500)" },
+        ],
+        h2: [
+          "clamp(34px, 5.2vw, var(--h2-max, 60px))",
+          { lineHeight: "1.02", letterSpacing: "var(--tracking, -0.035em)", fontWeight: "var(--h2-weight, 500)" },
+        ],
         stat: ["clamp(56px, 7vw, 96px)", { lineHeight: "1", letterSpacing: "-0.04em" }],
       },
       boxShadow: { hairline: "var(--shadow-hairline)", accent: "var(--shadow-accent)", "glow-card": "var(--shadow-glow-card)", panel: "var(--shadow-panel)" },
       transitionTimingFunction: { brand: "var(--ease)" },
       maxWidth: { container: "var(--container)" },
-      borderRadius: { chip: "var(--r-chip)", card: "var(--radius-card, 24px)", sm: "var(--r-sm)", md: "var(--r-md)", lg: "var(--r-lg)", xl: "var(--r-xl)", "2xl": "var(--r-2xl)", pill: "var(--r-pill)" },
+      borderRadius: {
+        chip: "var(--r-chip)",
+        card: "var(--radius-card, 24px)",
+        sm: "var(--r-sm)",
+        md: "var(--r-md)",
+        lg: "var(--r-lg)",
+        xl: "var(--r-xl)",
+        "2xl": "var(--r-2xl)",
+        pill: "var(--r-pill)",
+      },
       // 8pt rhythm: 56px (mobile) → 96px (desktop) per side, so sections sit 112–192px apart.
       // section padding: 64px on phones, 108px from 820px (tokens.css --section-y)
       spacing: { section: "var(--section-y)" },

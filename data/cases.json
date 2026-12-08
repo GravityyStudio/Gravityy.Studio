@@ -11,7 +11,20 @@
       "Table ordering"
     ],
     "url": "https://morsiqo.vercel.app/",
-    "alt": "MORSIQO website: a round table of plated dishes with the headline “Burrata, blood orange”."
+    "alt": "MORSIQO website: a round table of plated dishes with the headline “Burrata, blood orange”.",
+    "approach": "We built the menu as a turning table. Each dish comes to the front with its own detail and a suggested pairing, and guests build a table order that is sent straight to the kitchen. Pages are rendered on the server with Next.js, so they load fast and search engines can read every dish.",
+    "benefits": [
+      "Guests explore the menu dish by dish instead of scrolling a PDF.",
+      "Every dish suggests a pairing, so adding a drink or side is one tap away.",
+      "Table ordering takes orders online, without a phone call.",
+      "Fast, server-rendered pages that search engines can read."
+    ],
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Vercel"
+    ]
   },
   {
     "slug": "reelorbit",
@@ -25,7 +38,23 @@
       "Five languages"
     ],
     "url": "https://reelorbit.vercel.app/",
-    "alt": "ReelOrbit website: a curved 3D carousel of film posters with KGF Chapter 2 in focus and a Book tickets button."
+    "alt": "ReelOrbit website: a curved 3D carousel of film posters with KGF Chapter 2 in focus and a Book tickets button.",
+    "approach": "A booking flow built around the film. Posters sit on a curved 3D carousel you can drag, and seats are picked inside a 3D view of the hall. The film, show and seats live in one small Zustand store, so every step of the booking stays in sync.",
+    "benefits": [
+      "Tamil, Telugu, Kannada, Malayalam and Hindi films in one place.",
+      "Seeing the seat inside the hall takes the guesswork out of choosing.",
+      "The 3D effects use CSS transforms, so they run without a heavy 3D engine.",
+      "Smooth scrolling with Lenis keeps browsing calm on every screen."
+    ],
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Zustand",
+      "Lenis",
+      "CSS 3D",
+      "Vercel"
+    ]
   },
   {
     "slug": "stadiora",
@@ -39,7 +68,21 @@
       "Fly-in camera"
     ],
     "url": "https://stadiora.vercel.app/",
-    "alt": "Stadiora Park website: a 3D stadium in a green park with floodlights, seen from above."
+    "alt": "Stadiora Park website: a 3D stadium in a green park with floodlights, seen from above.",
+    "approach": "A real-time 3D stadium and park rendered with three.js. Hover a stand to check its seats, click to fly the camera in, and drag to orbit the ground; GSAP drives the camera moves. A lean Vite build loads straight into the scene.",
+    "benefits": [
+      "Fans see the view from a stand before they pick a seat.",
+      "Availability shows stand by stand, right on the stadium.",
+      "Fly-in and orbit controls make the venue easy to explore on any screen.",
+      "A small Vite build, so the 3D scene starts quickly."
+    ],
+    "stack": [
+      "three.js",
+      "WebGL",
+      "GSAP",
+      "Vite",
+      "Vercel"
+    ]
   },
   {
     "slug": "viara",
@@ -54,7 +97,22 @@
       "Lead capture"
     ],
     "url": "https://viara-studios.vercel.app/",
-    "alt": "Viara Studios website hero: a construction site at dusk with the headline “Every legacy begins with ground.”"
+    "alt": "Viara Studios website hero: a construction site at dusk with the headline “Every legacy begins with ground.”",
+    "approach": "A scroll-built story for a luxury residential developer. GSAP ScrollTrigger paces each chapter while Lenis keeps scrolling smooth, leading into a signature-residence showcase, a home finder with filters and an EMI calculator, with enquiry forms to capture leads.",
+    "benefits": [
+      "Buyers filter homes by what matters to them, without calling sales.",
+      "The EMI calculator answers the affordability question on the page.",
+      "Lead capture turns interest into enquiries the sales team can follow up.",
+      "The story format gives the brand a premium first impression."
+    ],
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "GSAP ScrollTrigger",
+      "Lenis",
+      "Vercel"
+    ]
   },
   {
     "slug": "athlex",
@@ -69,6 +127,21 @@
       "Trial booking"
     ],
     "url": "https://athlex-delta.vercel.app/",
-    "alt": "ATHLEX website hero: a gym with dumbbell racks and the headline “Build your strongest self.”"
+    "alt": "ATHLEX website hero: a gym with dumbbell racks and the headline “Build your strongest self.”",
+    "approach": "A bold, high-energy site for a Bengaluru strength and performance club. Programs, trainers and memberships are laid out so they are easy to compare, Framer Motion brings each section in, and a free trial can be booked in one tap.",
+    "benefits": [
+      "Visitors compare programs, trainers and memberships in one place.",
+      "One-tap free-trial booking moves people from browsing to visiting.",
+      "Vercel Analytics shows which pages people use, so the club can see what works.",
+      "A brand-led design that matches the energy of the gym floor."
+    ],
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Lucide icons",
+      "Vercel Analytics"
+    ]
   }
 ]

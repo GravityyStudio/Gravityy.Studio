@@ -38,6 +38,14 @@ export default function WorkCard({ c, priority = false }: { c: Case; priority?: 
           View
         </span>
       </span>
+      <span className="line-clamp-2 max-w-[60ch] text-[15px] leading-relaxed text-muted">{c.summary}</span>
+      {!!c.stack?.length && (
+        <span className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[12px] uppercase tracking-[0.08em] text-muted">
+          {c.stack.slice(0, 4).map((t) => (
+            <span key={t}>{t}</span>
+          ))}
+        </span>
+      )}
     </Link>
   );
 }
