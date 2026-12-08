@@ -114,20 +114,20 @@ html[data-mode="dark"] [data-theme="light"] {
   --grad-2: var(--bg);
   --hairline: transparent;
 
-  /* type: Inter, 500 body / 600 display */
-  --font-weight-body: 500;
-  --font-weight-display: 600;
+  /* type: Geist, 400 body / 500 display; Geist Mono for labels */
+  --font-weight-body: 400;
+  --font-weight-display: 500;
   --font-size-base: 16px;
-  --line-height-base: 1.4;
-  --text-display-sm: clamp(56px, 8vw, 96px); /* section titles */
-  --text-display-lg: clamp(64px, 12vw, 176px); /* page heroes, "Let's talk" */
-  --leading-display: 0.95;
-  --tracking-display: -0.045em;
+  --line-height-base: 1.55;
+  --text-display-sm: clamp(44px, 6vw, 80px); /* section titles */
+  --text-display-lg: clamp(56px, 9.5vw, 136px); /* page heroes, "Let's talk" */
+  --leading-display: 0.98;
+  --tracking-display: -0.04em;
   --tracking-heading: -0.02em;
-  --display-size: clamp(40px, 5vw, 72px); /* .display: section headings */
-  --display-weight: 600;
-  --display-tracking: -0.04em;
-  --display-leading: 0.95;
+  --display-size: clamp(36px, 4.4vw, 60px); /* .display: section headings */
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-leading: 1;
 
   /* space: 4px grid */
   --space-1: 4px;
@@ -143,7 +143,7 @@ html[data-mode="dark"] [data-theme="light"] {
   --space-11: 128px;
   --space-12: 160px;
   --gutter: clamp(16px, 2.5vw, 32px);
-  --section-y: clamp(72px, 11vw, 160px);
+  --section-y: clamp(56px, 7vw, 104px);
   --container: 1440px;
 
   /* radius */

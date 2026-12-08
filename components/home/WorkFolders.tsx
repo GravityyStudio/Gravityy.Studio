@@ -19,7 +19,7 @@ export default async function WorkFolders({ id = "work", eyebrow = "Selected wor
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="eyebrow">{eyebrow}</p>
-            <h2 id={`${id}-h`} data-split="scroll" className="mt-4 text-[clamp(36px,5vw,72px)] font-semibold leading-[1] tracking-[-0.04em]">
+            <h2 id={`${id}-h`} data-split="scroll" className="mt-4 text-[clamp(36px,4.4vw,60px)] font-medium leading-[1] tracking-[-0.035em]">
               {title}
             </h2>
           </div>
@@ -66,10 +66,20 @@ export default async function WorkFolders({ id = "work", eyebrow = "Selected wor
                 {/* the folder: a frosted front panel with a tab on its top-left edge, over the screens */}
                 <div className="folder relative -mt-10 flex min-h-[clamp(200px,20vw,280px)] flex-col justify-between rounded-[var(--r-lg)] rounded-tl-none p-5 sm:p-6">
                   <div>
-                    <h3 className="text-[clamp(18px,1.6vw,22px)] font-semibold tracking-[-0.02em]">{name}</h3>
+                    <h3 className="text-[clamp(19px,1.7vw,24px)] font-medium tracking-[-0.025em]">{name}</h3>
                     <p className="mt-1 text-[14px] text-muted">{line?.trim()}</p>
+                    <p className="mt-4 line-clamp-3 max-w-[52ch] text-[15px] leading-relaxed text-fg/80">{c.summary}</p>
+                    {!!c.stack?.length && (
+                      <ul aria-label="Built with" className="mt-4 flex flex-wrap gap-1.5">
+                        {c.stack.slice(0, 4).map((t) => (
+                          <li key={t} className="rounded-pill border border-line px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
+                            {t}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
-                  <div className="flex items-end justify-between gap-4">
+                  <div className="mt-6 flex items-end justify-between gap-4">
                     <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-muted">{c.sector}</p>
                     <a
                       href={live ? c.url : `/work/${c.slug}`}
@@ -87,6 +97,33 @@ export default async function WorkFolders({ id = "work", eyebrow = "Selected wor
               </li>
             );
           })}
+          {/* an odd number of projects leaves a gap in the grid: fill it with the next one, theirs */}
+          {cases.length % 2 === 1 && (
+            <li
+              data-rise
+              className="relative hidden flex-col justify-between overflow-hidden rounded-[calc(var(--r-lg)+8px)] bg-[rgb(var(--ink))] p-6 text-white sm:flex sm:p-8"
+            >
+              <span aria-hidden="true" className="orb pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-60" />
+              <p className="relative font-mono text-[12px] uppercase tracking-[0.12em] text-white/60">Next project</p>
+              <div className="relative mt-16">
+                <p className="text-[clamp(28px,3vw,44px)] font-medium leading-[1.02] tracking-[-0.035em]">
+                  Your product
+                  <br />
+                  could be here.
+                </p>
+                <p className="mt-4 max-w-[40ch] text-[15px] leading-relaxed text-white/70">Tell us what you want to build. We reply within one working day.</p>
+                <Link
+                  href="/contact#project"
+                  className="mt-8 inline-flex min-h-[48px] items-center gap-3 rounded-pill bg-[rgb(var(--brand-green))] pl-6 pr-2 text-[15px] font-medium text-[rgb(var(--ink))] transition-transform hover:-translate-y-0.5"
+                >
+                  Start a Project
+                  <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-[rgb(var(--ink))] text-[rgb(var(--brand-green))]">
+                    →
+                  </span>
+                </Link>
+              </div>
+            </li>
+          )}
         </ul>
       </div>
     </section>

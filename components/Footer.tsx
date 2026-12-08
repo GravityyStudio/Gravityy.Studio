@@ -25,7 +25,7 @@ export default async function Footer() {
   ];
   return (
     <footer data-theme="dark" className="cv">
-      <div className="container-x pb-section pt-[clamp(48px,7vw,96px)]">
+      <div className="container-x pb-[clamp(32px,4vw,56px)] pt-[clamp(48px,7vw,96px)]">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <Link href="/" aria-label="Gravityy Studio, home" className="inline-flex">
             <LogoHorizontal className="h-[clamp(44px,7vw,88px)] w-auto max-w-full" />

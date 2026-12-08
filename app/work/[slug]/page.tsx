@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import Link from "@/components/ui/SmartLink";
 import PageHero from "@/components/PageHero";
 import ClosingCta from "@/components/home/ClosingCta";
@@ -100,6 +100,18 @@ export default async function CaseStudy({ params }: { params: Params }) {
               </dd>
             </div>
           )}
+          {!!c.stack?.length && (
+            <div className="sm:col-span-2">
+              <dt className="text-[15px] text-muted">Built with</dt>
+              <dd className="mt-2 flex flex-wrap gap-2">
+                {c.stack.map((t) => (
+                  <span key={t} className="rounded-pill bg-surface px-3 py-1 font-mono text-[13px]">
+                    {t}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          )}
           {c.metrics?.map((m) => (
             <div key={m.l}>
               <dt className="text-[15px] text-muted">{m.l}</dt>
@@ -122,6 +134,21 @@ export default async function CaseStudy({ params }: { params: Params }) {
             <p className="max-w-[60ch] text-[18px] leading-relaxed text-fg/85 lg:col-span-7 lg:col-start-6">{body}</p>
           </div>
         ))}
+        {!!c.benefits?.length && (
+          <div className="grid gap-4 lg:grid-cols-12 lg:gap-x-8">
+            <h2 data-reveal className="display !text-[clamp(21px,2.4vw,31px)] lg:col-span-4">
+              What it does for the business
+            </h2>
+            <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
+              {c.benefits.map((b) => (
+                <li key={b} className="flex gap-3 rounded-[16px] bg-surface p-5 text-[16px] leading-relaxed">
+                  <Check size={18} aria-hidden="true" className="mt-1 shrink-0 text-[rgb(var(--brand-green-ink))]" />
+                  {b}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <div className="flex flex-wrap gap-3">
           {live && (
             <a

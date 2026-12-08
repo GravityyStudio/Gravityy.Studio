@@ -26,23 +26,30 @@ export default function DotWordmark({ text = "gravityy" }: { text?: string }) {
 
     const layout = () => {
       const w = cv.clientWidth;
+      if (!w) return; // hidden (display:none): nothing to draw yet
       gap = Math.max(5, Math.round(w / 150));
       r = gap * 0.38;
-      const h = Math.round(w * 0.3);
+      // size the word to the width first, then make the canvas exactly as tall as its ink (no empty band above)
+      const off = document.createElement("canvas");
+      off.width = w;
+      off.height = 1;
+      let o = off.getContext("2d")!;
+      const base = w * 0.25;
+      o.font = `700 ${base}px ${fam}`;
+      const size = base * Math.min(1, (w * 0.96) / o.measureText(text).width);
+      o.font = `700 ${size}px ${fam}`;
+      const m = o.measureText(text);
+      const h = Math.ceil(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent + gap * 2);
       cv.style.height = `${h}px`;
       cv.width = w * dpr;
       cv.height = h * dpr;
       // rasterise the word once, offscreen, then keep one dot per inked grid cell
-      const off = document.createElement("canvas");
-      off.width = w;
-      off.height = h;
-      const o = off.getContext("2d")!;
-      o.font = `700 ${h * 0.82}px ${fam}`;
+      off.height = h; // resizing resets the context
+      o = off.getContext("2d")!;
+      o.font = `700 ${size}px ${fam}`;
       o.textAlign = "center";
       o.textBaseline = "alphabetic";
-      const fit = Math.min(1, (w * 0.96) / o.measureText(text).width);
-      o.font = `700 ${h * 0.82 * fit}px ${fam}`;
-      o.fillText(text, w / 2, h * 0.72);
+      o.fillText(text, w / 2, gap + m.actualBoundingBoxAscent);
       const px = o.getImageData(0, 0, w, h).data;
       dots = [];
       for (let y = gap / 2; y < h; y += gap)
