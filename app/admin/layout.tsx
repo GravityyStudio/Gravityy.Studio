@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import AppShell from "@/components/app/AppShell";
-import AdminNav from "@/components/admin/AdminNav";
+import DashFrame from "@/components/dash/DashFrame";
 import { requireAdmin } from "@/lib/auth";
 
 // Per-user (session cookies + RLS): never prerender or cache.
@@ -12,8 +11,8 @@ export const metadata = { title: { default: "Admin", template: "%s · Admin — 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
   const { profile } = await requireAdmin();
   return (
-    <AppShell eyebrow="Admin" title="Studio control room" email={profile.email} role={profile.role} aside={<AdminNav />}>
+    <DashFrame kind="admin" name={profile.full_name?.split(" ")[0] ?? ""} email={profile.email} role={profile.role}>
       {children}
-    </AppShell>
+    </DashFrame>
   );
 }

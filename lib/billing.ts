@@ -42,3 +42,14 @@ export const priceText = (p: Pick<Plan, "amount_minor" | "currency">) => (isPlac
 export const REGION_COOKIE = "region";
 /** Country → billing region. India (and unknown, e.g. localhost) bills in INR; everyone else in USD. */
 export const regionFromCountry = (country?: string | null): Region => (!country || country.toUpperCase() === "IN" ? "IN" : "GLOBAL");
+
+/** "₹1,000 + $20", or "—" when there is nothing. */
+export function sumMoney(rows: { currency: string; minor: number }[]) {
+  const by = rows.reduce<Record<string, number>>((m, r) => ((m[r.currency] = (m[r.currency] ?? 0) + r.minor), m), {});
+  return (
+    Object.entries(by)
+      .filter(([, v]) => v)
+      .map(([c, v]) => formatMinor(Math.round(v), c))
+      .join(" + ") || "—"
+  );
+}

@@ -27,7 +27,7 @@
   --focus: 10 10 10; /* focus rings: ink on light, green on dark */
   --brand-green-ink: 38 110 22; /* green text on light: AA on #f5f5f5 / white */
   --danger: 217 45 32; /* #d92d20 */
-  --success: 31 157 85; /* #1f9d55 */
+  --success: 21 128 61; /* #15803d: AA for small text on white and the canvas */
   --hi: 230 238 255;
   color-scheme: light;
 }
