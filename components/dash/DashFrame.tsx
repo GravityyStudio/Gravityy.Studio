@@ -33,6 +33,29 @@ export default function DashFrame({ kind, name, email, role, children }: Props) 
     return () => void (document.documentElement.style.overflow = "");
   }, [open]);
 
+  // The admin menu is taller than most screens, so the rail scrolls: fade the edge that hides more links,
+  // and bring the current page's link into view.
+  const rail = useRef<HTMLElement>(null);
+  const [edge, setEdge] = useState({ top: false, bottom: false });
+  useEffect(() => {
+    const el = rail.current;
+    if (!el) return;
+    const a = el.querySelector<HTMLElement>('[aria-current="page"]');
+    if (a && (a.offsetTop < el.scrollTop || a.offsetTop + a.offsetHeight > el.scrollTop + el.clientHeight)) {
+      el.scrollTop = a.offsetTop - el.clientHeight / 2;
+    }
+    const update = () => setEdge({ top: el.scrollTop > 2, bottom: el.scrollTop + el.clientHeight < el.scrollHeight - 2 });
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", update);
+      ro.disconnect();
+    };
+  }, [path]);
+  const fade = `linear-gradient(to bottom, transparent 0, #000 ${edge.top ? 32 : 0}px, #000 calc(100% - ${edge.bottom ? 48 : 0}px), transparent 100%)`;
+
   const label = kind === "admin" ? "Admin" : "Portal";
   const initial = (name || email).trim().charAt(0).toUpperCase();
 
@@ -46,10 +69,16 @@ export default function DashFrame({ kind, name, email, role, children }: Props) 
               <LogoIcon className="h-8 w-auto" />
               <span className="hidden text-[15px] font-semibold xl:inline">{kind === "admin" ? "Studio admin" : "Client portal"}</span>
             </Link>
-            <nav aria-label={label} data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto px-4 xl:px-4">
+            <nav
+              ref={rail}
+              aria-label={label}
+              data-lenis-prevent
+              className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-4"
+              style={{ maskImage: fade, WebkitMaskImage: fade }}
+            >
               <NavList nav={nav} on={on} compact />
             </nav>
-            <form action={signOut} className="px-4 pt-3">
+            <form action={signOut} className="mx-4 border-t border-line pt-3">
               <button
                 type="submit"
                 title="Sign out"
@@ -160,8 +189,12 @@ export default function DashFrame({ kind, name, email, role, children }: Props) 
 /** Grouped links. `compact`: the lg rail, where only the icon shows until xl (the name stays for screen readers). */
 function NavList({ nav, on, compact = false }: { nav: NavGroup[]; on: (href: string) => boolean; compact?: boolean }) {
   return nav.map((g) => (
-    <div key={g.group} className="mb-5">
-      <p className={`mb-2 px-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted ${compact ? "hidden xl:block" : ""}`}>{g.group}</p>
+    <div key={g.group} className={`mb-5 ${compact ? "[@media(max-height:900px)]:mb-3" : ""}`}>
+      <p
+        className={`mb-2 px-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted ${compact ? "hidden xl:block [@media(max-height:900px)]:mb-1" : ""}`}
+      >
+        {g.group}
+      </p>
       <ul className={`flex flex-col gap-1 ${compact ? "items-center xl:items-stretch" : ""}`}>
         {g.items.map(([text, href, Icon]) => {
           const active = on(href);
@@ -171,7 +204,7 @@ function NavList({ nav, on, compact = false }: { nav: NavGroup[]; on: (href: str
                 href={href}
                 aria-current={active ? "page" : undefined}
                 title={compact ? text : undefined}
-                className={`flex min-h-[44px] items-center gap-3 rounded-[16px] text-sm transition-colors duration-200 ${compact ? "w-11 justify-center xl:w-auto xl:justify-start xl:px-3" : "px-3"} ${active ? "bg-fg font-medium text-bg" : "text-muted hover:bg-raised hover:text-fg"}`}
+                className={`flex min-h-[44px] items-center gap-3 rounded-[16px] text-sm transition-colors duration-200 ${compact ? "w-11 justify-center xl:w-auto xl:justify-start xl:px-3 [@media(max-height:900px)]:min-h-[38px]" : "px-3"} ${active ? "bg-fg font-medium text-bg" : "text-muted hover:bg-raised hover:text-fg"}`}
               >
                 <Icon size={18} aria-hidden="true" className="shrink-0" />
                 <span className={compact ? "sr-only xl:not-sr-only xl:truncate" : ""}>{text}</span>
