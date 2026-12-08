@@ -626,6 +626,28 @@ html.lenis body {
     transform: translateY(-6px) scale(1.03);
   }
 }
+/* dashboard greeting avatar: a brand-green ring that turns slowly, and a gentle float */
+.avatar {
+  animation: avatar-float 6s var(--ease-in-out) infinite;
+}
+.avatar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, rgb(var(--brand-green)), rgb(var(--brand-green) / 0.1) 40%, rgb(var(--brand-green)) 70%, rgb(var(--brand-green) / 0.1));
+  animation: avatar-spin 4s linear infinite;
+}
+@keyframes avatar-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes avatar-float {
+  50% {
+    transform: translateY(-5px);
+  }
+}
 .gauge-in {
   animation: gauge-in 0.9s var(--ease) both;
 }
