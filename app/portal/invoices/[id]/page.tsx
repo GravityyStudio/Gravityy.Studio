@@ -39,7 +39,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
   ];
 
   return (
-    <main id="main" className="container-x min-h-[100svh] pb-section pt-[clamp(120px,14vw,160px)] print:p-0">
+    <main id="main" className="container-x min-h-[100svh] py-10 print:p-0">
       <div className="mx-auto max-w-[760px]">
         <div className="mb-6 flex items-center justify-between print:hidden">
           <Link href="/portal/invoices" className="inline-flex min-h-[44px] items-center gap-2 text-sm text-muted hover:text-fg">

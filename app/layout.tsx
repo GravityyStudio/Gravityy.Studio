@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import Providers from "@/components/Providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import HideOnApp from "@/components/HideOnApp";
 import MotionProvider from "@/components/motion/MotionProvider";
 import JsonLd from "@/components/JsonLd";
 import { DESC, SITE, TITLE, siteLd } from "@/lib/seo";
@@ -60,9 +61,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </a>
         <ContentProvider value={content}>
         <Providers>
-          <Navbar />
+          <HideOnApp>
+            <Navbar />
+          </HideOnApp>
           <MotionProvider>{children}</MotionProvider>
-          <Footer />
+          <HideOnApp>
+            <Footer />
+          </HideOnApp>
         </Providers>
         </ContentProvider>
         <Analytics />

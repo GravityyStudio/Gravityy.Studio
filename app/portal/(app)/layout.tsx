@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import AppShell from "@/components/app/AppShell";
-import PortalNav from "@/components/app/PortalNav";
+import DashFrame from "@/components/dash/DashFrame";
 import { requireUser } from "@/lib/auth";
 
 // Per-user (session cookies + RLS): never prerender or cache.
@@ -11,10 +10,9 @@ export const metadata = { title: { default: "Portal", template: "%s Â· Portal â€
 /** Every client-portal section (the printable invoice page sits outside this group, without the shell). */
 export default async function PortalLayout({ children }: { children: ReactNode }) {
   const { profile } = await requireUser("/portal");
-  const first = profile.full_name?.split(" ")[0];
   return (
-    <AppShell eyebrow="Client portal" title={`Hi${first ? `, ${first}` : ""}.`} email={profile.email} role={profile.role} aside={<PortalNav admin={profile.role === "admin"} />}>
+    <DashFrame kind="portal" name={profile.full_name?.split(" ")[0] ?? ""} email={profile.email} role={profile.role}>
       {children}
-    </AppShell>
+    </DashFrame>
   );
 }
