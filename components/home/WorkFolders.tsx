@@ -10,7 +10,7 @@ import { fullFor, posterIfAny, type Case } from "@/lib/casePosters";
  */
 type Props = { id?: string; eyebrow?: string; title?: string; limit?: number };
 
-export default async function WorkFolders({ id = "work", eyebrow = "Selected work", title = "Built, shipped, live.", limit = 0 }: Props) {
+export default async function WorkFolders({ id = "work", eyebrow = "Work", title = "Selected work", limit = 0 }: Props) {
   const all = ((await getContent()).cases as Case[]).filter((c) => posterIfAny(c.slug));
   const cases = limit ? all.slice(0, limit) : all;
   return (
@@ -24,7 +24,7 @@ export default async function WorkFolders({ id = "work", eyebrow = "Selected wor
             </h2>
           </div>
           <Link href="/work" className="arrow-link inline-flex min-h-[44px] items-center text-[15px] font-medium">
-            All projects{" "}
+            All work{" "}
             <span aria-hidden="true" className="arrow ml-1">
               ↗
             </span>
@@ -116,7 +116,7 @@ export default async function WorkFolders({ id = "work", eyebrow = "Selected wor
                   href="/contact#project"
                   className="mt-8 inline-flex min-h-[48px] items-center gap-3 rounded-pill bg-[rgb(var(--brand-green))] pl-6 pr-2 text-[15px] font-medium text-[rgb(var(--ink))] transition-transform hover:-translate-y-0.5"
                 >
-                  Start a Project
+                  Start a project
                   <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-[rgb(var(--ink))] text-[rgb(var(--brand-green))]">
                     →
                   </span>

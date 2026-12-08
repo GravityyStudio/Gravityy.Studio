@@ -26,10 +26,10 @@ export function recommend(sel: string[], inr: number): Plan {
   const grow = sel.some((id) => GROW_IDS.includes(id));
   const build = sel.some((id) => BUILD_IDS.includes(id));
   if (build && grow)
-    return { name: "Build Websites + Grow", why: "A one-time build followed by a monthly Grow plan to run SEO, automation and analytics." };
+    return { name: "Website Build + Growth", why: "A one-time build followed by a monthly Grow plan to run SEO, automation and analytics." };
   if (grow) return { name: "Grow", why: "Your selection is ongoing work, best run as a monthly retainer." };
   if (inr > 300000) return { name: "Custom system", why: "This scope needs a dedicated squad and a phased plan. We’ll scope it on a call." };
-  return { name: "Build Websites", why: "A fixed-price project with a dated plan and 30 days of post-launch support." };
+  return { name: "Website Build", why: "A fixed-price project with a dated plan and 30 days of post-launch support." };
 }
 
 export const fmtINR = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");

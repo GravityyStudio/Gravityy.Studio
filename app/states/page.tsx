@@ -51,7 +51,7 @@ export default function StatesPage() {
           {STATES.map((s) => (
             <Cell key={s} label={s}>
               <Button variant={variant} state={forced(s)} disabled={s === "disabled"} loading={s === "loading"}>
-                {s === "loading" ? "Sending…" : "Send my free audit"}
+                {s === "loading" ? "Sending…" : "Request free audit"}
               </Button>
             </Cell>
           ))}
@@ -92,7 +92,7 @@ export default function StatesPage() {
 
       <Row title="Audit form">
         <Cell label="idle">
-          <span className="text-[16px]">Fields empty, button &ldquo;Send my free audit&rdquo;.</span>
+          <span className="text-[16px]">Fields empty, button &ldquo;Request free audit&rdquo;.</span>
         </Cell>
         <Cell label="loading">
           <Button state="loading" loading>

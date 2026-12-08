@@ -35,7 +35,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 type NavLink = { label: string; href: string; icon: LucideIcon };
 const LINKS: NavLink[] = [
   { label: "Home", href: "/", icon: House },
-  { label: "Projects", href: "/work", icon: FolderKanban },
+  { label: "Work", href: "/work", icon: FolderKanban },
   { label: "Services", href: "/services", icon: Layers },
   { label: "Process", href: "/process", icon: Workflow },
   { label: "Pricing", href: "/pricing", icon: Tag },
@@ -47,11 +47,11 @@ const MORE: NavLink[] = [
   { label: "Blog", href: "/blog", icon: BookOpen },
   { label: "FAQ", href: "/faq", icon: CircleHelp },
 ];
-const CTA = { label: "Start a Project", href: "/contact#project" };
+const CTA = { label: "Start a project", href: "/contact#project" };
 
 /**
  * Header. At the top of a page: the logo, the links spread in a transparent bar, the theme switch (Light / Dark /
- * System) and the "Start a Project" pill, with the links centred. It stays fixed while scrolling: past 80px the links
+ * System) and the "Start a project" pill, with the links centred. It stays fixed while scrolling: past 80px the links
  * condense into a floating pill; over a dark section, or in dark mode, the logo and the CTA invert. Links get a green
  * underline on hover and under the current page. Phones: a
  * hamburger opens a full-screen list, each link with its icon, whose links rise in one after another, with the theme switch below them

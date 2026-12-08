@@ -25,7 +25,7 @@ export default async function TestimonialsPage() {
         lede="In our clients' own words: what it was like to work with us, and what changed after launch."
       />
       <Testimonials title="Client words" more={false} />
-      <WorkFolders id="recent" eyebrow="Projects" title="The work behind them" limit={2} />
+      <WorkFolders id="recent" eyebrow="Work" title="The work behind them" limit={2} />
       <ClosingCta />
     </main>
   );

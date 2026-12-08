@@ -6,7 +6,7 @@
       "WE AUTOMATE."
     ],
     "heroSub": "From idea to interface. From code to cloud. From data to growth.",
-    "ctaPrimary": "Start a Project",
+    "ctaPrimary": "Start a project",
     "ctaSecondary": "See our work",
     "statement": [
       "Products",
@@ -33,10 +33,10 @@
     ]
   },
   "services": {
-    "eyebrow": "11 services · one team",
-    "title": "Services",
+    "eyebrow": "Services",
+    "title": "Design, engineering and automation. One accountable team.",
     "seoTitle": "Web Design, App and Automation Services",
-    "lede": "Everything your digital system needs, under one roof. Pick one, or combine them and see the estimate update live.",
+    "lede": "Choose one service or combine several. Your estimate updates as you go.",
     "metaDescription": "Brand, UI/UX, websites, web apps, mobile apps, e-commerce, automation, CRM, cloud, SEO and analytics — delivered by one team that owns the outcome."
   },
   "solutions": {
@@ -50,15 +50,15 @@
     "eyebrow": "Selected work",
     "title": "Work",
     "seoTitle": "Our Work: Website and App Case Studies",
-    "lede": "Live client sites and the systems behind them. Open any project to see it running.",
-    "metaDescription": "Live projects and case studies by Gravityy Studio: Viara Studios, ATHLEX, D2C commerce, B2B logistics, EdTech and fintech builds, and the results they produced."
+    "lede": "Selected client websites and apps. Open any project to see what we built and the stack behind it.",
+    "metaDescription": "Case studies by Gravityy Studio: Morsiqo, ReelOrbit, Stadiora, Viara and ATHLEX, with what we built and the stack behind each one."
   },
   "process": {
     "eyebrow": "How we work",
     "title": "Process",
     "seoTitle": "How We Work: Our 8-Step Process",
-    "lede": "A fixed, visible process so you always know what ships next, built on tools we know deeply and trust in production.",
-    "metaDescription": "Eight steps from idea to scale (discover, define, design, build, automate, launch, measure, scale) on a modern, proven stack."
+    "lede": "A clear process with defined deliverables at every stage, built on Next.js, Supabase and Vercel.",
+    "metaDescription": "Eight steps (discover, define, design, build, automate, launch, measure, scale), each with a defined deliverable, built on Next.js, Supabase and Vercel."
   },
   "pricing": {
     "eyebrow": "Build & grow",
@@ -75,7 +75,7 @@
     "metaDescription": "Answers on timelines, pricing, international clients, ownership, post-launch support and working with your existing team at Gravityy Studio."
   },
   "blog": {
-    "eyebrow": "Growth notes",
+    "eyebrow": "Journal",
     "title": "Blog",
     "seoTitle": "Blog: Web Design, Engineering and Growth",
     "lede": "What we learn shipping and growing client systems: design, engineering, automation and analytics.",

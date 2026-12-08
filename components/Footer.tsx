@@ -17,7 +17,7 @@ export default async function Footer() {
   const social = (site.social ?? []).filter((s) => s.label && isProfile(s.href));
   const big = [
     { label: "Email", href: `mailto:${site.email}`, external: true },
-    { label: "Projects", href: "/work", external: false },
+    { label: "Work", href: "/work", external: false },
     { label: "Services", href: "/services", external: false },
     { label: "Pricing", href: "/pricing", external: false },
     { label: "Free audit", href: "/contact#audit", external: false },
@@ -96,7 +96,7 @@ export default async function Footer() {
                 Client login
               </Link>
             </p>
-            <p>© 2026 Gravityy Studio. Made in India, working worldwide.</p>
+            <p>© 2026 Gravityy Studio. Based in India. Working with clients worldwide.</p>
             <a href="#" className="inline-flex min-h-[44px] items-center font-mono text-[12px] uppercase tracking-[0.12em] hover:text-fg">
               Back to top ↑
             </a>

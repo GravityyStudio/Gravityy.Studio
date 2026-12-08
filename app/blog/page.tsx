@@ -65,7 +65,7 @@ export default async function BlogPage() {
           )}
         </div>
       </section>
-      <WorkFolders id="recent" eyebrow="Recent work" title="Built, shipped, live." limit={2} />
+      <WorkFolders id="recent" limit={2} />
       <ClosingCta />
     </main>
   );

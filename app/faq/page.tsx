@@ -15,7 +15,7 @@ export default async function FaqPage() {
       <JsonLd data={[breadcrumbLd([["FAQ", "/faq"]]), faqLd(content)]} />
       <PageHero crumbs={[["FAQ", "/faq"]]} title={content.pages.faq.title} lede={content.pages.faq.lede} />
       <HomeFaq heading="Every answer" allLink={false} />
-      <WorkFolders id="recent" eyebrow="Recent work" title="Built, shipped, live." limit={2} />
+      <WorkFolders id="recent" limit={2} />
       <ClosingCta />
     </main>
   );

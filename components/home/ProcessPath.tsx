@@ -101,9 +101,9 @@ export default function ProcessPath({ link = true }: { link?: boolean }) {
       <div className="container-x">
         <p className="eyebrow text-[rgb(var(--accent))]">Process</p>
         <h2 id="process-h" className="mt-4 max-w-[14ch] text-[clamp(36px,5vw,72px)] font-semibold leading-[1] tracking-[-0.04em]">
-          From idea to launch, step by step.
+          Eight steps, each with a deliverable.
         </h2>
-        <p className="mt-5 max-w-[40ch] text-[17px] text-white/70">One team from the first call to launch day. Clear steps, no surprises.</p>
+        <p className="mt-5 max-w-[40ch] text-[17px] text-white/70">A clear process with defined deliverables at every stage.</p>
         {link && (
           <Link href="/process" className="arrow-link mt-5 inline-flex min-h-[44px] items-center text-[15px] font-medium text-[rgb(var(--accent))]">
             See how we work{" "}

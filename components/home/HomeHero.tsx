@@ -5,11 +5,10 @@ import { getContent } from "@/lib/content";
 /**
  * Hero: a black rounded panel under the fixed header. Behind it, soft orbs (one in the brand green) drift slowly under
  * a dot grid (CSS only; still under reduced motion). On it: the giant "Gravityy" wordmark rising from its mask, what we
- * do on the right, three facts the site already states, the intro, and a "Let's talk" card.
+ * do on the right, three promises (fixed price, timeline, aftercare), the intro, and a "Let's talk" card.
  */
 export default async function HomeHero() {
-  const { cases: all, services } = await getContent();
-  const facts = [`${services.length} services, one team`, `${all.length} portfolio projects`, "30 days of support"];
+  const facts = ["Fixed-price quotes", "Live in 6–8 weeks", "30 days of post-launch care"];
   return (
     <section id="top" aria-labelledby="hero-h" className="overflow-hidden pt-2">
       <div data-theme="dark" className="relative mx-2 overflow-hidden rounded-[var(--r-lg)] bg-black sm:mx-3">
@@ -29,7 +28,7 @@ export default async function HomeHero() {
               <span className="sr-only"> Studio: websites and apps that convert</span>
             </h1>
             <p className="max-w-[24ch] text-[clamp(20px,1.9vw,26px)] font-medium leading-[1.2] tracking-[-0.02em] lg:col-span-4 lg:pb-[2%]">
-              Websites, web and mobile apps, automation and analytics
+              We design, engineer and automate websites, apps and growth systems for ambitious brands.
             </p>
           </div>
 
@@ -41,8 +40,7 @@ export default async function HomeHero() {
 
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <p className="max-w-[46ch] text-[clamp(18px,1.6vw,22px)] leading-[1.3] tracking-[-0.01em] lg:col-span-7">
-              Websites and apps that convert.{" "}
-              <span className="text-muted">We design, build and automate the systems behind them, for founders and growing teams in India and worldwide.</span>
+              Websites and apps that win customers. <span className="text-muted">Automation that runs the rest.</span>
             </p>
             <div className="flex items-stretch gap-2 justify-self-start rounded-[var(--r-lg)] bg-white p-2 text-[rgb(var(--ink))] lg:col-span-5 lg:justify-self-end">
               <span

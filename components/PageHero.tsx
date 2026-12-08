@@ -7,7 +7,7 @@ type Props = { title: string; lede: string; crumbs?: [string, string][]; childre
 /**
  * Inner-page hero in the home page's style: a black rounded panel under the fixed header with the same drifting orbs
  * and dot grid. The section name as a green-starred label, the title large, rising from its mask on load (CSS, so it
- * never waits for JS); beside it the intro and, on nested pages, a link back to the parent. `letters` types the title
+ * never waits for JS); beside it, centred on the title, the intro and, on nested pages, a link back to the parent. `letters` types the title
  * in letter by letter instead (the blog). Breadcrumb structured data is emitted by each page.
  */
 export default function PageHero({ title, lede, crumbs = [], children, letters = false, label }: Props) {
@@ -15,6 +15,7 @@ export default function PageHero({ title, lede, crumbs = [], children, letters =
   const eyebrow = label ?? crumbs[0]?.[0] ?? "Gravityy Studio";
   // long titles ("Website Development") step down a size so no word is ever split mid-word
   const long = title.length > 10;
+  const sentence = title.length > 30; // a full-sentence title ("Design, engineering and automation. …")
   return (
     <section aria-labelledby="page-h" className="overflow-hidden pb-[clamp(40px,6vw,88px)] pt-2">
       <div data-theme="dark" className="relative mx-2 overflow-hidden rounded-[var(--r-lg)] bg-black text-white sm:mx-3">
@@ -23,12 +24,13 @@ export default function PageHero({ title, lede, crumbs = [], children, letters =
           <span className="hero-orb right-[-20%] top-[10%] h-[100%] w-[75%] bg-[radial-gradient(closest-side,rgb(255_255_255/0.12),transparent)]" />
           <span className="hero-dots absolute inset-0" />
         </div>
-        <div className="relative grid gap-8 px-5 pb-10 pt-[112px] sm:px-8 lg:grid-cols-12 lg:items-end lg:gap-x-8 lg:px-12 lg:pb-14 lg:pt-[150px]">
+        <div className="relative grid gap-8 px-5 pb-10 pt-[112px] sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-x-8 lg:px-12 lg:pb-14 lg:pt-[150px]">
+          {/* the label sits on its own row, so the title and the intro centre on each other */}
+          <p className="eyebrow -mb-4 text-white/70 lg:col-span-12">{eyebrow}</p>
           <div className="lg:col-span-8">
-            <p className="eyebrow text-white/70">{eyebrow}</p>
             <h1
               id="page-h"
-              className={`mt-4 text-[clamp(52px,10vw,160px)] font-semibold leading-[1] tracking-[-0.05em] ${long ? "!text-[clamp(40px,7vw,112px)]" : ""}`}
+              className={`text-[clamp(52px,10vw,160px)] font-semibold leading-[1] tracking-[-0.05em] ${sentence ? "!text-[clamp(34px,4.6vw,72px)] !leading-[1.05] !tracking-[-0.04em]" : long ? "!text-[clamp(40px,7vw,112px)]" : ""}`}
               {...(letters ? { "data-split": "chars" } : {})}
             >
               {letters ? (

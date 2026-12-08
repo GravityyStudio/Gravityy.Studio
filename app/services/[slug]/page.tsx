@@ -128,7 +128,7 @@ export default async function ServicePage({ params }: Params) {
               ))}
             </dl>
             <div className="mt-2 flex flex-wrap items-center gap-3">
-              <QuoteButton prefill={prefill} label="Talk to us first" />
+              <QuoteButton prefill={prefill} label="Book a consultation" />
               <Link
                 href="/pricing#configurator"
                 className="group inline-flex min-h-[48px] items-center gap-2 px-2 text-[16px] font-medium underline decoration-fg/30 underline-offset-4 hover:decoration-fg"
@@ -171,7 +171,7 @@ export default async function ServicePage({ params }: Params) {
       )}
 
       <ProcessSteps />
-      <WorkFolders id="recent" eyebrow="Recent work" title="Built, shipped, live." limit={2} />
+      <WorkFolders id="recent" limit={2} />
       <HomeServices
         id="more"
         eyebrow="More services"

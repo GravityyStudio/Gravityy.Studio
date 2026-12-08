@@ -27,7 +27,7 @@ export default function ContactModal({ open, prefill, onClose }: Props) {
   return (
     <Modal open={open} onClose={onClose} labelledBy="contact-h">
       <h2 id="contact-h" className="mb-6 pr-12 text-[28px] font-medium">
-        Start a Project
+        Start a project
       </h2>
       {sent ? (
         <p role="status" className="text-[16px] leading-relaxed">

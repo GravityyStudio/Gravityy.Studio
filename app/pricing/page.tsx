@@ -18,7 +18,7 @@ export default async function PricingPage() {
       <PageHero crumbs={[["Pricing", "/pricing"]]} title={pages.pricing.title} lede={pages.pricing.lede} />
       <HomePricing />
       <Configurator />
-      <WorkFolders id="recent" eyebrow="Recent work" title="Built, shipped, live." limit={2} />
+      <WorkFolders id="recent" limit={2} />
       <HomeFaq />
       <ClosingCta />
     </main>

@@ -16,8 +16,8 @@ export default async function ServicesList() {
           <div className="lg:col-span-8">
             <p className="eyebrow">Services</p>
             <h2 id="services-h" data-split="scroll" className="mt-4 text-[clamp(34px,4.2vw,62px)] font-semibold leading-[1] tracking-[-0.04em]">
-              One studio. One process.
-              <br className="max-sm:hidden" /> From idea to launch.
+              One studio.
+              <br className="max-sm:hidden" /> One accountable team.
             </h2>
           </div>
           <div data-reveal className="flex flex-col items-start gap-4 lg:col-span-4 lg:col-start-9">

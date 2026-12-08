@@ -24,9 +24,11 @@ export default async function ContactPage() {
           <div className="flex flex-col gap-2 lg:col-span-4 lg:col-start-9">
             <p className="text-[14px] text-muted">Existing clients</p>
             <Link href={site.clientLoginHref} className="arrow-link inline-flex min-h-[44px] items-center text-[24px] font-semibold tracking-[-0.02em]">
-              Client login <span aria-hidden="true" className="arrow ml-1">↗</span>
+              Client login{" "}
+              <span aria-hidden="true" className="arrow ml-1">
+                ↗
+              </span>
             </Link>
-            <p className="mt-4 text-[14px] text-muted">Made in India, working worldwide.</p>
           </div>
         </div>
       </section>
@@ -34,12 +36,9 @@ export default async function ContactPage() {
         <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-x-8">
           <div className="flex flex-col gap-5 lg:col-span-5">
             <h2 id="audit-intro-h" data-split="scroll" className="display">
-              Start with a free audit
+              Get a free website audit
             </h2>
-            <p className="max-w-[40ch] text-[18px] text-muted">
-              Send your website and work email. We test its speed, Core Web Vitals, accessibility, SEO and on-page basics, and the report arrives by email in a few
-              minutes.
-            </p>
+            <p className="max-w-[40ch] text-[18px] text-muted">A short report on speed, SEO and UX, delivered to your inbox within minutes.</p>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <AuditForm />

@@ -38,7 +38,7 @@ function Segmented<T extends string | number>({
         {options.map(([v, label]) => (
           <label
             key={String(v)}
-            className={`relative z-10 inline-flex min-h-[44px] cursor-pointer items-center justify-center whitespace-nowrap rounded-pill px-2 text-center text-[14px] font-semibold sm:px-4 sm:text-[15px] transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${v === value ? "text-on-accent" : "text-fg/80 hover:text-fg"}`}
+            className={`relative z-10 inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-pill px-2 text-center text-[14px] leading-tight font-semibold sm:px-4 sm:text-[15px] transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${v === value ? "text-bg" : "text-fg/80 hover:text-fg"}`}
           >
             <input type="radio" name={name} className="sr-only" checked={v === value} onChange={() => onChange(v)} />
             {label}
@@ -96,7 +96,7 @@ export default function HomePricing() {
       <div className="container-x">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-8">
           <h2 id="pricing-h" data-reveal className="display !text-[clamp(30px,4vw,56px)] lg:col-span-7">
-            What it costs
+            Transparent pricing
           </h2>
           <p className="max-w-[46ch] text-fg/85 lg:col-span-5">
             A fixed price for a website build, or a monthly growth team after launch. Pick one to see the price and what is included.
@@ -111,8 +111,8 @@ export default function HomePricing() {
               name="kind"
               options={
                 [
-                  [0, "One-time build"],
-                  [1, "Monthly grow"],
+                  [0, "Fixed-price project"],
+                  [1, "Monthly growth retainer"],
                 ] as [Kind, string][]
               }
               value={kind}
@@ -146,7 +146,9 @@ export default function HomePricing() {
               <p className="text-muted">
                 {quoted ? `${card.name}, starting price ${card.unit}` : `${card.name}: tell us about the project and we will quote in USD`}
                 {plan && plan.gst_rate > 0 ? ` · + ${Math.round(plan.gst_rate * 100)}% GST at checkout` : ""}
-                {other ? ` · ${region === "india" ? "International" : "In India"}: ${isPlaceholderPrice(other) ? "on request" : `from ${priceText(other)}`}` : ""}
+                {other
+                  ? ` · ${region === "india" ? "International" : "In India"}: ${isPlaceholderPrice(other) ? "on request" : `from ${priceText(other)}`}`
+                  : ""}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
@@ -165,7 +167,7 @@ export default function HomePricing() {
                 }
                 variant="ghost"
               >
-                Talk to us first
+                Book a consultation
               </Button>
               <Link
                 href="/pricing#configurator"

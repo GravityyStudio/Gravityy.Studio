@@ -23,7 +23,7 @@ export default async function WorkPage() {
           { src: "/media/showreel.mp4", type: "video/mp4" },
         ]}
       />
-      <WorkGrid title="Projects" filters />
+      <WorkGrid title="All work" filters />
       <Testimonials />
       <ClosingCta />
     </main>
