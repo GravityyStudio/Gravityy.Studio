@@ -6,6 +6,6 @@ export async function POST(req: Request) {
     source: "contact",
     name: f.name,
     email: f.email,
-    message: f.message,
+    message: f.phone ? `${f.message}\n\nMobile: ${f.phone}` : f.message,
   }));
 }
