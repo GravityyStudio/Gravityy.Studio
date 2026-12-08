@@ -95,7 +95,7 @@ export default function AuditForm() {
         )}
       </div>
       <Button type="submit" variant="accent" loading={audit.status.pending} className="w-full">
-        {audit.status.pending ? "Sending…" : "Send my free audit"}
+        {audit.status.pending ? "Sending…" : "Request free audit"}
       </Button>
       <p className="text-[14px] text-muted">Speed, Core Web Vitals, accessibility, SEO and on-page checks. The report arrives by email.</p>
     </form>

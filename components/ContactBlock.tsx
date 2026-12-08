@@ -10,8 +10,8 @@ const BENEFITS = [
   ["Free audit first", "Not sure where to start? Send your site and get a report by email in minutes."],
 ] as const;
 const FIELDS = [
-  { name: "name", label: "How should we call you?", type: "text", auto: "name", ph: "Your name" },
-  { name: "email", label: "E-mail", type: "email", auto: "email", ph: "you@company.com" },
+  { name: "name", label: "Your name", type: "text", auto: "name", ph: "Your name" },
+  { name: "email", label: "Email", type: "email", auto: "email", ph: "you@company.com" },
 ] as const;
 
 /**
@@ -38,7 +38,7 @@ export default function ContactBlock({ id = "project" }: { id?: string }) {
               Let&apos;s talk
             </h2>
             <p data-reveal className="mt-8 max-w-[22ch] text-[clamp(24px,2.4vw,34px)] font-medium leading-[1.15] tracking-[-0.02em]">
-              Have an idea in mind? <span className="text-muted">Website, app or automation, let&apos;s make it real.</span>
+              Tell us about your <span className="text-muted">website, app or automation project.</span>
             </p>
           </div>
           <ul data-stagger className="grid gap-8 sm:grid-cols-2">
@@ -117,7 +117,7 @@ export default function ContactBlock({ id = "project" }: { id?: string }) {
                 {serverError}
               </p>
               <Button type="submit" variant="accent" loading={status.pending} className="w-full">
-                {status.pending ? "Sending…" : serverError ? "Try again" : "Send message"}
+                {status.pending ? "Sending…" : serverError ? "Try again" : "Send enquiry"}
               </Button>
               <p className="text-[14px] text-muted">
                 By sending, you agree to our{" "}

@@ -22,7 +22,7 @@ function Options({ legend, opts, value, onPick }: { legend: string; opts: Option
               role="radio"
               aria-checked={on}
               onClick={() => onPick(o.id)}
-              className={`flex min-h-[52px] items-baseline justify-between gap-3 rounded-2xl px-4 py-3 text-left transition-colors duration-200 sm:block sm:min-h-[64px] sm:p-4 ${on ? "bg-fg text-bg" : "bg-bg hover:bg-raised"}`}
+              className={`flex min-h-[52px] items-baseline justify-between gap-3 rounded-2xl px-4 py-3 text-left transition-colors duration-200 sm:flex sm:flex-col sm:items-center sm:justify-center sm:text-center sm:min-h-[64px] sm:p-4 ${on ? "bg-fg text-bg" : "bg-bg hover:bg-raised"}`}
             >
               <span className="block text-[15px] font-medium">{o.label}</span>
               <span className={`block text-[13px] sm:mt-1 ${on ? "text-bg/70" : "text-muted"}`}>{o.hint}</span>
@@ -48,11 +48,16 @@ export default function Configurator() {
   const scopeO = cfg.SCOPES.find((s) => s.id === scope)!;
   const tlO = cfg.TIMELINES.find((t) => t.id === timeline)!;
   const chosen = useMemo(() => services.filter((s) => sel.includes(s.id)), [sel, services]);
-  const inr = estimateINR(chosen.map((s) => s.prices), scope as Scope, tlO.m);
+  const inr = estimateINR(
+    chosen.map((s) => s.prices),
+    scope as Scope,
+    tlO.m,
+  );
   const plan = recommend(sel, inr);
   const toggle = (id: string) => setSel((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
-  const quote = () => openContact(quoteMessage({ services: chosen.map((s) => s.name), scope: scopeO.label, timeline: tlO.label, inr, plan: plan.name, rate: usdRate }));
+  const quote = () =>
+    openContact(quoteMessage({ services: chosen.map((s) => s.name), scope: scopeO.label, timeline: tlO.label, inr, plan: plan.name, rate: usdRate }));
 
   return (
     <section ref={ref} id="configurator" aria-labelledby="config-h" className="bg-surface py-[clamp(56px,8vh,96px)]">
@@ -97,11 +102,17 @@ export default function Configurator() {
             </p>
             <div className="flex flex-col gap-3">
               <p aria-hidden="true" className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <AnimatedNumber value={inr} format={fmtINR} className="text-[clamp(30px,3.6vw,42px)] font-semibold leading-none tracking-[-0.02em] tabular-nums" />
+                <AnimatedNumber
+                  value={inr}
+                  format={fmtINR}
+                  className="text-[clamp(30px,3.6vw,42px)] font-semibold leading-none tracking-[-0.02em] tabular-nums"
+                />
                 <AnimatedNumber value={inr} format={usd} className="text-[18px] text-muted" />
               </p>
               <p className="text-[15px] text-muted">
-                {sel.length ? `Your estimate: ${sel.length} service${sel.length > 1 ? "s" : ""}, ${scopeO.label.toLowerCase()} scope, ${tlO.label.toLowerCase()} timeline` : "No services selected"}
+                {sel.length
+                  ? `Estimate: ${sel.length} service${sel.length > 1 ? "s" : ""} · ${scopeO.label} scope · ${tlO.label} timeline`
+                  : "No services selected"}
               </p>
             </div>
             <div className="rounded-2xl bg-surface p-5">
@@ -110,7 +121,7 @@ export default function Configurator() {
               <p className="mt-2 text-[15px] leading-relaxed text-muted">{plan.why}</p>
             </div>
             <Button variant="accent" onClick={quote} disabled={!sel.length} className="w-full">
-              Talk to us first
+              Book a consultation
             </Button>
           </aside>
         </div>

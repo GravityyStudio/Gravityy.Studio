@@ -19,7 +19,7 @@ export async function GET() {
   const lines = [
     "# Gravityy Studio",
     "",
-    "> India-based digital studio that designs, builds and automates websites, web and mobile apps, automation and analytics for founders and growing teams. Made in India, working worldwide.",
+    "> India-based digital studio that designs, builds and automates websites, web and mobile apps, automation and analytics for founders and growing teams. Based in India. Working with clients worldwide.",
     "",
     "## Services",
     ...(["web", "app", "auto", "data"] as const).flatMap((id) => {
@@ -29,7 +29,7 @@ export async function GET() {
     `- [All services](${SITE}/services)`,
     "",
     "## Pricing",
-    `- [Pricing](${SITE}/pricing): Build Websites (one-time) from ${price(plans, "build-in") ?? "see pricing"} in India, ${price(plans, "build-global") ?? "on request"} internationally; Grow (monthly) from ${price(plans, "grow-in") ?? "see pricing"} in India, ${price(plans, "grow-global") ?? "on request"} internationally.`,
+    `- [Pricing](${SITE}/pricing): Website Build (one-time) from ${price(plans, "build-in") ?? "see pricing"} in India, ${price(plans, "build-global") ?? "on request"} internationally; Grow (monthly) from ${price(plans, "grow-in") ?? "see pricing"} in India, ${price(plans, "grow-global") ?? "on request"} internationally.`,
     "",
     "## Work",
     ...cases.slice(0, 3).map((c) => `- ${c.title} (${c.sector})`),

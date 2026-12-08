@@ -6,12 +6,12 @@ import { posterIfAny, type Case } from "@/lib/casePosters";
 
 /**
  * Closing call to action. "Gravityy (spinning mark) Studio" set huge across the page, a thin rule under it; then a dark
- * card that grows out of a small tile as it scrolls in, blurring the wordmark it covers (data-grow); in it "Have an
- * idea? Let's build it.", the second line typed in green, and the two actions. Under it the project screens on a
+ * card that grows out of a small tile as it scrolls in, blurring the wordmark it covers (data-grow); in it "Start your
+ * project.", the last word typed in green, and the two actions. Under it the project screens on a
  * gently curved wall that drifts sideways with the scroll.
  */
 export default async function ClosingCta() {
-  const { site, cases } = await getContent();
+  const { cases } = await getContent();
   const shots = (cases as Case[]).filter((c) => posterIfAny(c.slug));
   const tilt = (i: number, n: number) => ((i - (n - 1) / 2) / ((n - 1) / 2 || 1)) * 24; // -24° … 24°
   return (
@@ -27,9 +27,9 @@ export default async function ClosingCta() {
               <span className="max-sm:hidden">Studio</span>
             </p>
             <p className="mt-4 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-              <span>Digital product studio</span>
+              <span>Design · Engineering · Automation</span>
               <span className="h-px flex-1 bg-line" />
-              <span>From idea to launch</span>
+              <span>Websites, apps and growth systems</span>
             </p>
           </div>
 
@@ -39,30 +39,28 @@ export default async function ClosingCta() {
             className="grid-bg relative mt-12 flex flex-col items-center gap-6 rounded-[var(--r-lg)] bg-[#141414] px-6 py-20 text-center sm:py-28"
           >
             <h2 id="cta-h" className="text-[clamp(40px,7vw,104px)] font-bold uppercase leading-[0.95] tracking-[-0.04em]">
-              Have an idea?
-              <br />
-              Let&rsquo;s{" "}
+              Start your{" "}
               <span data-split="chars" className="type-caret text-[rgb(var(--brand-green))]">
-                build it.
+                project.
               </span>
             </h2>
-            <p className="max-w-[40ch] text-[17px] text-white/70">Tell us what you&rsquo;re building. We&rsquo;ll come back with a plan and a price.</p>
+            <p className="max-w-[40ch] text-[17px] text-white/70">Share a brief. You&rsquo;ll receive a scoped plan and a fixed price.</p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/contact#project"
                 className="inline-flex min-h-[48px] items-center gap-3 rounded-pill bg-[rgb(var(--brand-green))] pl-6 pr-2 text-[15px] font-medium text-[rgb(var(--ink))] transition-transform hover:-translate-y-0.5"
               >
-                Start a Project
+                Start a project
                 <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-[rgb(var(--ink))] text-[rgb(var(--brand-green))]">
                   →
                 </span>
               </Link>
-              <a href={`mailto:${site.email}`} className="arrow-link inline-flex min-h-[48px] items-center px-3 text-[15px] font-medium">
-                Send a message{" "}
+              <Link href="/contact#audit" className="arrow-link inline-flex min-h-[48px] items-center px-3 text-[15px] font-medium">
+                Get a free audit{" "}
                 <span aria-hidden="true" className="arrow ml-1">
                   →
                 </span>
-              </a>
+              </Link>
             </div>
           </div>
         </div>

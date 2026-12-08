@@ -11,7 +11,7 @@ import { useContent } from "../ContentProvider";
  * chat bubble from the studio; one is open at a time. Every answer stays in the HTML, so the FAQPage structured
  * data matches the page.
  */
-export default function HomeFaq({ heading = "Questions clients ask.", allLink = true }: { heading?: string; allLink?: boolean }) {
+export default function HomeFaq({ heading = "Frequently asked questions", allLink = true }: { heading?: string; allLink?: boolean }) {
   const { faq, site } = useContent();
   const [open, setOpen] = useState(0);
   const id = useId();

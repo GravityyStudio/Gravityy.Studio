@@ -4,6 +4,7 @@ import { socialIcon } from "@/components/ui/BrandIcons";
 import { getContent } from "@/lib/content";
 import type { Member } from "./Team";
 import FounderLine from "./FounderLine";
+import ToolIcon from "@/components/ui/ToolIcon";
 
 // polished steel, for the rings and the clip
 const steel = "absolute rounded-full border-[#d4d8dc] shadow-[inset_0_1px_2px_rgb(0_0_0/0.35),0_2px_4px_rgb(0_0_0/0.2)]";
@@ -42,7 +43,7 @@ export default async function FounderIntro() {
           </p>
           <div data-reveal className="mt-8 flex flex-wrap items-center gap-3">
             <Link href="/contact#project" className="btn btn-primary">
-              Start a Project
+              Start a project
             </Link>
             <Link href="/team" className="arrow-link inline-flex min-h-[44px] items-center px-2 text-[15px] font-medium">
               More about us{" "}
@@ -119,7 +120,12 @@ export default async function FounderIntro() {
       <div className="marquee mt-6 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
         <ul className="marquee-track flex w-max gap-3">
           {[...tools, ...tools].map((t, i) => (
-            <li key={i} aria-hidden={i >= tools.length || undefined} className="rounded-2xl border border-line bg-surface px-5 py-3 font-mono text-[14px]">
+            <li
+              key={i}
+              aria-hidden={i >= tools.length || undefined}
+              className="flex items-center gap-2.5 rounded-2xl border border-line bg-surface px-5 py-3 font-mono text-[14px]"
+            >
+              <ToolIcon name={t} />
               {t}
             </li>
           ))}

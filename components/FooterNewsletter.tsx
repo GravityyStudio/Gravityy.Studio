@@ -11,8 +11,9 @@ export default function FooterNewsletter() {
     <form onSubmit={onSubmit} noValidate aria-labelledby="news-h" className="flex w-full max-w-[420px] flex-col gap-3">
       <Honeypot />
       <h2 id="news-h" className="text-[16px] font-medium text-fg">
-        Growth notes, once a month
+        The Gravityy Letter
       </h2>
+      <p className="-mt-1 text-[14px] text-muted">One practical idea on web, automation and growth. Monthly.</p>
       <label htmlFor="news-email" className="text-[14px] text-muted">
         Email
       </label>

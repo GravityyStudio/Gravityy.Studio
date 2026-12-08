@@ -35,7 +35,7 @@ export default function WorkCard({ c, priority = false }: { c: Case; priority?: 
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 top-1/2 inline-flex min-h-[48px] -translate-x-1/2 -translate-y-1/2 scale-90 items-center rounded-pill bg-white px-6 text-[15px] font-medium text-[rgb(var(--ink))] opacity-0 transition-[opacity,transform] duration-300 ease-out group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
         >
-          View
+          View case study
         </span>
       </span>
       <span className="line-clamp-2 max-w-[60ch] text-[15px] leading-relaxed text-muted">{c.summary}</span>

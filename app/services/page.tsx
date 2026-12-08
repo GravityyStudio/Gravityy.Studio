@@ -24,7 +24,7 @@ export default async function ServicesPage() {
         items={services.map((s) => ({ label: s.name, desc: s.desc, href: `/services/${s.id}` }))}
         more={null}
       />
-      <WorkFolders id="recent" eyebrow="Recent work" title="Built, shipped, live." limit={2} />
+      <WorkFolders id="recent" limit={2} />
       <Configurator />
       <ClosingCta />
     </main>

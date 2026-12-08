@@ -21,7 +21,7 @@ export default async function SolutionsPage() {
         items={solutions.map((s) => ({ label: s.name, desc: s.desc }))}
         more={{ href: "/services", label: "The services they are built from" }}
       />
-      <WorkFolders id="recent" eyebrow="Selected work" title="Built, shipped, live." limit={2} />
+      <WorkFolders id="recent" limit={2} />
       <ClosingCta />
     </main>
   );

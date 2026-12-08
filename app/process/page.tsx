@@ -16,8 +16,8 @@ export default async function ProcessPage() {
       <JsonLd data={breadcrumbLd([["Process", "/process"]])} />
       <PageHero crumbs={[["Process", "/process"]]} title={pages.process.title} lede={pages.process.lede} />
       <ProcessPath link={false} />
-      <WorkFolders id="recent" eyebrow="Recent work" title="Built, shipped, live." limit={2} />
-      <HomeServices id="stack" eyebrow="Stack" heading="Tools we trust" items={stack.map((g) => ({ label: g.group, desc: g.items.join(", ") }))} more={null} />
+      <WorkFolders id="recent" limit={2} />
+      <HomeServices id="stack" eyebrow="Stack" heading="Our technology stack" items={stack.map((g) => ({ label: g.group, desc: g.items.join(", ") }))} more={null} />
       <ClosingCta />
     </main>
   );

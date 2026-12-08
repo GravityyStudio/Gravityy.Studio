@@ -89,7 +89,7 @@ for (const w of [360, 390, 768, 1440]) {
   assert.equal(
     await page
       .locator("#contact-cta")
-      .getByRole("link", { name: /Start a Project/ })
+      .getByRole("link", { name: /Start a project/ })
       .getAttribute("href"),
     "/contact#project",
   );
@@ -102,7 +102,7 @@ for (const w of [360, 390, 768, 1440]) {
   await page.route("**/api/audit", (r) => r.fulfill({ json: { ok: true, message: "Got it. Your audit will arrive within 3 working days." } }));
   const audit = page.locator("#audit");
   // empty submit → the field error, focus on the field
-  await audit.getByRole("button", { name: "Send my free audit" }).click();
+  await audit.getByRole("button", { name: "Request free audit" }).click();
   await audit.getByText("Enter a full URL like yourcompany.com.").waitFor();
   assert.equal(await audit.getByLabel("Website URL").getAttribute("aria-invalid"), "true");
   await page.waitForFunction(() => document.activeElement?.getAttribute("name") === "url", null, { timeout: 3000 }); // focus moves after render
@@ -120,7 +120,7 @@ for (const w of [360, 390, 768, 1440]) {
   await page.route("**/api/audit", (r) =>
     r.fulfill(fail ? { status: 500, json: { ok: false, error: "Something went wrong on our side." } } : { json: { ok: true, message: "ok" } }),
   );
-  await audit.getByRole("button", { name: "Send my free audit" }).click();
+  await audit.getByRole("button", { name: "Request free audit" }).click();
   await audit.getByText("Something went wrong on our side.").waitFor();
   fail = false;
   await audit.getByRole("button", { name: "Try again" }).click();
@@ -150,11 +150,11 @@ for (const w of [360, 390, 768, 1440]) {
   await sleep(800);
   assert.match(await page.locator("#configurator aside").innerText(), /₹2,09,999/); // 39,999 + 19,999 + 1,49,999 (standard)
   ok("estimate updates when a service is toggled (₹2,09,999)");
-  await page.locator("#configurator").getByRole("button", { name: "Talk to us first" }).click();
-  const dialog = page.getByRole("dialog", { name: "Start a Project" });
+  await page.locator("#configurator").getByRole("button", { name: "Book a consultation" }).click();
+  const dialog = page.getByRole("dialog", { name: "Start a project" });
   await dialog.waitFor();
   assert.match(await dialog.locator("textarea").inputValue(), /Configurator estimate: ₹2,09,999 \(≈ \$[\d,]+\)/); // USD follows the live daily rate
-  ok("'Talk to us first' opens the contact modal with the estimate prefilled");
+  ok("'Book a consultation' opens the contact modal with the estimate prefilled");
   await dialog.getByRole("button", { name: "Send brief" }).click();
   await dialog.getByText("Tell us your name.").waitFor();
   await dialog.getByLabel("Name").fill("Asha");
@@ -165,7 +165,7 @@ for (const w of [360, 390, 768, 1440]) {
   await dialog.getByText("Thanks, Asha.").waitFor();
   await page.keyboard.press("Escape");
   await dialog.waitFor({ state: "detached" });
-  assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Talk to us first");
+  assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Book a consultation");
   ok("contact form validates, submits, Esc closes and focus returns");
 
   // Live price: region and engagement are radio groups; the figure is announced as a status
@@ -292,7 +292,7 @@ for (const w of [360, 390, 768, 1440]) {
   await burger.click();
   assert.equal(await burger.getAttribute("aria-expanded"), "true");
   const menu = page.getByRole("dialog", { name: "Menu" });
-  await menu.getByRole("link", { name: "Projects" }).click();
+  await menu.getByRole("link", { name: "Work" }).click();
   await page.waitForURL(URL + "/work");
   await menu.waitFor({ state: "detached" });
   assert.equal(await h1(page), "Work");
