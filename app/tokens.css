@@ -114,7 +114,7 @@ html[data-mode="dark"] [data-theme="light"] {
   --grad-2: var(--bg);
   --hairline: transparent;
 
-  /* type: Geist, 400 body / 500 display; Geist Mono for labels */
+  /* type: Funnel Sans 400 body, Funnel Display 500 headings, JetBrains Mono labels */
   --font-weight-body: 400;
   --font-weight-display: 500;
   --font-size-base: 16px;

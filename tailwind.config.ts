@@ -40,9 +40,9 @@ export default {
         input: v("input"),
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "Geist", "system-ui", "sans-serif"],
-        display: ["var(--font-sans)", "Geist", "system-ui", "sans-serif"],
-        // Geist Mono: small labels and code
+        sans: ["var(--font-sans)", "Funnel Sans", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Funnel Display", "system-ui", "sans-serif"],
+        // JetBrains Mono: small labels and code
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
       fontSize: {
