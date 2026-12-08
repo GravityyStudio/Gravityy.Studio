@@ -21,12 +21,10 @@ export function estimateINR(prices: Prices[], scope: Scope, timelineM = 1): numb
 }
 
 export function recommend(sel: string[], inr: number): Plan {
-  if (!sel.length)
-    return { name: "Pick a service to begin", why: "Select one or more services and we’ll suggest the right way to engage." };
+  if (!sel.length) return { name: "Pick a service to begin", why: "Select one or more services and we’ll suggest the right way to engage." };
   const grow = sel.some((id) => GROW_IDS.includes(id));
   const build = sel.some((id) => BUILD_IDS.includes(id));
-  if (build && grow)
-    return { name: "Website Build + Growth", why: "A one-time build followed by a monthly Grow plan to run SEO, automation and analytics." };
+  if (build && grow) return { name: "Website Build + Growth", why: "A one-time build followed by a monthly Grow plan to run SEO, automation and analytics." };
   if (grow) return { name: "Grow", why: "Your selection is ongoing work, best run as a monthly retainer." };
   if (inr > 300000) return { name: "Custom system", why: "This scope needs a dedicated squad and a phased plan. We’ll scope it on a call." };
   return { name: "Website Build", why: "A fixed-price project with a dated plan and 30 days of post-launch support." };
@@ -37,6 +35,7 @@ export const fmtINR = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN
 export const fmtUSD = (n: number) => "$" + (n < 1000 ? Math.round(n) : Math.round(n / 10) * 10).toLocaleString("en-US");
 export const toUSD = (inr: number, rate = USD_RATE) => inr / rate;
 
-export function quoteMessage(o: { services: string[]; scope: string; timeline: string; inr: number; plan: string; rate: number }) {
-  return `Hi Gravityy team,\n\nI'd like a quote for:\n- Services: ${o.services.join(", ")}\n- Scope: ${o.scope}\n- Timeline: ${o.timeline}\n- Configurator estimate: ${fmtINR(o.inr)} (≈ ${fmtUSD(toUSD(o.inr, o.rate))})\n- Suggested plan: ${o.plan}\n\nAbout the project:\n`;
+/** `approx`: the estimate in the visitor's currency, already formatted ("$2,200", "£1,750"). */
+export function quoteMessage(o: { services: string[]; scope: string; timeline: string; inr: number; plan: string; approx: string }) {
+  return `Hi Gravityy team,\n\nI'd like a quote for:\n- Services: ${o.services.join(", ")}\n- Scope: ${o.scope}\n- Timeline: ${o.timeline}\n- Configurator estimate: ${fmtINR(o.inr)} (≈ ${o.approx})\n- Suggested plan: ${o.plan}\n\nAbout the project:\n`;
 }

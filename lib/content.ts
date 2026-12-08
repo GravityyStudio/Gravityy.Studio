@@ -24,18 +24,50 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL, supabaseConfigured } from "./supabase/
 import type { Addon, Plan } from "./billing";
 import { pageMeta } from "./seo";
 import { USD_RATE } from "./pricing";
+import { FX_FALLBACK, type Fx } from "./currency";
 
 /** Local data/*.json = the shape of every CMS entry and the fallback when Supabase isn't configured or is down. */
 export const LOCAL = {
-  site, services, configurator, solutions, cases, process: steps, stack, funnel, pricing, faq, charts, pages, theme, typography,
+  site,
+  services,
+  configurator,
+  solutions,
+  cases,
+  process: steps,
+  stack,
+  funnel,
+  pricing,
+  faq,
+  charts,
+  pages,
+  theme,
+  typography,
   testimonials: testimonials as Testimonial[],
   team: team as Member[],
   plans: plans as Plan[],
   addons: addons as Addon[],
   usdRate: USD_RATE,
+  fx: FX_FALLBACK as Fx,
 };
 export type Content = typeof LOCAL;
-export const CMS_KEYS = ["site", "services", "configurator", "solutions", "cases", "process", "stack", "funnel", "testimonials", "team", "pricing", "faq", "charts", "pages", "theme", "typography"] as const;
+export const CMS_KEYS = [
+  "site",
+  "services",
+  "configurator",
+  "solutions",
+  "cases",
+  "process",
+  "stack",
+  "funnel",
+  "testimonials",
+  "team",
+  "pricing",
+  "faq",
+  "charts",
+  "pages",
+  "theme",
+  "typography",
+] as const;
 export type CmsKey = (typeof CMS_KEYS)[number];
 
 export const CMS_TAG = "cms";
@@ -53,21 +85,30 @@ export const publicClient = () =>
  * admin edits revalidate instantly via revalidateTag; otherwise refreshed every 5 minutes.
  * Missing/unpublished keys fall back to the local JSON so a half-filled CMS never breaks a page.
  */
-/** Today's USD → INR (European Central Bank reference rate via Frankfurter: free, no key), cached for a day. */
-async function usdRate(): Promise<number> {
+/** Today's rates from ₹1 to USD, CAD, GBP and EUR (European Central Bank reference rates via Frankfurter: free, no
+ *  key), cached for a day. A failed or implausible answer keeps the fallback. */
+async function fxRates(): Promise<Fx> {
   try {
-    const res = await fetch("https://api.frankfurter.dev/v1/latest?from=USD&to=INR", { next: { revalidate: 86400 }, signal: AbortSignal.timeout(5000) });
-    const r = Number((await res.json())?.rates?.INR);
-    if (r > 50 && r < 200) return r; // sanity bounds: a bad response never reaches the prices
+    const res = await fetch("https://api.frankfurter.dev/v1/latest?from=INR&to=USD,CAD,GBP,EUR", {
+      next: { revalidate: 86400 },
+      signal: AbortSignal.timeout(5000),
+    });
+    const r = (await res.json())?.rates ?? {};
+    const fx = { ...FX_FALLBACK };
+    for (const c of ["USD", "CAD", "GBP", "EUR"] as const) {
+      const v = Number(r[c]);
+      if (v > 1 / 200 && v < 1 / 40) fx[c] = v; // sanity bounds: a bad response never reaches the prices
+    }
+    return fx;
   } catch (e) {
-    console.error("[fx] using the fallback rate:", e);
+    console.error("[fx] using the fallback rates:", e);
+    return FX_FALLBACK;
   }
-  return USD_RATE;
 }
 
 export const getContent = cache(async (): Promise<Content> => {
-  const [content, rate] = await Promise.all([cmsContent(), usdRate()]);
-  return { ...content, usdRate: rate };
+  const [content, fx] = await Promise.all([cmsContent(), fxRates()]);
+  return { ...content, fx, usdRate: 1 / fx.USD };
 });
 
 async function cmsContent(): Promise<Content> {

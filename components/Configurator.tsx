@@ -2,7 +2,9 @@
 import { useMemo, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { useContent } from "./ContentProvider";
-import { estimateINR, fmtINR, fmtUSD, quoteMessage, recommend, toUSD, type Option, type Scope } from "@/lib/pricing";
+import { estimateINR, fmtINR, quoteMessage, recommend, type Option, type Scope } from "@/lib/pricing";
+import { approxCurrency, fmtMoney, fromINR } from "@/lib/currency";
+import { useCurrency } from "@/hooks/useCurrency";
 import { useEnter } from "@/hooks/useEnter";
 import { useUI } from "./Providers";
 import AnimatedNumber from "./ui/AnimatedNumber";
@@ -36,8 +38,10 @@ function Options({ legend, opts, value, onPick }: { legend: string; opts: Option
 
 /** Live estimate: pick services, scope and timeline; the figure updates and becomes the quote. Same math as proposals. */
 export default function Configurator() {
-  const { services, configurator: cfg, usdRate } = useContent();
-  const usd = (n: number) => "≈ " + fmtUSD(toUSD(n, usdRate));
+  const { services, configurator: cfg, fx } = useContent();
+  const cur = approxCurrency(useCurrency()[0]); // the visitor's currency; USD for visitors in India
+  const money = (n: number) => fmtMoney(fromINR(n, cur, fx), cur);
+  const usd = (n: number) => "≈ " + money(n);
   const ref = useRef<HTMLElement>(null);
   const { openContact } = useUI();
   const [sel, setSel] = useState<string[]>(cfg.defaults.sel);
@@ -57,7 +61,7 @@ export default function Configurator() {
   const toggle = (id: string) => setSel((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
   const quote = () =>
-    openContact(quoteMessage({ services: chosen.map((s) => s.name), scope: scopeO.label, timeline: tlO.label, inr, plan: plan.name, rate: usdRate }));
+    openContact(quoteMessage({ services: chosen.map((s) => s.name), scope: scopeO.label, timeline: tlO.label, inr, plan: plan.name, approx: money(inr) }));
 
   return (
     <section ref={ref} id="configurator" aria-labelledby="config-h" className="bg-surface py-[clamp(56px,8vh,96px)]">

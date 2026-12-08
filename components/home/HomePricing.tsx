@@ -7,6 +7,7 @@ import { formatMinor, isPlaceholderPrice, priceText, type Plan } from "@/lib/bil
 import { useContent } from "../ContentProvider";
 import { useUI } from "../Providers";
 import Button from "../ui/Button";
+import { useCurrency } from "@/hooks/useCurrency";
 
 type Region = "india" | "intl";
 type Kind = 0 | 1; // 0 = Build (one-time), 1 = Grow (monthly)
@@ -58,6 +59,9 @@ export default function HomePricing() {
   const { pricing, plans } = useContent();
   const { openContact } = useUI();
   const [region, setRegion] = useState<Region>("india");
+  // Open on the visitor's billing tab: India → INR, anywhere else → USD (they can still switch).
+  const [cur] = useCurrency();
+  useEffect(() => setRegion(cur === "INR" ? "india" : "intl"), [cur]);
   const [kind, setKind] = useState<Kind>(0);
   const fig = useRef<HTMLSpanElement>(null);
   const shown = useRef<{ minor: number; currency: string } | null>(null);
