@@ -643,6 +643,17 @@ html.lenis body {
   }
 }
 
+/* dashboard: each section eases in when opened */
+.dash-in {
+  animation: dash-in 0.45s var(--ease) both;
+}
+@keyframes dash-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

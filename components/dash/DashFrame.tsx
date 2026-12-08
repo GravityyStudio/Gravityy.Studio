@@ -126,7 +126,9 @@ export default function DashFrame({ kind, name, email, role, children }: Props) 
             </div>
           </header>
           <main id="main" className="flex-1 p-3 sm:p-5 lg:p-6">
-            {children}
+            <div key={path} className="dash-in">
+              {children}
+            </div>
           </main>
         </div>
       </div>
