@@ -13,6 +13,7 @@ async function send({ to, subject, text, html, replyTo }: Mail) {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({ from: process.env.EMAIL_FROM ?? "Gravityy Studio <noreply@gravityystudio.com>", to: recipient, subject, text, html, ...(replyTo ? { reply_to: replyTo } : {}) }),
+    signal: AbortSignal.timeout(10_000),
   });
   if (!res.ok) throw new Error(`Email provider responded ${res.status}`);
 }

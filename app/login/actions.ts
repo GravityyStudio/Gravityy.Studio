@@ -13,7 +13,7 @@ export type AuthState = { error?: string; message?: string };
 
 const creds = z.object({
   email: z.string().trim().email("Enter a valid email address."),
-  password: z.string().min(8, "Use at least 8 characters."),
+  password: z.string().min(8, "Use at least 8 characters.").max(128, "Use 128 characters or fewer."), // capped before it reaches the hasher
   full_name: z.string().trim().max(120).optional(),
   next: z.string().optional(),
 });
@@ -33,16 +33,18 @@ export async function authenticate(mode: "signin" | "signup", _: AuthState, form
 
   if (mode === "signin") {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) return { error: error.message === "Invalid login credentials" ? "Wrong email or password." : error.message };
+    // One answer for every credential failure, so the form never reveals whether an account exists.
+    if (error) return { error: error.status === 429 ? "Too many attempts. Wait a few minutes and try again." : "Wrong email or password." };
   } else {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: { data: { full_name: full_name ?? "" }, emailRedirectTo: `${SITE}/auth/callback?next=${encodeURIComponent(safeNext(next))}` },
     });
-    if (error) return { error: error.message };
+    // An address that is already registered gets the same answer as a new one (no account enumeration).
+    if (error && !/already registered|already exists/i.test(error.message)) return { error: error.status === 422 ? error.message : "Couldn't create the account. Try again." };
     // Email confirmation enabled in Supabase → no session yet.
-    if (!data.session) return { message: `Check ${email} to confirm your account, then sign in.` };
+    if (error || !data.session) return { message: `Check ${email} to confirm your account, then sign in.` };
   }
   redirect(safeNext(next));
 }

@@ -45,7 +45,7 @@ export default function LoginForm({ next, providers }: { next: string; providers
         </label>
         <label className="flex flex-col gap-2 text-sm font-medium">
           Password
-          <input name="password" type="password" autoComplete={mode === "signin" ? "current-password" : "new-password"} minLength={8} required className="field" />
+          <input name="password" type="password" autoComplete={mode === "signin" ? "current-password" : "new-password"} minLength={8} maxLength={128} required className="field" />
         </label>
         <p role="status" className={`min-h-5 text-sm ${state.error ? "text-danger" : "text-success"}`}>
           {state.error ?? state.message}

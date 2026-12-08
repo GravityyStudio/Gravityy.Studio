@@ -26,8 +26,10 @@ export async function createStripeSession(plan: Plan, user: { id: string; email:
   });
   const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
+    // Same user + plan within a minute (double click, retry) → Stripe returns the same session, not a second one.
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded", "Idempotency-Key": `checkout:${user.id}:${plan.id}:${Math.floor(Date.now() / 60_000)}` },
     body,
+    signal: AbortSignal.timeout(10_000),
   });
   const json = (await res.json()) as { url?: string; error?: { message: string } };
   if (!res.ok || !json.url) throw new Error(json.error?.message ?? `Stripe responded ${res.status}`);
@@ -44,6 +46,7 @@ export async function createRazorpayOrder(plan: Plan, user: { id: string }) {
     method: "POST",
     headers: { Authorization: `Basic ${Buffer.from(`${id}:${secret}`).toString("base64")}`, "Content-Type": "application/json" },
     body: JSON.stringify({ amount: total, currency: plan.currency, receipt: `gs_${Date.now()}`, notes: { user_id: user.id, plan_id: plan.id } }),
+    signal: AbortSignal.timeout(10_000),
   });
   const json = (await res.json()) as { id?: string; error?: { description: string } };
   if (!res.ok || !json.id) throw new Error(json.error?.description ?? `Razorpay responded ${res.status}`);

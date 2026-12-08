@@ -4,6 +4,9 @@ import { cookies } from "next/headers";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth";
 import { REGION_COOKIE, formatMinor } from "@/lib/billing";
+import { allow } from "@/lib/rate-limit";
+
+const TOO_MANY = "You've sent a lot of requests in the last hour. Try again later or email hello@gravityystudio.com.";
 
 const schema = z.object({ full_name: z.string().trim().max(120), region: z.enum(["IN", "GLOBAL"]) });
 
@@ -33,6 +36,7 @@ const ticketSchema = z.object({
 /** Client opens a ticket. RLS forces client_id = self, status 'open' and no staff response. */
 export async function createTicket(_: ProfileState, form: FormData): Promise<ProfileState> {
   const { supabase, user } = await requireUser();
+  if (!(await allow(`ticket:${user.id}`, 10, 3600))) return { error: TOO_MANY };
   const parsed = ticketSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Check the form." };
   const { service, ...t } = parsed.data;
@@ -46,6 +50,7 @@ export async function createTicket(_: ProfileState, form: FormData): Promise<Pro
 /** "Request" on an add-on → a service request the studio picks up (price comes from the add-ons table, not the browser). */
 export async function requestAddon(_: ProfileState, form: FormData): Promise<ProfileState> {
   const { supabase, user } = await requireUser();
+  if (!(await allow(`ticket:${user.id}`, 10, 3600))) return { error: TOO_MANY };
   const id = z.string().uuid().safeParse(form.get("addon_id"));
   if (!id.success) return { error: "Unknown add-on." };
   const { data: a } = await supabase.from("addons").select("name, description, price_minor, currency").eq("id", id.data).eq("active", true).maybeSingle<{ name: string; description: string | null; price_minor: number; currency: string }>();

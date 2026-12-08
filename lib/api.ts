@@ -22,9 +22,11 @@ export async function handleForm<T extends { website?: string; email?: string }>
   intake?: (fields: Omit<T, "website">) => IntakeInput,
   onAccepted?: (fields: Omit<T, "website">) => Promise<void>,
 ) {
+  // Site forms are a few fields; refuse anything bigger before reading it.
+  if (Number(req.headers.get("content-length") ?? 0) > 16_384) return NextResponse.json({ ok: false, error: "Request too large." }, { status: 413 });
   let body: unknown;
   try {
-    body = await req.json();
+    body = JSON.parse((await req.text()).slice(0, 16_384));
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid JSON body." }, { status: 400 });
   }
