@@ -58,22 +58,18 @@ export function DashGrid({ children }: { children: ReactNode }) {
   );
 }
 
-/** Greeting card: the brand-green orb, "Good morning, Name", a plain-language summary, two figures and actions. */
+/** Greeting card: an animated avatar with the person's initial, "Good morning, Name", a plain-language summary, two figures and actions. */
 export function GreetCard({ name, summary, stats, actions }: { name: string; summary: ReactNode; stats: [number, string, string][]; actions?: ReactNode }) {
   return (
     <Panel id="greet" area="greet" className="items-stretch overflow-hidden !p-0">
       <div className="relative grid place-items-center overflow-hidden px-6 pb-6 pt-10">
-        {/* rings and the orb are decoration */}
-        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[86px] -translate-x-1/2 -translate-y-1/2">
-          {[300, 220, 150].map((s) => (
-            <span
-              key={s}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-line"
-              style={{ width: s, height: s }}
-            />
-          ))}
-        </div>
-        <span aria-hidden="true" className="orb relative h-[92px] w-[92px] rounded-full" />
+        {/* decoration: the name is read out by the greeting below */}
+        <span aria-hidden="true" className="avatar relative grid h-[92px] w-[92px] place-items-center rounded-full p-[3px]">
+          <span className="relative grid h-full w-full place-items-center rounded-full bg-[rgb(var(--ink))] text-[38px] font-semibold text-white">
+            {(name.trim().charAt(0) || "G").toUpperCase()}
+          </span>
+          <span className="absolute bottom-1 right-1 z-10 h-4 w-4 rounded-full border-[3px] border-[rgb(var(--surface))] bg-[rgb(var(--brand-green))]" />
+        </span>
         <Greeting name={name} />
         <p className="mt-1 text-center text-[clamp(20px,2vw,26px)] font-medium tracking-[-0.03em]">Here&rsquo;s where things stand.</p>
       </div>
@@ -154,12 +150,13 @@ export function Gauge({ value, label, empty }: { value: number | null; label: st
       <figcaption className="absolute inset-x-0 top-[38%] flex flex-col items-center gap-2 text-center">
         <span className="text-[clamp(30px,3vw,40px)] font-medium tabular-nums tracking-[-0.03em]">{value === null ? "—" : `${Math.round(v)}%`}</span>
         <span className="rounded-full border border-line px-3 py-0.5 text-[12px] font-medium">{label}</span>
-        {value === null && <span className="max-w-[180px] text-[12px] text-muted">{empty}</span>}
       </figcaption>
       <div aria-hidden="true" className="-mt-6 flex justify-between px-2 text-[12px] text-muted">
         <span>0%</span>
         <span>100%</span>
       </div>
+      {/* below the arc, not inside it, so it never runs into the track */}
+      {value === null && <p className="mt-3 text-center text-[13px] text-muted">{empty}</p>}
     </figure>
   );
 }
