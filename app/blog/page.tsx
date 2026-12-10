@@ -43,7 +43,7 @@ export default async function BlogPage() {
                     <span className="skeleton media-zoom relative block aspect-[4/3] overflow-hidden rounded-[var(--r-sm)]">
                       {p.cover_url ? (
                         // eslint-disable-next-line @next/next/no-img-element -- covers are CMS URLs (Supabase Storage or external)
-                        <img src={p.cover_url} alt="" loading={i < 3 ? "eager" : "lazy"} decoding="async" className="relative h-full w-full object-cover" />
+                        <img src={p.cover_url} alt={`Cover image for ${p.title}`} loading={i < 3 ? "eager" : "lazy"} decoding="async" className="relative h-full w-full object-cover" />
                       ) : (
                         <span aria-hidden="true" className="absolute inset-0 bg-raised" />
                       )}

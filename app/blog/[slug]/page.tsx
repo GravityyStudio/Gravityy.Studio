@@ -53,7 +53,7 @@ export default async function PostPage({ params }: Params) {
         {p.excerpt && <p className="mt-6 text-[18px] leading-snug">{p.excerpt}</p>}
         {p.cover_url && (
           // eslint-disable-next-line @next/next/no-img-element -- CMS URL (Supabase Storage or external)
-          <img src={p.cover_url} alt="" className="mt-10 aspect-[16/9] w-full object-cover" />
+          <img src={p.cover_url} alt={`Cover image for ${p.title}`} className="mt-10 aspect-[16/9] w-full object-cover" />
         )}
         <div className="mt-12">
           <Markdown source={p.body} />

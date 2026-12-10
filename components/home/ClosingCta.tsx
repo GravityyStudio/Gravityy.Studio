@@ -76,7 +76,7 @@ export default async function ClosingCta() {
               style={{ transform: `perspective(1200px) rotateY(${-tilt(i, arr.length)}deg)` }}
             >
               <span className="relative block aspect-[4/3] bg-raised">
-                <Image src={posterIfAny(c.slug)!} alt="" fill sizes="440px" quality={50} className="object-cover object-top" />
+                <Image src={posterIfAny(c.slug)!} alt={`Screenshot of ${c.title}`} fill sizes="440px" quality={50} className="object-cover object-top" />
               </span>
             </li>
           ))}

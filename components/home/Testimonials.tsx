@@ -45,7 +45,7 @@ export default function Testimonials({ more = true }: { title?: string; more?: b
             <span className="font-mono text-[12px] uppercase tracking-[0.14em] text-white/60">{[t.name, t.role, t.company].filter(Boolean).join(" · ")}</span>
             {t.photo ? (
               // eslint-disable-next-line @next/next/no-img-element -- CMS photo URL
-              <img src={t.photo} alt="" width={48} height={48} loading="lazy" className="h-12 w-12 rounded-full object-cover" />
+              <img src={t.photo} alt={`Photo of ${t.name}`} width={48} height={48} loading="lazy" className="h-12 w-12 rounded-full object-cover" />
             ) : (
               <span aria-hidden="true" className="grid h-12 w-12 place-items-center rounded-full bg-white text-[15px] font-semibold text-[rgb(var(--ink))]">
                 {initials}
