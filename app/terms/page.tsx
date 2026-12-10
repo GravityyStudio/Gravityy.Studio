@@ -26,7 +26,7 @@ export default function Terms() {
         ["Ownership", ["You own the code, design files and accounts we create for you once the final payment is made. We may show the work in our portfolio unless you ask us not to."]],
         ["Support", ["Every build includes 30 days of support after launch for fixes to what we delivered. Ongoing work continues on a Grow plan or a maintenance retainer."]],
         ["Liability", ["We take care to deliver working, secure software, but our total liability for a project is limited to the fees paid for it."]],
-        ["Law", ["These terms are governed by the laws of India. Questions: hello@gravityystudio.com."]],
+        ["Law", ["These terms are governed by the laws of India. Questions: sales@gravityystudio.com."]],
       ]}
     />
   );

@@ -11,13 +11,13 @@
   "FOOTER": [
     { "title": "Services", "links": [{ "label": "Websites", "href": "/services/web" }, { "label": "Web & mobile apps", "href": "/services/app" }, { "label": "Automation", "href": "/services/auto" }, { "label": "Analytics", "href": "/services/data" }] },
     { "title": "Company", "links": [{ "label": "Work", "href": "/work" }, { "label": "Process", "href": "/process" }, { "label": "Pricing", "href": "/pricing" }, { "label": "FAQ", "href": "/faq" }, { "label": "Blog", "href": "/blog" }] },
-    { "title": "Contact", "links": [{ "label": "hello@gravityystudio.com", "href": "mailto:hello@gravityystudio.com" }, { "label": "Get a free audit", "href": "/contact#audit" }] }
+    { "title": "Contact", "links": [{ "label": "sales@gravityystudio.com", "href": "mailto:sales@gravityystudio.com" }, { "label": "Get a free audit", "href": "/contact#audit" }] }
   ],
   "social": [
     { "label": "LinkedIn", "href": "https://www.linkedin.com" },
-    { "label": "Instagram", "href": "https://www.instagram.com" }
+    { "label": "Instagram", "href": "https://www.instagram.com/gravityy.studio" }
   ],
-  "email": "hello@gravityystudio.com",
+  "email": "sales@gravityystudio.com",
   "clientLoginHref": "/login",
   "metrics": [
     { "label": "Sessions", "value": 48920, "decimals": 0, "prefix": "", "suffix": "", "delta": "+38% vs. previous" },

@@ -36,7 +36,7 @@ export function siteLd({ services, site }: Content) {
         url: SITE,
         logo: `${SITE}/brand/gravityy-mark-white.png`,
         image: `${SITE}/opengraph-image`,
-        email: "hello@gravityystudio.com",
+        email: site.email,
         description: DESC,
         areaServed: "Worldwide",
         address: { "@type": "PostalAddress", addressCountry: "IN" },

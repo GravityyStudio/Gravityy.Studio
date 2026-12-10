@@ -32,8 +32,8 @@ export function formatMinor(minor: number, currency: string) {
   }).format(minor / 100);
 }
 
-// The brief marks the USD figure as a placeholder until the owner confirms it ($1,490 in `plans` predates the
-// ₹19,999 INR price). While false, USD prices read "On request", USD checkout is closed and USD offers are left out of
+// The brief marks the USD figure as a placeholder until the owner confirms it ($1,490 in `plans` was set
+// before the INR price was confirmed). While false, USD prices read "On request", USD checkout is closed and USD offers are left out of
 // structured data and llms.txt. Set to true once the GLOBAL rows in `plans` hold confirmed prices.
 export const USD_CONFIRMED = false;
 export const isPlaceholderPrice = (p: Pick<Plan, "currency">) => p.currency === "USD" && !USD_CONFIRMED;

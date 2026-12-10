@@ -53,7 +53,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
               <BrandMark height={28} />
               <div>
                 <p className="font-semibold">Gravityy Studio</p>
-                <p className="text-sm text-muted">hello@gravityystudio.com</p>
+                <p className="text-sm text-muted">sales@gravityystudio.com</p>
               </div>
             </div>
             <div className="text-right">

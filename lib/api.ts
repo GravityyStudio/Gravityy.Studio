@@ -7,7 +7,7 @@ import { captureLead, type IntakeInput } from "./crm/intake";
 // Per-visitor limits for every site form. Real people never get near these.
 const PER_IP = { max: 5, windowSeconds: 600 };
 const PER_EMAIL = { max: 5, windowSeconds: 3600 };
-const TOO_MANY = "Too many submissions. Please wait a few minutes and try again, or email hello@gravityystudio.com.";
+const TOO_MANY = "Too many submissions. Please wait a few minutes and try again, or email sales@gravityystudio.com.";
 
 /**
  * Shared POST handler: JSON body → zod → honeypot → rate limit → CRM intake → email. Always answers JSON.
@@ -62,7 +62,7 @@ export async function handleForm<T extends { website?: string; email?: string }>
     await sendEmail(subject, Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, String(v)])));
   } catch (e) {
     console.error(e);
-    return NextResponse.json({ ok: false, error: "We couldn't send that right now. Email hello@gravityystudio.com." }, { status: 502 });
+    return NextResponse.json({ ok: false, error: "We couldn't send that right now. Email sales@gravityystudio.com." }, { status: 502 });
   }
   if (onAccepted)
     after(() =>
