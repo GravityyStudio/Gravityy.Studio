@@ -49,11 +49,11 @@
   },
   "web": {
     "seoTitle": "Website Development Services",
-    "metaDescription": "Fast, accessible marketing websites built with Next.js, with a CMS your team can edit. Typical delivery in 4–6 weeks, and you own the code.",
+    "metaDescription": "Fast, accessible marketing websites built with Next.js, with a CMS your team can edit. Typical delivery in 6–8 weeks, and you own the code.",
     "intro": [
       "Your website shouldn't need a developer every time a headline changes. We build marketing sites that load quickly, work for everyone who visits and come with a CMS your team can actually use.",
       "Most sites are built with Next.js and Tailwind, with Sanity for content. You get a staging link with weekly releases, so you see real progress rather than waiting for a big reveal. Before launch we run QA, performance and SEO checks, and tracking is in place from day one.",
-      "A typical marketing website takes 4–6 weeks, and every build includes 30 days of support after launch."
+      "A typical marketing website takes 6–8 weeks, and every build includes 30 days of support after launch."
     ],
     "audience": "Businesses whose current site is slow, hard to update or not bringing in enquiries.",
     "scopes": {
