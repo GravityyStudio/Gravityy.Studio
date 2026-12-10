@@ -20,7 +20,7 @@ export async function updateProfile(_: ProfileState, form: FormData): Promise<Pr
   const { error } = await supabase.from("profiles").update(parsed.data).eq("id", user.id);
   if (error) return { error: error.message };
   // Billing region also drives which plans + payment provider you see.
-  (await cookies()).set(REGION_COOKIE, parsed.data.region, { path: "/", maxAge: 60 * 60 * 24 * 30, sameSite: "lax" });
+  (await cookies()).set(REGION_COOKIE, parsed.data.region, { path: "/", maxAge: 60 * 60 * 24 * 30, sameSite: "lax", secure: process.env.NODE_ENV === "production" });
   revalidatePath("/portal", "layout");
   return { ok: true };
 }

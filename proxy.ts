@@ -21,9 +21,15 @@ export async function proxy(req: NextRequest) {
   const country = req.headers.get("x-vercel-ip-country") ?? req.headers.get("cf-ipcountry");
   const hasCurrency = isCurrency(req.cookies.get(CURRENCY_COOKIE)?.value);
   const setRegion = (r: NextResponse) => {
-    if (saved !== region) r.cookies.set(REGION_COOKIE, region, { path: "/", maxAge: 60 * 60 * 24 * 30, sameSite: "lax" });
+    if (saved !== region)
+      r.cookies.set(REGION_COOKIE, region, { path: "/", maxAge: 60 * 60 * 24 * 30, sameSite: "lax", secure: process.env.NODE_ENV === "production" });
     if (!hasCurrency)
-      r.cookies.set(CURRENCY_COOKIE, saved === "IN" ? "INR" : currencyFromCountry(country), { path: "/", maxAge: 60 * 60 * 24 * 30, sameSite: "lax" });
+      r.cookies.set(CURRENCY_COOKIE, saved === "IN" ? "INR" : currencyFromCountry(country), {
+        path: "/",
+        maxAge: 60 * 60 * 24 * 30,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+      });
     return r;
   };
 
