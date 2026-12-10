@@ -7,7 +7,7 @@ import FooterNewsletter from "@/components/FooterNewsletter";
 import JsonLd from "@/components/JsonLd";
 import { cmsPageMeta, getContent } from "@/lib/content";
 import { getPosts, postDate } from "@/lib/posts";
-import { breadcrumbLd } from "@/lib/seo";
+import { ORG, SITE, breadcrumbLd } from "@/lib/seo";
 
 export const revalidate = 300;
 export const generateMetadata = () => cmsPageMeta("blog", "/blog");
@@ -16,7 +16,19 @@ export default async function BlogPage() {
   const [{ pages }, posts] = await Promise.all([getContent(), getPosts()]);
   return (
     <main id="main">
-      <JsonLd data={breadcrumbLd([["Blog", "/blog"]])} />
+      <JsonLd
+        data={[
+          breadcrumbLd([["Blog", "/blog"]]),
+          {
+            "@context": "https://schema.org",
+            "@type": "Blog",
+            name: pages.blog.title,
+            url: `${SITE}/blog`,
+            publisher: { "@id": ORG },
+            blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${SITE}/blog/${p.slug}` })),
+          },
+        ]}
+      />
       <PageHero crumbs={[["Blog", "/blog"]]} title={pages.blog.title} lede={pages.blog.lede} letters />
       <section data-theme="light" aria-labelledby="posts-h" className="pb-section">
         <div className="container-x">

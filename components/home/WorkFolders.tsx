@@ -54,7 +54,7 @@ export default async function WorkFolders({ id = "work", eyebrow = "Work", title
                     >
                       <Image
                         src={s.src}
-                        alt=""
+                        alt={i === shots.length - 1 ? `Screenshot of ${name.trim()}` : ""}
                         fill
                         sizes="(min-width:640px) 22vw, 50vw"
                         quality={55}

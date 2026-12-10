@@ -4,7 +4,7 @@ import Link from "@/components/ui/SmartLink";
 import JsonLd from "@/components/JsonLd";
 import Markdown from "@/components/Markdown";
 import { getPost, getPosts, postDate } from "@/lib/posts";
-import { SITE, breadcrumbLd, pageMeta } from "@/lib/seo";
+import { ORG, SITE, breadcrumbLd, pageMeta } from "@/lib/seo";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -17,7 +17,9 @@ export async function generateMetadata({ params }: Params) {
   const p = await getPost((await params).slug);
   if (!p) return {};
   const meta = pageMeta(`/blog/${p.slug}`, p.title, p.excerpt ?? p.title);
-  return { ...meta, openGraph: { ...meta.openGraph, type: "article", ...(p.cover_url ? { images: [p.cover_url] } : {}) } };
+  // Long headlines drop the " — Gravityy Studio" suffix so the title tag stays within ~60 characters.
+  const title = p.title.length > 42 ? { absolute: p.title } : p.title;
+  return { ...meta, title, openGraph: { ...meta.openGraph, type: "article", ...(p.cover_url ? { images: [p.cover_url] } : {}) } };
 }
 
 export default async function PostPage({ params }: Params) {
@@ -32,7 +34,9 @@ export default async function PostPage({ params }: Params) {
     datePublished: p.published_at ?? p.updated_at,
     dateModified: p.updated_at,
     url: `${SITE}/blog/${p.slug}`,
-    author: { "@type": "Organization", name: "Gravityy Studio" },
+    mainEntityOfPage: `${SITE}/blog/${p.slug}`,
+    author: { "@id": ORG },
+    publisher: { "@id": ORG },
   };
 
   return (
