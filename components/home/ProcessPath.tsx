@@ -47,26 +47,23 @@ export default function ProcessPath({ link = true }: { link?: boolean }) {
         // ...to the bottom of the section, where the founder section picks the line up
         const end = root.current!.getBoundingClientRect().bottom - b.top;
         const all = [{ x: b.width * 0.5, y: 0 }, ...pts, { x: b.width * 0.5, y: end }];
+        // Each step is a segment end, so its spot on the line is the length of the path drawn up to it: one
+        // getTotalLength per step (walking the whole path point by point cost ~1.5s of main thread on mobile).
         let d = `M${all[0].x},${all[0].y}`;
+        const upTo: number[] = [];
         for (let i = 1; i < all.length; i++) {
           const p = all[i - 1];
           const q = all[i];
           const dy = (q.y - p.y) * 0.55;
           d += ` C${p.x},${p.y + dy} ${q.x},${q.y - dy} ${q.x},${q.y}`;
+          if (i <= pts.length) {
+            path.setAttribute("d", d);
+            upTo.push(path.getTotalLength());
+          }
         }
         path.setAttribute("d", d);
         const len = path.getTotalLength();
-        // how far along the line each step sits (0–1), found by walking the path
-        marks = pts.map((pt) => {
-          let best = 0;
-          let bestD = Infinity;
-          for (let t = 0; t <= 200; t++) {
-            const at = path.getPointAtLength((t / 200) * len);
-            const dd = (at.x - pt.x) ** 2 + (at.y - pt.y) ** 2;
-            if (dd < bestD) [bestD, best] = [dd, t / 200];
-          }
-          return best;
-        });
+        marks = upTo.map((l) => l / len);
         return len;
       };
 

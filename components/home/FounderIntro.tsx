@@ -94,7 +94,7 @@ export default async function FounderIntro() {
               {f.photo ? (
                 <>
                   {/* eslint-disable-next-line @next/next/no-img-element -- CMS portrait URL */}
-                  <img src={f.photo} alt="" className="h-full w-full object-cover object-[50%_20%]" />
+                  <img src={f.photo} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-[50%_20%]" />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-5 pt-16 text-white">
                     <p className="text-[22px] font-semibold leading-tight tracking-[-0.02em]">{f.name}</p>
                     <p className="text-[13px] text-white/75">{f.role}</p>

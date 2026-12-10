@@ -19,6 +19,7 @@ export default function DotWordmark({ text = "gravityy" }: { text?: string }) {
     let r = 3;
     let frame = 0;
     let visible = false;
+    let dirty = true; // needs a layout; done only once the footer is near the screen (it cost ~0.8s on page load)
     const ptr = { x: -9999, y: -9999 };
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const still = prefersReduced();
@@ -54,6 +55,7 @@ export default function DotWordmark({ text = "gravityy" }: { text?: string }) {
       dots = [];
       for (let y = gap / 2; y < h; y += gap)
         for (let x = gap / 2; x < w; x += gap) if (px[(Math.floor(y) * w + Math.floor(x)) * 4 + 3] > 128) dots.push({ x, y, ox: x, oy: y, vx: 0, vy: 0, g: 0 });
+      dirty = false;
       draw();
     };
 
@@ -103,11 +105,21 @@ export default function DotWordmark({ text = "gravityy" }: { text?: string }) {
       kick();
     };
 
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    const relayout = () => {
+      dirty = true;
+      if (visible) layout();
+    };
+    const io = new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        if (visible && dirty) layout();
+      },
+      { rootMargin: "400px 0px" },
+    );
     io.observe(cv);
-    const ro = new ResizeObserver(layout);
+    const ro = new ResizeObserver(relayout);
     ro.observe(cv);
-    document.fonts?.ready.then(layout);
+    document.fonts?.ready.then(relayout);
     if (!still) {
       cv.addEventListener("pointermove", move);
       cv.addEventListener("pointerleave", leave);

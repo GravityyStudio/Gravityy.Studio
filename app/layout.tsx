@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import HideOnApp from "@/components/HideOnApp";
 import MotionProvider from "@/components/motion/MotionProvider";
 import JsonLd from "@/components/JsonLd";
+import { LogoSprite } from "@/components/ui/Logo";
 import { DESC, SITE, TITLE, siteLd } from "@/lib/seo";
 import { THEME_SCRIPT, tokenCss } from "@/lib/theme";
 import { getContent } from "@/lib/content";
@@ -57,6 +58,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <JsonLd data={siteLd(content)} />
       </head>
       <body>
+        <LogoSprite />
         <a
           href="#main"
           className="sr-only z-[100] rounded-lg bg-accent px-4 py-2 font-medium text-on-accent focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
