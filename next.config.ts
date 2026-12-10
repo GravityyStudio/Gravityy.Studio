@@ -24,6 +24,7 @@ const SECURITY_HEADERS = Object.entries({
   "X-Frame-Options": "DENY",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=(), usb=()",
+  "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
 }).map(([key, value]) => ({ key, value }));
 
 const nextConfig: NextConfig = {

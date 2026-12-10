@@ -21,9 +21,9 @@ export function useCurrency(): [Currency, (c: Currency) => void] {
   const c = useSyncExternalStore(subscribe, read, () => "INR" as Currency);
   const set = (next: Currency) => {
     const age = 60 * 60 * 24 * 30;
-    document.cookie = `${CURRENCY_COOKIE}=${next}; path=/; max-age=${age}; samesite=lax`;
+    document.cookie = `${CURRENCY_COOKIE}=${next}; path=/; max-age=${age}; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`;
     // billing follows: India pays in INR (Razorpay), everyone else in USD (Stripe)
-    document.cookie = `${REGION_COOKIE}=${next === "INR" ? "IN" : "GLOBAL"}; path=/; max-age=${age}; samesite=lax`;
+    document.cookie = `${REGION_COOKIE}=${next === "INR" ? "IN" : "GLOBAL"}; path=/; max-age=${age}; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`;
     window.dispatchEvent(new Event(EVENT));
   };
   return [c, set];
