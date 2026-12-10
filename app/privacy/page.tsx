@@ -11,7 +11,7 @@ export default function Privacy() {
       lede="What we collect through this site, why, and how to have it removed."
       updated="27 October 2026"
       sections={[
-        ["Who we are", ["Gravityy Studio is a digital studio based in India. For anything in this policy, write to hello@gravityystudio.com."]],
+        ["Who we are", ["Gravityy Studio is a digital studio based in India. For anything in this policy, write to sales@gravityystudio.com."]],
         [
           "What we collect",
           [
@@ -34,7 +34,7 @@ export default function Privacy() {
         ["How long we keep it", ["Audit and contact requests are kept for up to 24 months; newsletter subscriptions until you unsubscribe; client and billing records as long as the law requires."]],
         [
           "Your rights",
-          ["You can ask for a copy of your data, have it corrected, or have it deleted, under India's Digital Personal Data Protection Act 2023 and, where it applies to you, the GDPR. Email hello@gravityystudio.com and we will respond within 30 days."],
+          ["You can ask for a copy of your data, have it corrected, or have it deleted, under India's Digital Personal Data Protection Act 2023 and, where it applies to you, the GDPR. Email sales@gravityystudio.com and we will respond within 30 days."],
         ],
       ]}
     />

@@ -6,7 +6,7 @@ import { requireUser } from "@/lib/auth";
 import { REGION_COOKIE, formatMinor } from "@/lib/billing";
 import { allow } from "@/lib/rate-limit";
 
-const TOO_MANY = "You've sent a lot of requests in the last hour. Try again later or email hello@gravityystudio.com.";
+const TOO_MANY = "You've sent a lot of requests in the last hour. Try again later or email sales@gravityystudio.com.";
 
 const schema = z.object({ full_name: z.string().trim().max(120), region: z.enum(["IN", "GLOBAL"]) });
 

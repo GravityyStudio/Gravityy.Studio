@@ -4,7 +4,7 @@ type Mail = { to?: string; subject: string; text: string; html?: string; replyTo
 
 async function send({ to, subject, text, html, replyTo }: Mail) {
   const key = process.env.RESEND_API_KEY;
-  const recipient = to ?? process.env.EMAIL_TO ?? "hello@gravityystudio.com";
+  const recipient = to ?? process.env.EMAIL_TO ?? "sales@gravityystudio.com";
   if (!key) {
     console.info(`[email stub] to=${recipient} · ${subject}\n${text}`);
     return;
@@ -59,5 +59,5 @@ export async function sendAuditEmail(a: { to: string; site: string; reportUrl: s
   <p style="color:#888;font-size:12px;margin-top:28px">You received this because this address was entered in the free audit form on gravityystudio.com. We won't email you again unless you reply.</p>
 </div>`;
   const text = `Your website audit for ${a.site} is ready.\n${scores.join("\n")}\n\nOpen your report: ${a.reportUrl}\n\nQuestions? Just reply to this email.\n\nYou received this because this address was entered in the free audit form on gravityystudio.com. We won't email you again unless you reply.`;
-  await send({ to: a.to, subject: `Your website audit for ${a.site}`, text, html, replyTo: process.env.EMAIL_TO ?? "hello@gravityystudio.com" });
+  await send({ to: a.to, subject: `Your website audit for ${a.site}`, text, html, replyTo: process.env.EMAIL_TO ?? "sales@gravityystudio.com" });
 }

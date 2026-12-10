@@ -30,7 +30,7 @@ export default async function PortalSettings() {
             </>
           )}
         </dl>
-        <p className="mt-6 text-[13px] leading-relaxed text-muted">To change your email or delete your account, write to hello@gravityystudio.com.</p>
+        <p className="mt-6 text-[13px] leading-relaxed text-muted">To change your email or delete your account, write to sales@gravityystudio.com.</p>
       </section>
     </div>
   );
