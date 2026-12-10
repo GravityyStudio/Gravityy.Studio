@@ -93,6 +93,9 @@ export default async function Footer() {
               <Link href="/terms" className="inline-flex min-h-[44px] items-center hover:text-fg">
                 Terms
               </Link>
+              <a href="#cookie-settings" className="inline-flex min-h-[44px] items-center hover:text-fg">
+                Cookie settings
+              </a>
               <Link href={site.clientLoginHref} className="inline-flex min-h-[44px] items-center hover:text-fg">
                 Client login
               </Link>
