@@ -22,7 +22,8 @@ const sans = Funnel_Sans({ subsets: ["latin"], variable: "--font-sans", display:
 const display = Funnel_Display({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
-const GA = process.env.NEXT_PUBLIC_GA_ID;
+// GA4. The env var wins; production falls back to the live property, previews and local dev send nothing.
+const GA = process.env.NEXT_PUBLIC_GA_ID || (process.env.VERCEL_ENV === "production" ? "G-FCBXCYRXRR" : undefined);
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
