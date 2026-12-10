@@ -22,7 +22,8 @@ const sans = Funnel_Sans({ subsets: ["latin"], variable: "--font-sans", display:
 const display = Funnel_Display({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
-const GA = process.env.NEXT_PUBLIC_GA_ID;
+// GA4. The env var wins; production falls back to the live property, previews and local dev send nothing.
+const GA = process.env.NEXT_PUBLIC_GA_ID || (process.env.VERCEL_ENV === "production" ? "G-FCBXCYRXRR" : undefined);
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -36,6 +37,8 @@ export const metadata: Metadata = {
   openGraph: { type: "website", url: "/", siteName: "Gravityy Studio", title: TITLE, description: DESC, locale: "en_IN" },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-video-preview": -1, "max-snippet": -1 } },
+  // Google Search Console (HTML tag method). The file public/google0fe54e3539479fa4.html verifies too; keep both.
+  verification: { google: "ei4G--Bp49sRKJeFQoyPYc9PEt5bWLVeVZqsSKO2E2A" },
   formatDetection: { telephone: false },
 };
 
