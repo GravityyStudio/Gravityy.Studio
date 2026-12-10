@@ -9,7 +9,7 @@ export default function Privacy() {
       title="Privacy"
       path="/privacy"
       lede="What we collect through this site, why, and how to have it removed."
-      updated="27 October 2026"
+      updated="10 December 2026"
       sections={[
         ["Who we are", ["Gravityy Studio is a digital studio based in India. For anything in this policy, write to sales@gravityystudio.com."]],
         [
@@ -26,11 +26,11 @@ export default function Privacy() {
         [
           "Who processes it",
           [
-            "Data is stored with Supabase. Emails are delivered through Resend. For a free audit, Google PageSpeed Insights tests the website address you submit (never your email). The site is hosted on Vercel, which also provides privacy-friendly analytics. Payments are handled by Razorpay or Stripe; we never see or store full card details.",
+            "Data is stored with Supabase. Emails are delivered through Resend. For a free audit, Google PageSpeed Insights tests the website address you submit (never your email). The site is hosted on Vercel, which also provides privacy-friendly analytics; with your consent, Google Analytics measures visits. Payments are handled by Razorpay or Stripe; we never see or store full card details.",
             "Each provider processes data only to run its part of the service.",
           ],
         ],
-        ["Cookies", ["The site works without tracking cookies. Signing in to the client area sets a session cookie needed to keep you signed in. A theme or sound choice you make on the site is remembered in your own browser only."]],
+        ["Cookies", ["If you accept analytics cookies in the banner, Google Analytics sets cookies (named _ga) to count visits and see which pages are read; it is not used for advertising. If you decline, they are never set. You can change your choice any time with Cookie settings at the bottom of every page. Signing in to the client area sets a session cookie needed to keep you signed in. A theme or sound choice you make on the site is remembered in your own browser only."]],
         ["How long we keep it", ["Audit and contact requests are kept for up to 24 months; newsletter subscriptions until you unsubscribe; client and billing records as long as the law requires."]],
         [
           "Your rights",

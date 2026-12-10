@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Funnel_Display, Funnel_Sans, JetBrains_Mono } from "next/font/google";
-import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import Providers from "@/components/Providers";
 import Navbar from "@/components/Navbar";
@@ -8,6 +7,7 @@ import Footer from "@/components/Footer";
 import HideOnApp from "@/components/HideOnApp";
 import MotionProvider from "@/components/motion/MotionProvider";
 import JsonLd from "@/components/JsonLd";
+import CookieConsent from "@/components/CookieConsent";
 import { LogoSprite } from "@/components/ui/Logo";
 import { DESC, SITE, TITLE, siteLd } from "@/lib/seo";
 import { THEME_SCRIPT, tokenCss } from "@/lib/theme";
@@ -80,14 +80,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </Providers>
         </ContentProvider>
         <Analytics />
-        {GA && (
-          <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA}`} strategy="afterInteractive" />
-            <Script id="ga4" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA}');`}
-            </Script>
-          </>
-        )}
+        <CookieConsent ga={GA} />
       </body>
     </html>
   );
