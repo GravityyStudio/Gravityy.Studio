@@ -19,6 +19,7 @@ export default async function Footer() {
     { label: "Email", href: `mailto:${site.email}`, external: true },
     { label: "Work", href: "/work", external: false },
     { label: "Services", href: "/services", external: false },
+    { label: "Solutions", href: "/solutions", external: false },
     { label: "Pricing", href: "/pricing", external: false },
     { label: "Free audit", href: "/contact#audit", external: false },
     { label: "Blog", href: "/blog", external: false },

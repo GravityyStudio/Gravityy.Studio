@@ -256,7 +256,9 @@
 .hero-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em;
+  /* room for descenders (the "y"s) inside the mask; the negative margin keeps the layout where it was */
+  padding-bottom: 0.2em;
+  margin-bottom: -0.14em;
 }
 .hero-line > span {
   display: block;
