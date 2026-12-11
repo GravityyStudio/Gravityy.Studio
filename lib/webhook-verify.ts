@@ -32,3 +32,6 @@ export function verifyRazorpaySignature(raw: string, header: string | null, secr
   if (!header) return false;
   return safeEqual(header, createHmac("sha256", secret).update(raw).digest("hex"));
 }
+
+/** Cal.com webhooks: header `X-Cal-Signature-256` = hex HMAC-SHA256(secret, rawBody), the same scheme as Razorpay. */
+export const verifyCalSignature = verifyRazorpaySignature;
