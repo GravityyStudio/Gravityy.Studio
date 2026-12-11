@@ -148,6 +148,7 @@
     "seoTitle": "Business & Workflow Automation Services",
     "metaDescription": "Lead follow-up, invoicing, client onboarding, bookings and reporting that run on their own. Built in n8n, HubSpot or custom code and connected to your tools.",
     "intro": [
+      "Business automation means connecting the tools you already use so routine work happens on its own: new enquiries get a reply and land in your CRM, invoices go out and chase themselves, clients get the same onboarding every time, and a weekly report builds itself. We set it up in n8n, HubSpot or custom code, starting at ₹9,999 for one workflow.",
       "Most small teams lose hours each week to work a computer could do: retyping enquiries into a CRM, chasing invoices, sending the same onboarding emails, pulling numbers together for a Monday report. We automate those workflows end to end, so each task happens on time without anyone having to remember it.",
       "That covers sales and back-office work alike: lead capture and follow-up, invoices and payment reminders, client onboarding, booking confirmations and reminders, and reports that build themselves. We use n8n for custom workflows, HubSpot and Mailchimp for campaigns, and custom code where a workflow outgrows them, all connected to your website, CRM and payment provider. You approve every message and rule before it goes live, and anything involving money or sensitive data keeps a human check."
     ],

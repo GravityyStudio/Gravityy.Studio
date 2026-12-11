@@ -56,19 +56,20 @@ export default function CookieConsent({ ga }: { ga?: string }) {
           role="dialog"
           aria-live="polite"
           aria-label="Cookie consent"
-          className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-[560px] rounded-2xl border border-line bg-surface p-4 text-[14px] text-fg shadow-[0_12px_40px_rgb(0_0_0/0.25)] sm:p-5"
+          className="fixed inset-x-2 bottom-2 z-[60] mx-auto flex max-w-[560px] items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-[13px] text-fg shadow-[0_12px_40px_rgb(0_0_0/0.25)] sm:inset-x-3 sm:bottom-3 sm:gap-4 sm:p-4 sm:text-[14px]"
         >
-          <p className="text-muted">
-            We use Google Analytics cookies to see which pages help visitors. They load only if you accept.{" "}
+          {/* One compact row, so on phones it stays below the hero's buttons instead of covering them. */}
+          <p className="min-w-0 flex-1 text-muted">
+            Analytics cookies load only if you accept.{" "}
             <Link href="/privacy" className="underline hover:text-fg">
               Privacy Policy
             </Link>
           </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" className="btn btn-primary" onClick={() => decide("granted")}>
+          <div className="flex shrink-0 gap-2">
+            <button type="button" className="btn btn-primary min-h-[44px] px-4" onClick={() => decide("granted")}>
               Accept
             </button>
-            <button type="button" className="btn btn-secondary" onClick={() => decide("denied")}>
+            <button type="button" className="btn btn-secondary min-h-[44px] px-4" onClick={() => decide("denied")}>
               Decline
             </button>
           </div>
