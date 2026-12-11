@@ -145,22 +145,30 @@
     ]
   },
   "auto": {
-    "seoTitle": "Marketing Automation Services",
-    "metaDescription": "Lead capture, nurture sequences and follow-ups that run without anyone pressing send. Set up in HubSpot, Mailchimp or n8n and connected to your existing tools.",
+    "seoTitle": "Business & Workflow Automation Services",
+    "metaDescription": "Lead follow-up, invoicing, client onboarding, bookings and reporting that run on their own. Built in n8n, HubSpot or custom code and connected to your tools.",
     "intro": [
-      "Most leads don't go cold because they lost interest. They go cold because nobody replied in time. We set up the systems that capture each enquiry, send it to the right place and keep the conversation going until someone on your team takes over.",
-      "We work with HubSpot and Mailchimp for campaigns and n8n for custom workflows, and connect them to your website forms and CRM. You approve the messages and the rules before anything goes out, so nothing sends that you haven't seen."
+      "Most small teams lose hours each week to work a computer could do: retyping enquiries into a CRM, chasing invoices, sending the same onboarding emails, pulling numbers together for a Monday report. We automate those workflows end to end, so each task happens on time without anyone having to remember it.",
+      "That covers sales and back-office work alike: lead capture and follow-up, invoices and payment reminders, client onboarding, booking confirmations and reminders, and reports that build themselves. We use n8n for custom workflows, HubSpot and Mailchimp for campaigns, and custom code where a workflow outgrows them, all connected to your website, CRM and payment provider. You approve every message and rule before it goes live, and anything involving money or sensitive data keeps a human check."
     ],
-    "audience": "Teams that follow up by hand, lose track of enquiries or send one-off campaigns with no follow-up.",
+    "audience": "Teams that copy data between tools by hand, chase invoices and follow-ups from memory, or onboard each client differently.",
     "scopes": {
-      "lean": "One lead capture flow connected to a welcome or follow-up sequence.",
-      "standard": "Several nurture sequences, lead routing and reporting.",
-      "advanced": "Everything in Standard, plus custom workflows across your tools and lead scoring."
+      "lean": "One workflow automated end to end, such as lead follow-up, invoice reminders or booking reminders.",
+      "standard": "Several connected workflows across sales and operations, with routing, reminders and reporting.",
+      "advanced": "Everything in Standard, plus custom workflows across your tools, approval steps, lead scoring and error alerts."
     },
     "faqs": [
       {
+        "q": "What can you automate?",
+        "a": "Lead capture and follow-up, invoicing and payment reminders, client onboarding, appointment booking and reminders, and weekly reporting or data syncing between tools. If a task is repetitive and follows clear rules, it's usually a good candidate."
+      },
+      {
         "q": "Do we need to buy HubSpot?",
         "a": "Not always. We'll recommend the simplest setup that does the job, including tools you already pay for."
+      },
+      {
+        "q": "Zapier, n8n or custom code?",
+        "a": "It depends on how often a workflow runs, how many steps it has and who will maintain it. Our comparison of Zapier, n8n and custom code explains the trade-offs, and we'll recommend one before you commit."
       },
       {
         "q": "Who writes the emails?",
