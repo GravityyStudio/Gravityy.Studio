@@ -1,5 +1,6 @@
 import {
   BarChart3,
+  CalendarCheck,
   Braces,
   Briefcase,
   Columns3,
@@ -37,6 +38,7 @@ export const ADMIN_NAV: NavGroup[] = [
     items: [
       ["Overview", "/admin", LayoutDashboard],
       ["Leads", "/admin/leads", Columns3],
+      ["Bookings", "/admin/bookings", CalendarCheck],
       ["Discovery", "/admin/discovery", Radar],
       ["Outreach", "/admin/outreach", Send],
       ["Clients", "/admin/clients", Users],
