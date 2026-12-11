@@ -34,7 +34,7 @@ export function siteLd({ services, site }: Content) {
         "@id": ORG,
         name: "Gravityy Studio",
         url: SITE,
-        logo: `${SITE}/brand/gravityy-mark-white.png`,
+        logo: { "@type": "ImageObject", url: `${SITE}/brand/gravityy-logo-dark.png`, width: 512, height: 512 },
         image: `${SITE}/opengraph-image`,
         email: site.email,
         description: DESC,
