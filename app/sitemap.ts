@@ -12,6 +12,7 @@ const PAGES: [string, number][] = [
   ["/pricing", 0.9],
   ["/faq", 0.6],
   ["/contact", 0.8],
+  ["/book", 0.7],
   ["/blog", 0.7],
   ["/team", 0.5],
   ["/privacy", 0.2],

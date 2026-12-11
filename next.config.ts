@@ -11,7 +11,7 @@ const CSP = [
   "media-src 'self' blob: https:",
   "font-src 'self' data:",
   `connect-src 'self' ${supabase} ${supabase.replace(/^https/, "wss")} https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.razorpay.com${dev ? " ws:" : ""}`,
-  "frame-src https://*.razorpay.com",
+  "frame-src https://*.razorpay.com https://cal.com https://app.cal.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self' https:",
