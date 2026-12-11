@@ -19,9 +19,12 @@ export default async function HomeHero() {
           <span className="hero-dots absolute inset-0" />
         </div>
 
-        <div className="relative flex flex-col gap-10 px-5 pb-6 pt-[104px] sm:px-8 lg:px-12 lg:pb-8 lg:pt-[120px]">
+        <div className="relative flex flex-col gap-8 px-4 pb-5 pt-[88px] sm:gap-10 sm:px-6 lg:px-8 lg:pb-6 lg:pt-[100px]">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <h1 id="hero-h" className="text-[clamp(56px,calc(25vw-16px),240px)] font-semibold leading-[1.04] tracking-[-0.035em] lg:col-span-8 lg:text-[min(13.4vw,240px)]">
+            <h1
+              id="hero-h"
+              className="text-[clamp(56px,calc(25vw-16px),240px)] font-semibold leading-[1.04] tracking-[-0.035em] lg:col-span-8 lg:text-[min(13.4vw,240px)]"
+            >
               <span className="hero-line">
                 <span>Gravityy</span>
               </span>
