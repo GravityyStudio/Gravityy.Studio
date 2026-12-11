@@ -367,41 +367,18 @@
   mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 80%);
 }
 
-/* Home hero pieces */
-/* round badge whose ring of text turns slowly */
-.spin-badge {
-  background: radial-gradient(circle at 35% 30%, #e9ffb0, rgb(var(--brand-green)) 60%, #8fd400);
-}
-.spin-text {
-  animation: spin 18s linear infinite; /* keyframes below, shared with .logo-spin */
-}
-/* card with a round scoop at its top-left for a badge */
-.notch-card {
-  mask: radial-gradient(circle 33px at 26px 26px, transparent 98%, #000 100%);
-}
-
-/* hero background motion: the photo drifts and zooms slowly, light pools wander, and a faint grid scans down.
-   Transform/opacity only, so it stays on the compositor; the global reduced-motion rule stops all of it. */
-.hero-drift {
-  animation: hero-drift 26s ease-in-out infinite alternate;
-}
-@keyframes hero-drift {
-  from {
-    transform: scale(1.04) translate3d(0, 0, 0);
-  }
-  to {
-    transform: scale(1.14) translate3d(-2%, -1.5%, 0);
-  }
-}
+/* Home hero pieces. Behind: a faint grid, a green scan line sweeping down. In front: the headline words slide in from
+   each side, the centrepiece rises then floats, the work cards fan out. Transform/opacity only; the global
+   reduced-motion rule stops all of it. Entrances use fill "backwards" so hover transitions work once they end. */
 .hero-grid {
   background-image:
-    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
   background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 90% 80% at 70% 30%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 20%, transparent 75%);
 }
 .hero-scan {
-  background: linear-gradient(to bottom, transparent, rgb(var(--brand-green) / 0.18), transparent);
+  background: linear-gradient(to bottom, transparent, rgb(var(--brand-green) / 0.14), transparent);
   height: 30%;
   animation: hero-scan 9s ease-in-out infinite;
 }
@@ -419,21 +396,53 @@
     opacity: 0;
   }
 }
-/* hero cards: rise in one after another (--d), then float gently, out of step with each other */
-.hero-card {
-  animation:
-    hero-card-in 0.9s var(--ease-out) var(--d, 0s) both,
-    hero-float 7s ease-in-out calc(var(--d, 0s) + 0.9s) infinite alternate;
+.hero-in {
+  animation: hero-in 1s var(--ease-out) var(--d, 0s) backwards;
 }
-@keyframes hero-card-in {
+@keyframes hero-in {
   from {
     opacity: 0;
-    transform: translateY(28px) scale(0.97);
+    transform: translate3d(var(--x, 0), var(--y, 28px), 0) scale(0.97);
   }
+}
+.hero-float {
+  animation: hero-float 6s ease-in-out var(--fd, 1s) infinite alternate;
 }
 @keyframes hero-float {
   to {
-    transform: translateY(-8px);
+    transform: translateY(-12px);
+  }
+}
+.hero-fan {
+  transform: rotate(var(--r, 0deg));
+  transform-origin: 20% 100%;
+  transition: transform 0.5s var(--ease-out);
+  animation: hero-fan 1.1s var(--ease-out) var(--d, 0s) backwards;
+}
+@keyframes hero-fan {
+  from {
+    opacity: 0;
+    transform: rotate(0deg) translateY(16px);
+  }
+}
+.hero-fans:hover .hero-fan {
+  transform: rotate(calc(var(--r, 0deg) * 1.7));
+}
+/* centre card: a trapezoid, narrower at the bottom */
+.hero-trap {
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+}
+/* the centrepiece lifts and shrinks a little as the hero scrolls away (browsers with scroll-driven animations) */
+@supports (animation-timeline: view()) {
+  .hero-parallax {
+    animation: hero-parallax linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+  @keyframes hero-parallax {
+    to {
+      transform: translateY(-16%) scale(0.92);
+    }
   }
 }
 
