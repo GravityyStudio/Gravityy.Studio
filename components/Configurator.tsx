@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import { useContent } from "./ContentProvider";
 import { estimateINR, fmtINR, quoteMessage, recommend, type Option, type Scope } from "@/lib/pricing";
 import { approxCurrency, fmtMoney, fromINR } from "@/lib/currency";
+import { USD_CONFIRMED } from "@/lib/billing";
 import { useCurrency } from "@/hooks/useCurrency";
 import { useEnter } from "@/hooks/useEnter";
 import { useUI } from "./Providers";
@@ -61,7 +62,7 @@ export default function Configurator() {
   const toggle = (id: string) => setSel((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
   const quote = () =>
-    openContact(quoteMessage({ services: chosen.map((s) => s.name), scope: scopeO.label, timeline: tlO.label, inr, plan: plan.name, approx: money(inr) }));
+    openContact(quoteMessage({ services: chosen.map((s) => s.name), scope: scopeO.label, timeline: tlO.label, inr, plan: plan.name, approx: USD_CONFIRMED ? money(inr) : undefined }));
 
   return (
     <section ref={ref} id="configurator" aria-labelledby="config-h" className="bg-surface py-[clamp(56px,8vh,96px)]">
@@ -102,7 +103,7 @@ export default function Configurator() {
 
           <aside aria-label="Estimate" data-enter className="flex flex-col gap-6 rounded-card bg-bg p-7 sm:p-9 lg:sticky lg:top-28 lg:col-span-5">
             <p aria-live="polite" aria-atomic="true" className="sr-only">
-              {`Estimate ${fmtINR(inr)}, ${usd(inr)}. Recommended plan: ${plan.name}.`}
+              {`Estimate ${fmtINR(inr)}${USD_CONFIRMED ? `, ${usd(inr)}` : ""}. Recommended plan: ${plan.name}.`}
             </p>
             <div className="flex flex-col gap-3">
               <p aria-hidden="true" className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -111,7 +112,7 @@ export default function Configurator() {
                   format={fmtINR}
                   className="text-[clamp(30px,3.6vw,42px)] font-semibold leading-none tracking-[-0.02em] tabular-nums"
                 />
-                <AnimatedNumber value={inr} format={usd} className="text-[18px] text-muted" />
+                {USD_CONFIRMED && <AnimatedNumber value={inr} format={usd} className="text-[18px] text-muted" />}
               </p>
               <p className="text-[15px] text-muted">
                 {sel.length
