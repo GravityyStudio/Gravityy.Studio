@@ -53,3 +53,11 @@ export function sumMoney(rows: { currency: string; minor: number }[]) {
       .join(" + ") || "—"
   );
 }
+
+/** "₹14,999 per project + 18% GST" for an active, confirmed plan; null when missing or a placeholder price. */
+export const planPriceText = (plans: Plan[], id: string) => {
+  const p = plans.find((x) => x.id === id && x.active);
+  if (!p || isPlaceholderPrice(p)) return null;
+  const tax = p.gst_rate > 0 ? ` + ${Math.round(p.gst_rate * 100)}% GST` : "";
+  return `${formatMinor(p.amount_minor, p.currency)}${p.interval === "month" ? " per month" : " per project"}${tax}`;
+};

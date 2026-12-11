@@ -8,6 +8,7 @@ import JsonLd from "@/components/JsonLd";
 import { cmsPageMeta, getContent } from "@/lib/content";
 import Link from "next/link";
 import { breadcrumbLd, offersLd } from "@/lib/seo";
+import { planPriceText } from "@/lib/billing";
 
 const GUIDES: [string, string][] = [
   ["/blog/website-cost-india", "How much does a website cost?"],
@@ -19,10 +20,20 @@ export const generateMetadata = () => cmsPageMeta("pricing", "/pricing");
 
 export default async function PricingPage() {
   const { pages, plans } = await getContent();
+  const build = planPriceText(plans, "build-in");
+  const grow = planPriceText(plans, "grow-in");
   return (
     <main id="main">
       <JsonLd data={[breadcrumbLd([["Pricing", "/pricing"]]), offersLd(plans)]} />
       <PageHero crumbs={[["Pricing", "/pricing"]]} title={pages.pricing.title} lede={pages.pricing.lede} />
+      {build && grow && (
+        <div className="container-x pb-2">
+          <p className="max-w-[70ch] text-[17px] leading-relaxed text-muted">
+            In India, a website build starts at {build} and the monthly Grow plan at {grow}. Clients outside India are quoted in USD on request. Every project
+            gets a fixed price before work starts.
+          </p>
+        </div>
+      )}
       <HomePricing />
       <Configurator />
       <section aria-labelledby="guides-h" className="container-x py-12">
