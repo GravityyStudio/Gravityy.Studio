@@ -20,19 +20,28 @@ const text = (a: Answer) => {
 // Cal.com → signature-verified webhook → lead in the CRM (Postgres) → alert email to the studio.
 export async function POST(req: Request) {
   const secret = process.env.CAL_WEBHOOK_SECRET;
-  if (!secret) return NextResponse.json({ error: "Cal.com webhooks not configured" }, { status: 503 });
+  if (!secret) {
+    console.warn("[cal] rejected: CAL_WEBHOOK_SECRET is not set");
+    return NextResponse.json({ error: "Cal.com webhooks not configured" }, { status: 503 });
+  }
 
   const raw = await req.text(); // raw body: required for the signature
-  if (!verifyCalSignature(raw, req.headers.get("x-cal-signature-256"), secret)) {
+  const sig = req.headers.get("x-cal-signature-256");
+  if (!verifyCalSignature(raw, sig, secret)) {
+    console.warn(`[cal] rejected: ${sig ? "signature does not match CAL_WEBHOOK_SECRET" : "no X-Cal-Signature-256 header"}`);
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   }
 
   const { triggerEvent, payload: b = {} } = JSON.parse(raw) as { triggerEvent?: string; payload?: Booking };
+  console.info(`[cal] received ${triggerEvent ?? "no triggerEvent"}`);
   if (triggerEvent !== "BOOKING_CREATED") return NextResponse.json({ received: true, result: "ignored" });
 
   const who = b.attendees?.[0] ?? {};
   const email = (who.email ?? text(b.responses?.email)).toLowerCase();
-  if (!email) return NextResponse.json({ received: true, result: "no attendee email" });
+  if (!email) {
+    console.warn("[cal] skipped: booking has no attendee email");
+    return NextResponse.json({ received: true, result: "no attendee email" });
+  }
   const name = who.name ?? text(b.responses?.name);
 
   // Every booking question except the ones already captured, e.g. "purpose: New website".
@@ -63,5 +72,6 @@ export async function POST(req: Request) {
   } catch (e) {
     console.error("[cal] alert email failed:", e instanceof Error ? e.message : e);
   }
+  console.info("[cal] lead created");
   return NextResponse.json({ received: true, result: "lead created" });
 }
