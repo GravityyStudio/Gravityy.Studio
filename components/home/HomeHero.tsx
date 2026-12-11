@@ -56,7 +56,7 @@ export default async function HomeHero() {
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <Link
-                    href="/contact#project"
+                    href="/book"
                     className="inline-flex min-h-[44px] items-center gap-3 rounded-pill bg-[rgb(var(--ink))] pl-5 pr-4 text-[15px] font-medium text-white transition-colors hover:bg-[rgb(var(--brand-green))] hover:text-[rgb(var(--ink))]"
                   >
                     Let&rsquo;s talk <span aria-hidden="true" className="h-2 w-2 rounded-full bg-current" />
