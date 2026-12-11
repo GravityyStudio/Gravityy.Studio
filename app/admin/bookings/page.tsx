@@ -20,7 +20,7 @@ const answer = (v: unknown) =>
 // Booking-form answers worth showing (purpose, notes, phone…), without the ones already in the card header.
 const answers = (b: CalBooking) =>
   Object.entries(b.bookingFieldsResponses ?? {})
-    .filter(([k]) => !["name", "email", "guests", "location", "rescheduleReason"].includes(k))
+    .filter(([k]) => !["name", "email", "displayEmail", "guests", "location", "rescheduleReason"].includes(k))
     .map(([k, v]) => [k, answer(v)] as const)
     .filter(([, v]) => v);
 
@@ -103,12 +103,24 @@ export default async function BookingsPage({ searchParams }: { searchParams: Pro
   await requireAdmin();
   const { done, error } = await searchParams;
 
-  let pending: CalBooking[] = [];
-  let upcoming: CalBooking[] = [];
+  const pending: CalBooking[] = [];
+  const upcoming: CalBooking[] = [];
   let loadError = "";
   if (calConfigured()) {
     try {
-      [pending, upcoming] = await Promise.all([listBookings("unconfirmed"), listBookings("upcoming")]);
+      // Cal.com lists a request awaiting approval under "upcoming" as well as (or instead of) "unconfirmed", so merge
+      // both and sort each booking by its own status rather than by the list it came from.
+      const [unconfirmed, next] = await Promise.all([listBookings("unconfirmed"), listBookings("upcoming")]);
+      const count = (l: CalBooking[]) => l.map((b) => b.status).join(",") || "none";
+      console.info(`[bookings] cal.com unconfirmed=[${count(unconfirmed)}] upcoming=[${count(next)}]`);
+      const all = new Map([...unconfirmed, ...next].map((b) => [b.uid, b]));
+      for (const b of all.values()) {
+        if (b.status === "accepted") upcoming.push(b);
+        else if (b.status === "pending" || b.status === "awaiting_host") pending.push(b);
+      }
+      const byStart = (a: CalBooking, b: CalBooking) => a.start.localeCompare(b.start);
+      pending.sort(byStart);
+      upcoming.sort(byStart);
     } catch (e) {
       loadError = e instanceof Error ? e.message : "Cal.com did not respond";
     }
@@ -139,7 +151,7 @@ export default async function BookingsPage({ searchParams }: { searchParams: Pro
         !loadError && (
           <>
             <Section title="Waiting for approval" items={pending} pending empty="No requests waiting." />
-            <Section title="Upcoming calls" items={upcoming.filter((b) => b.status === "accepted")} empty="No upcoming calls." />
+            <Section title="Upcoming calls" items={upcoming} empty="No upcoming calls." />
           </>
         )
       )}
