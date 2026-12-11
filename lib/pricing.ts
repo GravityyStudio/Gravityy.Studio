@@ -36,6 +36,6 @@ export const fmtUSD = (n: number) => "$" + (n < 1000 ? Math.round(n) : Math.roun
 export const toUSD = (inr: number, rate = USD_RATE) => inr / rate;
 
 /** `approx`: the estimate in the visitor's currency, already formatted ("$2,200", "£1,750"). */
-export function quoteMessage(o: { services: string[]; scope: string; timeline: string; inr: number; plan: string; approx: string }) {
-  return `Hi Gravityy team,\n\nI'd like a quote for:\n- Services: ${o.services.join(", ")}\n- Scope: ${o.scope}\n- Timeline: ${o.timeline}\n- Configurator estimate: ${fmtINR(o.inr)} (≈ ${o.approx})\n- Suggested plan: ${o.plan}\n\nAbout the project:\n`;
+export function quoteMessage(o: { services: string[]; scope: string; timeline: string; inr: number; plan: string; approx?: string }) {
+  return `Hi Gravityy team,\n\nI'd like a quote for:\n- Services: ${o.services.join(", ")}\n- Scope: ${o.scope}\n- Timeline: ${o.timeline}\n- Configurator estimate: ${fmtINR(o.inr)}${o.approx ? ` (≈ ${o.approx})` : ""}\n- Suggested plan: ${o.plan}\n\nAbout the project:\n`;
 }
