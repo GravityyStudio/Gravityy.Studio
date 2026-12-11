@@ -2,7 +2,7 @@ import { Check, UserRound } from "lucide-react";
 import { LogoIcon } from "@/components/ui/Logo";
 
 /**
- * Two cards: aftercare (30 days of support after every launch, as the site states) and marketing automation (one of
+ * Two cards: aftercare (30 days of support after every launch, as the site states) and business automation (one of
  * the services). Each has an illustration on top: status pills over a green panel with the logo, and contacts
  * funnelling into the logo and out as new leads. The illustrations are decorative.
  */
@@ -61,10 +61,10 @@ export default function CareCards() {
             </span>
           </div>
           <div className="flex flex-1 flex-col gap-3 p-7">
-            <p className="eyebrow">Marketing automation</p>
+            <p className="eyebrow">Business automation</p>
             <h3 className="text-[clamp(26px,2.6vw,36px)] font-semibold leading-[1.05] tracking-[-0.03em]">Leads that follow up on themselves.</h3>
             <p className="max-w-[44ch] text-[16px] text-muted">
-              Lead capture, nurture sequences and follow-ups that run without anyone pressing send, connected to your CRM.
+              Lead follow-up, invoice reminders and onboarding that run without anyone pressing send, connected to your CRM.
             </p>
             <p className="mt-auto text-[14px] text-muted">Ask about it on your first call.</p>
           </div>
