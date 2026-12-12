@@ -15,7 +15,10 @@
   ],
   "social": [
     { "label": "LinkedIn", "href": "https://www.linkedin.com" },
-    { "label": "Instagram", "href": "https://www.instagram.com/gravityy.studio" }
+    { "label": "Instagram", "href": "https://www.instagram.com/gravityy.studio" },
+    { "label": "GitHub", "href": "https://github.com/GravityyStudio" },
+    { "label": "Facebook", "href": "https://www.facebook.com/profile.php?id=61597615255094" },
+    { "label": "WhatsApp", "href": "https://wa.me/919556673496" }
   ],
   "email": "sales@gravityystudio.com",
   "clientLoginHref": "/login"
