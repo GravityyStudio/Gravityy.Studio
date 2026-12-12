@@ -1,5 +1,6 @@
 import Image from "next/image";
 import mark from "@/public/brand/gravityy-mark-white.png";
+import logo from "@/public/brand/gravityy-logo-full.png";
 import { TIMELINES, fmtDate, money, totals, type Doc } from "@/lib/docs";
 
 // The quotation / invoice template as one A4 sheet (794 × 1123 px at 96 dpi). Fixed light colours: it is a
@@ -43,13 +44,7 @@ export default function DocSheet({ doc, gstin }: { doc: Doc; gstin?: string }) {
 
       <div className="relative flex-1 px-12 pt-8">
         <div className="flex items-start justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <Image src={mark} alt="" aria-hidden="true" className="h-[52px] w-auto" style={onWhite} />
-            <div>
-              <p className="font-display text-[32px] font-bold leading-none tracking-[0.02em]">GRAVITYY</p>
-              <p className="mt-1.5 text-center text-[13px] font-semibold tracking-[1.1em]">STUDIO</p>
-            </div>
-          </div>
+          <Image src={logo} alt="Gravityy Studio" priority className="h-[64px] w-auto" />
           <div className="text-right">
             <h1 className="font-display text-[34px] font-bold leading-none tracking-[-0.01em]">{quote ? "QUOTATION" : "INVOICE"}</h1>
             <div className="ml-auto mt-2 h-[4px] w-full" style={{ background: LIME }} />

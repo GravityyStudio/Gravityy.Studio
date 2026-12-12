@@ -35,7 +35,7 @@ export default async function DocumentView({
           <h1 className="mt-1 text-2xl font-medium tracking-[-0.02em]">{doc.number}</h1>
           <p className="mt-1 text-sm text-muted">
             <span className="capitalize">{doc.status}</span>
-            {doc.sent_at ? ` · sent ${fmtDate(doc.sent_at.slice(0, 10))}` : " · not sent yet"}
+            {doc.sent_at ? ` · emailed to the client ${fmtDate(doc.sent_at.slice(0, 10))}` : " · not emailed yet: press Send to client"}
             {doc.quote_id && (
               <>
                 {" · "}
@@ -80,7 +80,7 @@ export default async function DocumentView({
         <form action={setDocumentStatus} className="flex items-center gap-2">
           <input type="hidden" name="id" value={doc.id} />
           <label htmlFor="status" className="text-muted">
-            Status
+            Mark as (changes the label only, sends nothing)
           </label>
           <select id="status" name="status" defaultValue={doc.status} className="rounded-xl border border-[rgb(var(--line-strong))] bg-transparent px-2 py-1.5">
             {STATUSES.map((s) => (
@@ -89,7 +89,7 @@ export default async function DocumentView({
               </option>
             ))}
           </select>
-          <button className="btn btn-ghost">Update</button>
+          <button className="btn btn-ghost">Save status</button>
         </form>
       </div>
       <div className="overflow-x-auto rounded-[20px] bg-[#e9e9e4] p-6">
