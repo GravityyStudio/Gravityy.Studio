@@ -10,6 +10,7 @@ import { useEnter } from "@/hooks/useEnter";
 import { useUI } from "./Providers";
 import AnimatedNumber from "./ui/AnimatedNumber";
 import Button from "./ui/Button";
+import Link from "./ui/SmartLink";
 
 function Options({ legend, opts, value, onPick }: { legend: string; opts: Option[]; value: string; onPick: (id: string) => void }) {
   return (
@@ -62,7 +63,16 @@ export default function Configurator() {
   const toggle = (id: string) => setSel((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
   const quote = () =>
-    openContact(quoteMessage({ services: chosen.map((s) => s.name), scope: scopeO.label, timeline: tlO.label, inr, plan: plan.name, approx: USD_CONFIRMED ? money(inr) : undefined }));
+    openContact(
+      quoteMessage({
+        services: chosen.map((s) => s.name),
+        scope: scopeO.label,
+        timeline: tlO.label,
+        inr,
+        plan: plan.name,
+        approx: USD_CONFIRMED ? money(inr) : undefined,
+      }),
+    );
 
   return (
     <section ref={ref} id="configurator" aria-labelledby="config-h" className="bg-surface py-[clamp(56px,8vh,96px)]">
@@ -128,6 +138,14 @@ export default function Configurator() {
             <Button variant="accent" onClick={quote} disabled={!sel.length} className="w-full">
               Book a consultation
             </Button>
+            {sel.length > 0 && (
+              <Link
+                href={`/quote?s=${sel.join(",")}&scope=${scope}&tl=${timeline}`}
+                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-line text-[15px] transition-colors hover:border-fg/50"
+              >
+                Download quotation (PDF)
+              </Link>
+            )}
           </aside>
         </div>
       </div>
