@@ -45,7 +45,8 @@ export const ADMIN_NAV: NavGroup[] = [
       ["Subscriptions", "/admin/subscriptions", Repeat],
       ["Projects", "/admin/projects", FolderKanban],
       ["Tickets & requests", "/admin/tickets", LifeBuoy],
-      ["Invoices", "/admin/invoices", Receipt],
+      ["Quotes & invoices", "/admin/documents", FileText],
+      ["Payments", "/admin/invoices", Receipt],
     ],
   },
   {

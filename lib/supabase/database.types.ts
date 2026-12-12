@@ -441,6 +441,80 @@ export type Database = {
           },
         ]
       }
+      documents: {
+        Row: {
+          client: Json
+          created_at: string
+          created_by: string | null
+          currency: string
+          due_on: string | null
+          id: string
+          issued_on: string
+          items: Json
+          kind: string
+          notes: string | null
+          number: string
+          project: string | null
+          quote_id: string | null
+          sent_at: string | null
+          status: string
+          tax_rate: number
+          timeline: string
+          token: string
+          updated_at: string
+        }
+                Insert: {
+          client?: Json
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          due_on?: string | null
+          id?: string
+          issued_on?: string
+          items?: Json
+          kind: string
+          notes?: string | null
+          number: string
+          project?: string | null
+          quote_id?: string | null
+          sent_at?: string | null
+          status?: string
+          tax_rate?: number
+          timeline?: string
+          token?: string
+          updated_at?: string
+        }
+        Update: {
+          client?: Json
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          due_on?: string | null
+          id?: string
+          issued_on?: string
+          items?: Json
+          kind?: string
+          notes?: string | null
+          number?: string
+          project?: string | null
+          quote_id?: string | null
+          sent_at?: string | null
+          status?: string
+          tax_rate?: number
+          timeline?: string
+          token?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "documents_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "documents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       email_events: {
         Row: {
           contact_id: string | null

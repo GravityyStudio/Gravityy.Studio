@@ -558,6 +558,24 @@ html.lenis body {
   }
 }
 
+/* Quotation / invoice sheet (components/docs/DocSheet): one A4 page, colours kept when saved as PDF. */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  .doc-sheet {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+  }
+  .doc-print-root {
+    padding: 0 !important;
+  }
+}
+
 /* App screens (portal / admin / checkout): soft rise-in */
 .rise {
   animation: rise 0.3s var(--ease) both;
