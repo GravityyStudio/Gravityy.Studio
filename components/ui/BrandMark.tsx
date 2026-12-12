@@ -1,8 +1,10 @@
-import Image from "next/image";
-import white from "@/public/brand/gravityy-mark-white.png";
+import { LogoIcon } from "./Logo";
 
-/** Logo mark. The site is dark only, so just the white mark is loaded. */
-export default function BrandMark({ height = 24, priority }: { height?: number; priority?: boolean }) {
-  const width = Math.round((height * 472) / 320);
-  return <Image src={white} alt="Gravityy Studio" width={width} height={height} priority={priority} className="w-auto" style={{ height }} />;
+/** Logo mark (vector): follows the text colour, so it is black in light mode and white in dark mode. */
+export default function BrandMark({ height = 24 }: { height?: number; priority?: boolean }) {
+  return (
+    <span className="inline-flex shrink-0 text-fg" style={{ height }}>
+      <LogoIcon className="h-full w-auto" title="Gravityy Studio" />
+    </span>
+  );
 }
