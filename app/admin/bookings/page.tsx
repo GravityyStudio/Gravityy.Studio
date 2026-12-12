@@ -108,13 +108,9 @@ export default async function BookingsPage({ searchParams }: { searchParams: Pro
   let loadError = "";
   if (calConfigured()) {
     try {
-      // Cal.com lists a request awaiting approval under "upcoming" as well as (or instead of) "unconfirmed", so merge
-      // both and sort each booking by its own status rather than by the list it came from.
-      const [unconfirmed, next] = await Promise.all([listBookings("unconfirmed"), listBookings("upcoming")]);
-      const count = (l: CalBooking[]) => l.map((b) => b.status).join(",") || "none";
-      console.info(`[bookings] cal.com unconfirmed=[${count(unconfirmed)}] upcoming=[${count(next)}]`);
-      const all = new Map([...unconfirmed, ...next].map((b) => [b.uid, b]));
-      for (const b of all.values()) {
+      const all = await listBookings();
+      console.info(`[bookings] cal.com statuses=[${all.map((b) => b.status).join(",") || "none"}]`);
+      for (const b of all) {
         if (b.status === "accepted") upcoming.push(b);
         else if (b.status === "pending" || b.status === "awaiting_host") pending.push(b);
       }
