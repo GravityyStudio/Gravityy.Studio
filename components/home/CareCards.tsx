@@ -34,19 +34,30 @@ export default function CareCards() {
         <article className="flex flex-col overflow-hidden rounded-[var(--r-lg)] bg-surface">
           <div
             aria-hidden="true"
-            className="relative flex h-[260px] flex-col items-center justify-center gap-3 bg-[linear-gradient(180deg,transparent_0%,rgb(var(--brand-green)/0.9)_45%,rgb(var(--brand-green)/0.9)_60%,transparent_100%)]"
+            className="relative flex h-[260px] flex-col items-center justify-center gap-2 bg-[linear-gradient(180deg,transparent_0%,rgb(var(--brand-green)/0.9)_45%,rgb(var(--brand-green)/0.9)_60%,transparent_100%)]"
           >
-            <span className={`${pill} opacity-50`}>
-              <Check size={14} /> Security scan · Running
+            {/* the lockup stays put; the three statuses come in one after another, hold, and go round again */}
+            <span className="flex items-center gap-2.5 font-display text-[clamp(22px,2.2vw,28px)] font-semibold tracking-[-0.035em] text-[rgb(var(--ink))]">
+              <LogoIcon className="h-[1.1em] w-auto" /> Gravityy Studio
             </span>
-            <span className="flex items-center gap-2 text-[20px] font-semibold tracking-[0.12em] text-[rgb(var(--ink))]">
-              <LogoIcon className="h-7 w-auto" /> GRAVITYY
-            </span>
-            <span className={pill}>
-              <Check size={14} className="text-[rgb(var(--brand-green-ink))]" /> Support · Answered
-            </span>
-            <span className={pill}>
-              <Check size={14} className="text-[rgb(var(--brand-green-ink))]" /> Hosting · Live
+            <span className="mt-2 flex flex-col items-center gap-2.5">
+              {[
+                ["Security scan", "Running", true],
+                ["Support", "Answered", false],
+                ["Hosting", "Live", false],
+              ].map(([k, v, busy], i) => (
+                <span key={k as string} className={`${pill} pill-cycle`} style={{ animationDelay: `${i * 0.45}s` }}>
+                  {busy ? (
+                    <span className="relative grid h-3.5 w-3.5 place-items-center">
+                      <span className="absolute h-2 w-2 animate-ping rounded-full bg-[rgb(var(--brand-green-ink))] opacity-60" />
+                      <span className="h-2 w-2 rounded-full bg-[rgb(var(--brand-green-ink))]" />
+                    </span>
+                  ) : (
+                    <Check size={14} className="text-[rgb(var(--brand-green-ink))]" />
+                  )}
+                  {k} · {v}
+                </span>
+              ))}
             </span>
           </div>
           <div className="flex flex-1 flex-col gap-3 p-7">
@@ -63,7 +74,7 @@ export default function CareCards() {
           </div>
         </article>
 
-        <article className="flex flex-col overflow-hidden rounded-[var(--r-lg)] bg-surface">
+        <article className="beam flex flex-col overflow-hidden rounded-[var(--r-lg)] bg-surface">
           <div aria-hidden="true" className="relative flex h-[260px] flex-col items-center justify-end gap-2 pb-6">
             <span className="absolute inset-x-[18%] top-6 h-[150px] bg-[linear-gradient(180deg,rgb(var(--brand-green)/0.08),rgb(var(--brand-green)/0.5))] [clip-path:polygon(0_0,100%_0,58%_100%,42%_100%)]" />
             <span className="absolute inset-x-[22%] top-8 flex justify-between">
