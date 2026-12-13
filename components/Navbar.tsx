@@ -47,7 +47,7 @@ const MORE: NavLink[] = [
   { label: "Blog", href: "/blog", icon: BookOpen },
   { label: "FAQ", href: "/faq", icon: CircleHelp },
 ];
-const CTA = { label: "Start a project", href: "/contact#project" };
+const CTA = { label: "Join us", href: "/contact#project" };
 
 /**
  * Header. At the top of a page: the logo, the links spread in a transparent bar, the theme switch (Light / Dark /
@@ -124,29 +124,29 @@ export default function Navbar() {
           </ul>
           <div className="flex items-center gap-2 lg:justify-self-end">
             <ThemeSwitch className={`hidden lg:inline-flex ${ink}`} />
-            {!viewer.signedIn ? (
-              <Link
-                href={site.clientLoginHref}
-                className={`hidden min-h-[44px] items-center whitespace-nowrap rounded-pill px-3 text-[15px] transition-opacity hover:opacity-60 xl:inline-flex ${ink}`}
-              >
-                <LogIn size={16} aria-hidden="true" className="mr-1.5" />
-                Client login
-              </Link>
-            ) : (
-              <Link
-                href={viewer.href}
-                className={`hidden min-h-[44px] items-center whitespace-nowrap rounded-pill px-3 text-[15px] transition-opacity hover:opacity-60 xl:inline-flex ${ink}`}
-              >
-                <LayoutDashboard size={16} aria-hidden="true" className="mr-1.5" />
-                Dashboard<span className="sr-only">, signed in as {viewer.name}</span>
-              </Link>
-            )}
-            <Link
-              href={CTA.href}
-              className={`inline-flex min-h-[44px] items-center whitespace-nowrap rounded-pill px-5 text-[15px] font-medium transition-colors duration-200 hover:bg-[rgb(var(--accent))] hover:text-[rgb(var(--ink))] max-sm:px-4 max-sm:text-[14px] ${ctaCls} ${condensed ? "max-lg:bg-[rgb(var(--nav-ink))] max-lg:text-[rgb(var(--nav-pill))]" : ""}`}
+            {/* Sign in / Join us as one two-way toggle: the filled half follows the pointer */}
+            <div
+              className={`group/tog flex items-center xl:rounded-pill xl:border xl:p-1 ${overDark ? "xl:border-white/25" : "xl:border-[rgb(var(--ink)/0.15)]"}`}
             >
-              {CTA.label}
-            </Link>
+              <Link
+                href={viewer.signedIn ? viewer.href : site.clientLoginHref}
+                className={`hidden min-h-[40px] items-center whitespace-nowrap rounded-pill px-4 text-[15px] transition-colors duration-200 xl:inline-flex ${ink} ${overDark ? "hover:bg-white hover:text-[rgb(var(--ink))]" : "hover:bg-[rgb(var(--ink))] hover:text-white"}`}
+              >
+                {viewer.signedIn ? (
+                  <LayoutDashboard size={16} aria-hidden="true" className="mr-1.5" />
+                ) : (
+                  <LogIn size={16} aria-hidden="true" className="mr-1.5" />
+                )}
+                {viewer.signedIn ? "Dashboard" : "Sign in"}
+                {viewer.signedIn && <span className="sr-only">, signed in as {viewer.name}</span>}
+              </Link>
+              <Link
+                href={CTA.href}
+                className={`inline-flex min-h-[44px] items-center whitespace-nowrap rounded-pill px-5 text-[15px] font-medium transition-colors duration-200 hover:bg-[rgb(var(--accent))] hover:text-[rgb(var(--ink))] max-sm:px-4 max-sm:text-[14px] xl:min-h-[40px] ${ctaCls} ${overDark ? "xl:group-has-[a:first-child:hover]/tog:bg-transparent xl:group-has-[a:first-child:hover]/tog:text-white" : "xl:group-has-[a:first-child:hover]/tog:bg-transparent xl:group-has-[a:first-child:hover]/tog:text-[rgb(var(--ink))]"} ${condensed ? "max-lg:bg-[rgb(var(--nav-ink))] max-lg:text-[rgb(var(--nav-pill))]" : ""}`}
+              >
+                {CTA.label}
+              </Link>
+            </div>
             <button
               ref={toggle}
               type="button"
@@ -223,7 +223,7 @@ export default function Navbar() {
               </Link>
               <Link href={viewer.signedIn ? viewer.href : site.clientLoginHref} onClick={close} className="btn btn-ghost gap-2">
                 {viewer.signedIn ? <LayoutDashboard size={18} aria-hidden="true" /> : <LogIn size={18} aria-hidden="true" />}
-                {viewer.signedIn ? "Dashboard" : "Client login"}
+                {viewer.signedIn ? "Dashboard" : "Sign in"}
               </Link>
             </div>
           </m.div>

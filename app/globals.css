@@ -364,7 +364,7 @@
 }
 
 /* ---- Reference-style pieces ---- */
-/* small mono label with a green star, above section headings */
+/* small mono label above section headings */
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -373,11 +373,6 @@
   font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-.eyebrow::before {
-  content: "»1";
-  color: rgb(var(--brand-green-ink));
-  font-size: 13px;
 }
 
 /* work folders: frosted front panel with a tab rising from its top-left edge */

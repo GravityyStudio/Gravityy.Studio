@@ -6,6 +6,26 @@ import { LogoIcon } from "@/components/ui/Logo";
  * the services). Each has an illustration on top: status pills over a green panel with the logo, and contacts
  * funnelling into the logo and out as new leads. The illustrations are decorative.
  */
+// illustrated contacts (not real people): background, skin, hair
+const AVATARS = [
+  { bg: "#b2f911", skin: "#c68a5e", hair: "#1d1d1d" },
+  { bg: "#ffd166", skin: "#f1c27d", hair: "#5a3825" },
+  { bg: "#8ecae6", skin: "#8d5524", hair: "#111111" },
+  { bg: "#f4a6c0", skin: "#e0ac69", hair: "#a0522d" },
+  { bg: "#cdb4db", skin: "#ffdbac", hair: "#2b2b2b" },
+];
+
+function Avatar({ bg, skin, hair, top }: { bg: string; skin: string; hair: string; top: number }) {
+  return (
+    <svg viewBox="0 0 36 36" className="h-9 w-9 rounded-full shadow ring-2 ring-white" style={{ marginTop: top }}>
+      <circle cx="18" cy="18" r="18" fill={bg} />
+      <path d="M5 36c1-8 6-12 13-12s12 4 13 12z" fill="#262626" />
+      <circle cx="18" cy="15" r="7" fill={skin} />
+      <path d="M11 14c0-5 3-8 7-8s7 3 7 8c-2-2-4-3-7-3s-5 1-7 3z" fill={hair} />
+    </svg>
+  );
+}
+
 export default function CareCards() {
   const pill = "flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] text-[rgb(var(--ink))] shadow-[0_6px_20px_rgb(0_0_0/0.08)]";
   return (
@@ -47,10 +67,8 @@ export default function CareCards() {
           <div aria-hidden="true" className="relative flex h-[260px] flex-col items-center justify-end gap-2 pb-6">
             <span className="absolute inset-x-[18%] top-6 h-[150px] bg-[linear-gradient(180deg,rgb(var(--brand-green)/0.08),rgb(var(--brand-green)/0.5))] [clip-path:polygon(0_0,100%_0,58%_100%,42%_100%)]" />
             <span className="absolute inset-x-[22%] top-8 flex justify-between">
-              {[0, 1, 2, 3, 4].map((n) => (
-                <span key={n} className="grid h-9 w-9 place-items-center rounded-full bg-white shadow" style={{ marginTop: (n % 2) * 26 }}>
-                  <UserRound size={16} />
-                </span>
+              {AVATARS.map((a, n) => (
+                <Avatar key={n} {...a} top={(n % 2) * 26} />
               ))}
             </span>
             <span className="relative grid h-14 w-14 place-items-center rounded-full bg-[rgb(var(--ink))] text-white">
