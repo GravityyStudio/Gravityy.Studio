@@ -13,11 +13,20 @@ export const metadata = { title: "Checkout", robots: { index: false, follow: fal
 
 export default async function CheckoutPage({ searchParams }: { searchParams: Promise<{ plan?: string; cancelled?: string }> }) {
   const { plan: planId = "", cancelled } = await searchParams;
-  const { supabase, profile } = await requireUser(`/pricing/checkout?plan=${encodeURIComponent(planId)}`);
+  const { supabase, user, profile } = await requireUser(`/pricing/checkout?plan=${encodeURIComponent(planId)}`);
   // Price from plans (server-side): the summary below is exactly what the provider will charge.
   const { data: plan } = await supabase.from("plans").select("*").eq("id", planId).eq("active", true).maybeSingle<Plan>();
   if (!plan || isPlaceholderPrice(plan)) notFound();
   const t = planTotals(plan);
+  const today = new Date().toISOString().slice(0, 10);
+  const { data: onIt } = await supabase
+    .from("subscriptions")
+    .select("current_period_end")
+    .eq("client_id", user.id)
+    .eq("plan_id", plan.id)
+    .eq("status", "active")
+    .or(`current_period_end.is.null,current_period_end.gte.${today}`)
+    .maybeSingle<{ current_period_end: string | null }>();
   const provider = providerFor(plan.region);
   const card = Object.values((await getContent()).pricing)
     .flat()
@@ -47,7 +56,11 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
           )}
         </section>
 
-        <aside aria-label="Order summary" className="glass rise flex h-fit flex-col gap-6 rounded-card border border-line p-7 sm:p-10" style={{ animationDelay: "100ms" }}>
+        <aside
+          aria-label="Order summary"
+          className="glass rise flex h-fit flex-col gap-6 rounded-card border border-line p-7 sm:p-10"
+          style={{ animationDelay: "100ms" }}
+        >
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">Order summary</p>
           <dl className="flex flex-col gap-3 text-[15px]">
             <div className="flex justify-between gap-4">
@@ -66,11 +79,26 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
             </div>
           </dl>
           {cancelled && <p className="text-sm text-muted">Payment was cancelled. You can try again whenever you&apos;re ready.</p>}
-          <PayButton planId={plan.id} label={`Pay ${formatMinor(t.total, plan.currency)}`} />
+          {onIt ? (
+            <div className="flex flex-col gap-3">
+              <p className="text-[15px]">
+                You&apos;re already on {plan.name}
+                {onIt.current_period_end ? `, paid through ${new Date(onIt.current_period_end).toLocaleDateString("en-IN", { dateStyle: "medium" })}` : ""}.
+              </p>
+              <Link
+                href="/portal/billing"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-line px-4 text-sm font-medium hover:bg-raised"
+              >
+                Go to Plan &amp; billing
+              </Link>
+            </div>
+          ) : (
+            <PayButton planId={plan.id} label={`Pay ${formatMinor(t.total, plan.currency)}`} />
+          )}
           <p className="flex items-start gap-2 text-[13px] leading-relaxed text-muted">
             <ShieldCheck size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
-            Secure payment via {provider === "razorpay" ? "Razorpay (cards, UPI, netbanking · INR)" : "Stripe (cards · USD)"}. Signed in as {profile.email}. Your invoice is emailed and
-            appears in your portal once payment is confirmed.
+            Secure payment via {provider === "razorpay" ? "Razorpay (cards, UPI, netbanking · INR)" : "Stripe (cards · USD)"}. Signed in as {profile.email}.
+            Your invoice is emailed and appears in your portal once payment is confirmed.
           </p>
         </aside>
       </div>

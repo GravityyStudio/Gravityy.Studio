@@ -1,4 +1,6 @@
 import { audit } from "./audit";
+import { sendInvoiceEmail } from "./email";
+import { SITE } from "./seo";
 import { dueNow, totals, type Doc } from "./docs";
 import { createSupabaseService } from "./supabase/service";
 
@@ -64,7 +66,7 @@ export async function createDocOrder(token: string) {
  */
 export async function markDocPaid(orderId: string, paymentId: string, amountPaid?: number) {
   const db = createSupabaseService();
-  const { data: row } = await db.from("document_payments").select("id, document_id, amount_minor, status").eq("order_id", orderId).maybeSingle();
+  const { data: row } = await db.from("document_payments").select("id, document_id, stage, amount_minor, status").eq("order_id", orderId).maybeSingle();
   if (!row) return "unknown" as const;
   if (row.status === "paid") return "duplicate" as const;
   if (amountPaid !== undefined && amountPaid < row.amount_minor) {
@@ -85,5 +87,58 @@ export async function markDocPaid(orderId: string, paymentId: string, amountPaid
   const status = paid >= totals(doc).total ? "paid" : doc.status === "draft" || doc.status === "sent" ? "accepted" : doc.status;
   if (status !== doc.status) await db.from("documents").update({ status }).eq("id", doc.id);
   await audit(db, null, "payment", "documents", doc.id, { provider: "razorpay", payment: paymentId, amount: row.amount_minor, paid_rupees: paid });
+  await docInvoice(db, doc, row.stage as "advance" | "balance", row.amount_minor, paymentId);
   return "recorded" as const;
+}
+
+/**
+ * A paid advance or balance gets its own invoice: listed in the admin Invoices page, in the client's portal when their
+ * account email matches the document's, and emailed to the client (owner-approved). The amount includes GST, so the
+ * GST part is worked back out of it at the document's rate.
+ */
+async function docInvoice(db: ReturnType<typeof createSupabaseService>, doc: PayDoc, stage: "advance" | "balance", amount: number, paymentId: string) {
+  const rate = Number(doc.tax_rate) || 0;
+  const tax = Math.round((amount * rate) / (1 + rate));
+  const what = `${stage === "advance" ? "Advance" : "Balance"} · ${doc.kind === "quote" ? "Quotation" : "Invoice"} ${doc.number}`;
+  const label = doc.project ? `${what} · ${doc.project}` : what;
+  const email = doc.client?.email?.trim().toLowerCase() || null;
+  const userId = email ? (await db.from("profiles").select("id").ilike("email", email).maybeSingle<{ id: string }>()).data?.id : undefined;
+  const lines: [string, string][] = [[label, `₹${((amount - tax) / 100).toLocaleString("en-IN")}`]];
+  if (tax) lines.push([`GST ${Math.round(rate * 100)}%`, `₹${(tax / 100).toLocaleString("en-IN")}`]);
+  const { data: inv, error } = await db
+    .from("invoices")
+    .insert({
+      user_id: userId ?? null,
+      email,
+      plan_id: null,
+      provider: "razorpay",
+      provider_ref: paymentId,
+      currency: "INR",
+      subtotal_minor: amount - tax,
+      tax_minor: tax,
+      total_minor: amount,
+      snapshot: {
+        kind: "document",
+        label,
+        lines,
+        stage,
+        document: { id: doc.id, number: doc.number, kind: doc.kind, project: doc.project, client: doc.client },
+      },
+    })
+    .select("id, number")
+    .single<{ id: string; number: number }>();
+  if (error) {
+    if (error.code !== "23505") console.error("[doc-payments] invoice not created", error.message);
+    return;
+  }
+  await audit(db, null, "create", "invoices", inv.id, { document: doc.number, stage, amount });
+  if (email)
+    await sendInvoiceEmail({
+      to: email,
+      number: inv.number,
+      planName: label,
+      lines: [...lines, ["Paid via", "Razorpay"]],
+      total: `₹${(amount / 100).toLocaleString("en-IN")}`,
+      url: userId ? `${SITE}/portal/invoices/${inv.id}` : `${SITE}/d/${doc.token}`,
+    }).catch((e) => console.error("[doc-payments] invoice email failed", e));
 }
