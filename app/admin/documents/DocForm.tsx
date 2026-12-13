@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
-import { TIMELINES, itemsFor, money, totals, type Doc, type DocItem, type Timeline } from "@/lib/docs";
+import { TIMELINES, itemsFor, money, paySchedule, totals, type Doc, type DocItem, type Timeline } from "@/lib/docs";
 import { saveDocument } from "./actions";
 
 type Service = { id: string; name: string; desc: string; prices: Record<string, number> };
@@ -17,12 +17,14 @@ function Input({ label, ...p }: { label: string } & React.InputHTMLAttributes<HT
 }
 
 /** Create / edit a quotation or invoice. Lines start from the price list and stay editable. */
-export default function DocForm({ doc, services }: { doc: Doc & { id?: string }; services: Service[] }) {
+export default function DocForm({ doc, services }: { doc: Doc & { id?: string; advance_amount?: number | null }; services: Service[] }) {
   const [items, setItems] = useState<DocItem[]>(doc.items);
   const [timeline, setTimeline] = useState<Timeline>(doc.timeline);
   const [tax, setTax] = useState(doc.tax_rate);
   const [scope, setScope] = useState<"lean" | "standard" | "advanced">("standard");
   const t = totals({ items, timeline, tax_rate: tax });
+  const [advance, setAdvance] = useState(doc.advance_amount ? String(doc.advance_amount) : "");
+  const sched = paySchedule(t.total, Number(advance) || null);
   const set = (i: number, k: keyof DocItem, v: string) => setItems((a) => a.map((x, j) => (j === i ? { ...x, [k]: k === "amount" ? Number(v) || 0 : v } : x)));
   const c = doc.client;
 
@@ -132,6 +134,30 @@ export default function DocForm({ doc, services }: { doc: Doc & { id?: string };
             <dd className="tabular-nums">{money(t.total)}</dd>
           </div>
         </dl>
+      </fieldset>
+
+      <fieldset className="grid gap-3">
+        <legend className="mb-3 text-[17px] font-semibold">Payment schedule</legend>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="grid gap-1.5 text-sm">
+            <span className="text-muted">Advance to start, in rupees incl. GST (empty = 50% of the total)</span>
+            <input
+              name="advance_amount"
+              type="number"
+              min={1}
+              max={t.total || undefined}
+              step={1}
+              value={advance}
+              onChange={(e) => setAdvance(e.target.value)}
+              placeholder={`50% = ${money(Math.round(t.total / 2))}`}
+              className={field}
+            />
+          </label>
+          <p className="self-end pb-2 text-sm text-muted">
+            The client pays <strong className="text-fg">{money(sched.advance)}</strong> now from their link, and{" "}
+            <strong className="text-fg">{money(sched.balance)}</strong> once you open the final payment at completion.
+          </p>
+        </div>
       </fieldset>
 
       <label className="grid gap-1.5 text-sm">

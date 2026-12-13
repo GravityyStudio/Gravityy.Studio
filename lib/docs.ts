@@ -59,3 +59,25 @@ export function itemsFor(services: Service[], ids: string[], scope: "lean" | "st
   const label = scope[0].toUpperCase() + scope.slice(1);
   return services.filter((s) => ids.includes(s.id)).map((s) => ({ service: s.name, scope: label, description: s.desc, amount: s.prices[scope] }));
 }
+
+/** Advance and balance in whole rupees (GST included). The advance is 50% of the total unless the studio set an amount. */
+export function paySchedule(total: number, advanceAmount?: number | null) {
+  const advance = Math.min(total, advanceAmount && advanceAmount > 0 ? advanceAmount : Math.round(total / 2));
+  return { advance, balance: total - advance };
+}
+
+/**
+ * What the client can pay right now, given what they have paid (rupees): the rest of the advance first; then, once the
+ * studio opens it at project completion, the balance. Null when nothing is due yet (or everything is paid).
+ */
+export function dueNow(o: {
+  total: number;
+  advanceAmount?: number | null;
+  paid: number;
+  balanceOpen: boolean;
+}): { stage: "advance" | "balance"; amount: number } | null {
+  const { advance } = paySchedule(o.total, o.advanceAmount);
+  if (o.paid < advance) return { stage: "advance", amount: advance - o.paid };
+  const rest = o.total - o.paid;
+  return rest > 0 && o.balanceOpen ? { stage: "balance", amount: rest } : null;
+}
