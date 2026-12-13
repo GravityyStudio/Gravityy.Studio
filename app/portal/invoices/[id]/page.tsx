@@ -23,7 +23,7 @@ type Invoice = {
   total_minor: number;
   status: string;
   created_at: string;
-  snapshot: { plan: Plan };
+  snapshot: { plan?: Plan; label?: string; lines?: [string, string][] };
 };
 
 export default async function InvoicePage({ params }: { params: Promise<{ id: string }> }) {
@@ -33,10 +33,13 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
   const { data: inv } = await supabase.from("invoices").select("*").eq("id", id).maybeSingle<Invoice>();
   if (!inv) notFound();
   const plan = inv.snapshot.plan;
-  const rows: [string, string][] = [
-    [`${plan.name}${plan.interval === "month" ? " (monthly, first month)" : ""}`, formatMinor(inv.subtotal_minor, inv.currency)],
-    ...(inv.tax_minor ? ([[`GST ${Math.round(plan.gst_rate * 100)}%`, formatMinor(inv.tax_minor, inv.currency)]] as [string, string][]) : []),
-  ];
+  // Plan purchases keep the plan; project advances and balances keep their own lines.
+  const rows: [string, string][] = plan
+    ? [
+        [`${plan.name}${plan.interval === "month" ? " (monthly)" : ""}`, formatMinor(inv.subtotal_minor, inv.currency)],
+        ...(inv.tax_minor ? ([[`GST ${Math.round(plan.gst_rate * 100)}%`, formatMinor(inv.tax_minor, inv.currency)]] as [string, string][]) : []),
+      ]
+    : (inv.snapshot.lines ?? [[inv.snapshot.label ?? "Payment", formatMinor(inv.total_minor, inv.currency)]]);
 
   return (
     <main id="main" className="container-x min-h-[100svh] py-10 print:p-0">
@@ -59,7 +62,9 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
             <div className="text-right">
               <h1 className="text-3xl font-medium tracking-[-0.03em]">Invoice #{inv.number}</h1>
               <p className="mt-1 text-sm text-muted">{new Date(inv.created_at).toLocaleDateString("en-IN", { dateStyle: "long" })}</p>
-              <span className="mt-3 inline-block rounded-full border border-accent/50 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-success">{inv.status}</span>
+              <span className="mt-3 inline-block rounded-full border border-accent/50 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-success">
+                {inv.status}
+              </span>
             </div>
           </header>
           <dl className="grid gap-6 border-b border-line py-8 text-sm sm:grid-cols-2">
