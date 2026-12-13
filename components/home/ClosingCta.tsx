@@ -19,17 +19,12 @@ export default async function ClosingCta() {
       <div className="container-x">
         <div className="relative">
           <div data-grow-blur aria-hidden="true">
-            <p className="flex items-center justify-between gap-[0.15em] whitespace-nowrap text-[clamp(28px,9vw,200px)] font-semibold leading-[0.95] tracking-[-0.035em]">
+            <p className="flex items-center justify-center gap-[0.18em] whitespace-nowrap font-display text-[clamp(30px,10vw,200px)] font-semibold leading-[0.95] tracking-[-0.035em]">
               <span>Gravityy</span>
               <span className="logo-spin inline-grid h-[0.8em] w-[0.8em] shrink-0 place-items-center">
                 <LogoIcon className="h-full w-auto" />
               </span>
               <span>Studio</span>
-            </p>
-            <p className="mt-4 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted max-sm:flex-col max-sm:items-start max-sm:gap-1 max-sm:text-[10px]">
-              <span>Design · Engineering · Automation</span>
-              <span className="h-px flex-1 bg-line max-sm:hidden" />
-              <span>Websites, apps and growth systems</span>
             </p>
           </div>
 
