@@ -24,7 +24,7 @@ export default async function ContactPage() {
           <div className="flex flex-col gap-2 lg:col-span-4 lg:col-start-9">
             <p className="text-[14px] text-muted">Existing clients</p>
             <Link href={site.clientLoginHref} className="arrow-link inline-flex min-h-[44px] items-center text-[24px] font-semibold tracking-[-0.02em]">
-              Client login{" "}
+              Sign in{" "}
               <span aria-hidden="true" className="arrow ml-1">
                 ↗
               </span>

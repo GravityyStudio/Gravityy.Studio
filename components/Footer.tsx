@@ -97,7 +97,7 @@ export default async function Footer() {
                 Cookie settings
               </a>
               <Link href={site.clientLoginHref} className="inline-flex min-h-[44px] items-center hover:text-fg">
-                Client login
+                Sign in
               </Link>
             </p>
             <p>© 2026 Gravityy Studio. Based in India. Working with clients worldwide.</p>
