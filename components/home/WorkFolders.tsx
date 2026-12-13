@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "@/components/ui/SmartLink";
+import ArrowSwap from "@/components/ui/ArrowSwap";
 import { getContent } from "@/lib/content";
 import { fullFor, posterIfAny, type Case } from "@/lib/casePosters";
 
@@ -80,21 +81,28 @@ export default async function WorkFolders({ id = "work", eyebrow = "Work", title
                       </ul>
                     )}
                   </div>
-                  <div className="mt-6 flex items-end justify-between gap-4">
+                  <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
                     <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-muted">{c.sector}</p>
-                    <a
-                      href={live ? c.url : `/work/${c.slug}`}
-                      {...(live ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[rgb(var(--ink))] text-white transition-colors after:absolute after:inset-0 after:rounded-[inherit] hover:bg-[rgb(var(--accent))] hover:text-[rgb(var(--ink))]"
-                    >
-                      <span aria-hidden="true">
-                        <ArrowUpRight size="1em" strokeWidth={1.75} className="inline align-[-0.125em]" />
-                      </span>
-                      <span className="sr-only">
-                        {name}
-                        {live ? ", live site (opens in a new tab)" : ", case study"}
-                      </span>
-                    </a>
+                    <div className="flex shrink-0 items-center gap-2">
+                      <Link
+                        href={`/work/${c.slug}`}
+                        className="group/arrow inline-flex min-h-[48px] items-center gap-2 rounded-pill border border-[rgb(var(--ink)/0.15)] bg-white/60 px-5 text-[14px] font-medium transition-colors duration-300 hover:border-[rgb(var(--ink))] hover:bg-[rgb(var(--ink))] hover:text-white"
+                      >
+                        Case study <ArrowSwap icon={ArrowRight} />
+                        <span className="sr-only">: {name}</span>
+                      </Link>
+                      {live && (
+                        <a
+                          href={c.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/arrow grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[rgb(var(--ink))] text-[18px] text-white transition-colors duration-300 hover:bg-[rgb(var(--brand-green))] hover:text-[rgb(var(--ink))]"
+                        >
+                          <ArrowSwap />
+                          <span className="sr-only">{name}, live site (opens in a new tab)</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               </li>
