@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Link from "@/components/ui/SmartLink";
 import { LogoIcon } from "@/components/ui/Logo";
 import { socialIcon } from "@/components/ui/BrandIcons";
@@ -48,7 +49,7 @@ export default async function FounderIntro() {
             <Link href="/team" className="arrow-link inline-flex min-h-[44px] items-center px-2 text-[15px] font-medium">
               More about us{" "}
               <span aria-hidden="true" className="arrow ml-1">
-                →
+                <ArrowRight size="1em" strokeWidth={1.75} className="inline align-[-0.125em]" />
               </span>
             </Link>
           </div>

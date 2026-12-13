@@ -1,4 +1,5 @@
 "use client";
+import { ArrowRight } from "lucide-react";
 import Link from "@/components/ui/SmartLink";
 import { useContent } from "../ContentProvider";
 
@@ -66,7 +67,7 @@ export default function HomeServices({
                   aria-hidden="true"
                   className="grid h-12 w-12 place-items-center rounded-full border border-line transition-colors group-hover:border-transparent group-hover:bg-[rgb(var(--ink))] group-hover:text-white max-sm:absolute max-sm:right-0 max-sm:top-6 sm:col-start-3 sm:row-start-1 lg:col-start-4"
                 >
-                  →
+                  <ArrowRight size="1em" strokeWidth={1.75} className="inline align-[-0.125em]" />
                 </span>
               )}
             </li>
@@ -77,7 +78,7 @@ export default function HomeServices({
             <Link href={more.href} className="arrow-link inline-flex min-h-[44px] items-center text-[15px] font-medium">
               {more.label}{" "}
               <span aria-hidden="true" className="arrow ml-1">
-                →
+                <ArrowRight size="1em" strokeWidth={1.75} className="inline align-[-0.125em]" />
               </span>
             </Link>
           </p>

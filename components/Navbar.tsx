@@ -68,6 +68,23 @@ export default function Navbar() {
   const { resolved } = useThemeMode();
   const panel = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+
+  // Sign in / Join us toggle: a pill slides under whichever side is pointed at, focused or pressed (Join us at rest)
+  const tog = useRef<HTMLDivElement>(null);
+  const [hot, setHot] = useState(1);
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
+  useEffect(() => {
+    const el = tog.current;
+    if (!el) return;
+    const place = () => {
+      const a = el.querySelectorAll("a")[hot];
+      setPill(a && a.offsetWidth ? { left: a.offsetLeft, width: a.offsetWidth } : null);
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [hot, viewer.signedIn]);
   const close = () => setOpen(false);
 
   useEffect(() => setOpen(false), [path]);
@@ -124,13 +141,24 @@ export default function Navbar() {
           </ul>
           <div className="flex items-center gap-2 lg:justify-self-end">
             <ThemeSwitch className={`hidden lg:inline-flex ${ink}`} />
-            {/* Sign in / Join us as one two-way toggle: the filled half follows the pointer */}
+            {/* Sign in / Join us as one two-way toggle (from xl, where both show); below xl Join us is a plain button */}
             <div
-              className={`group/tog flex items-center xl:rounded-pill xl:border xl:p-1 ${overDark ? "xl:border-white/25" : "xl:border-[rgb(var(--ink)/0.15)]"}`}
+              ref={tog}
+              onMouseLeave={() => setHot(1)}
+              className={`relative flex items-center xl:rounded-pill xl:border xl:p-1 ${overDark ? "xl:border-white/25" : "xl:border-[rgb(var(--ink)/0.15)]"}`}
             >
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-y-1 hidden rounded-pill transition-[left,width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none xl:block ${overDark ? "bg-white" : "bg-[rgb(var(--ink))]"}`}
+                style={pill ? { left: pill.left, width: pill.width } : { opacity: 0 }}
+              />
               <Link
                 href={viewer.signedIn ? viewer.href : site.clientLoginHref}
-                className={`hidden min-h-[40px] items-center whitespace-nowrap rounded-pill px-4 text-[15px] transition-colors duration-200 xl:inline-flex ${ink} ${overDark ? "hover:bg-white hover:text-[rgb(var(--ink))]" : "hover:bg-[rgb(var(--ink))] hover:text-white"}`}
+                onMouseEnter={() => setHot(0)}
+                onFocus={() => setHot(0)}
+                onPointerDown={() => setHot(0)}
+                onBlur={() => setHot(1)}
+                className={`relative hidden min-h-[40px] items-center whitespace-nowrap rounded-pill px-4 text-[15px] transition-colors duration-500 xl:inline-flex ${hot === 0 ? (overDark ? "text-[rgb(var(--ink))]" : "text-white") : ink}`}
               >
                 {viewer.signedIn ? (
                   <LayoutDashboard size={16} aria-hidden="true" className="mr-1.5" />
@@ -142,7 +170,9 @@ export default function Navbar() {
               </Link>
               <Link
                 href={CTA.href}
-                className={`inline-flex min-h-[44px] items-center whitespace-nowrap rounded-pill px-5 text-[15px] font-medium transition-colors duration-200 hover:bg-[rgb(var(--accent))] hover:text-[rgb(var(--ink))] max-sm:px-4 max-sm:text-[14px] xl:min-h-[40px] ${ctaCls} ${overDark ? "xl:group-has-[a:first-child:hover]/tog:bg-transparent xl:group-has-[a:first-child:hover]/tog:text-white" : "xl:group-has-[a:first-child:hover]/tog:bg-transparent xl:group-has-[a:first-child:hover]/tog:text-[rgb(var(--ink))]"} ${condensed ? "max-lg:bg-[rgb(var(--nav-ink))] max-lg:text-[rgb(var(--nav-pill))]" : ""}`}
+                onMouseEnter={() => setHot(1)}
+                onFocus={() => setHot(1)}
+                className={`relative inline-flex min-h-[44px] items-center whitespace-nowrap rounded-pill px-5 text-[15px] font-medium transition-colors duration-500 max-xl:hover:bg-[rgb(var(--accent))] max-xl:hover:text-[rgb(var(--ink))] max-sm:px-4 max-sm:text-[14px] xl:min-h-[40px] xl:bg-transparent ${ctaCls} ${hot === 1 ? (overDark ? "xl:text-[rgb(var(--ink))]" : "xl:text-white") : overDark ? "xl:text-white" : "xl:text-[rgb(var(--ink))]"} ${condensed ? "max-lg:bg-[rgb(var(--nav-ink))] max-lg:text-[rgb(var(--nav-pill))]" : ""}`}
               >
                 {CTA.label}
               </Link>

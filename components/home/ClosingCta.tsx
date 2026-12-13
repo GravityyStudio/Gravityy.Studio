@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "@/components/ui/SmartLink";
 import { LogoIcon } from "@/components/ui/Logo";
@@ -47,13 +48,13 @@ export default async function ClosingCta() {
               >
                 Start a project
                 <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-[rgb(var(--ink))] text-[rgb(var(--brand-green))]">
-                  →
+                  <ArrowRight size="1em" strokeWidth={1.75} className="inline align-[-0.125em]" />
                 </span>
               </Link>
               <Link href="/contact#audit" className="arrow-link inline-flex min-h-[48px] items-center px-3 text-[15px] font-medium">
                 Get a free audit{" "}
                 <span aria-hidden="true" className="arrow ml-1">
-                  →
+                  <ArrowRight size="1em" strokeWidth={1.75} className="inline align-[-0.125em]" />
                 </span>
               </Link>
             </div>

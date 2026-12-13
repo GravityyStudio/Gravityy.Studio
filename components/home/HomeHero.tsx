@@ -8,7 +8,7 @@ import { getContent } from "@/lib/content";
  * do on the right, three promises (fixed price, timeline, aftercare), the intro, and a "Let's talk" card.
  */
 export default async function HomeHero() {
-  const facts = ["Fixed-price quotes", "Live in 6–8 weeks", "30 days of post-launch care"];
+  const facts = ["Get a custom quote", "Live in 6–8 weeks", "30 days of post-launch care"];
   return (
     <section id="top" aria-labelledby="hero-h" className="overflow-hidden pt-2">
       <div data-theme="dark" className="relative mx-2 overflow-hidden rounded-[var(--r-lg)] bg-black sm:mx-3">
@@ -25,11 +25,14 @@ export default async function HomeHero() {
               id="hero-h"
               className="text-[clamp(56px,calc(25vw-16px),240px)] font-semibold leading-[1.04] tracking-[-0.035em] lg:col-span-8 lg:text-[min(13.4vw,240px)]"
             >
-              <span className="hero-line">
-                <span>Gravityy</span>
-              </span>
-              <span className="hero-line -mt-[0.12em] text-[0.24em] font-medium leading-[1.1] tracking-[0.02em]">
-                <span>Studio</span>
+              {/* "Studio" at ~0.76 of "Gravityy", its right edge under the end of "Gravityy" */}
+              <span className="inline-flex flex-col items-end">
+                <span className="hero-line">
+                  <span>Gravityy</span>
+                </span>
+                <span className="hero-line -mt-[0.06em] text-[0.76em] leading-[1.04]">
+                  <span>Studio</span>
+                </span>
               </span>
               <span className="sr-only">: websites and apps that convert</span>
             </h1>

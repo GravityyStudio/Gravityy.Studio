@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "@/components/ui/SmartLink";
 import { getContent } from "@/lib/content";
 import FooterNewsletter from "./FooterNewsletter";
@@ -58,7 +59,7 @@ export default async function Footer() {
               <>
                 {l.label}
                 <span aria-hidden="true" className="arrow ml-1 text-[0.5em] text-muted">
-                  ↗
+                  <ArrowUpRight size="1em" strokeWidth={1.75} className="inline align-[-0.125em]" />
                 </span>
                 {l.external && !l.href.startsWith("mailto:") && <span className="sr-only"> (opens in a new tab)</span>}
               </>

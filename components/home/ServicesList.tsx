@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Link from "@/components/ui/SmartLink";
 import { getContent } from "@/lib/content";
 
@@ -25,7 +26,7 @@ export default async function ServicesList() {
             <Link href="/services" className="arrow-link inline-flex min-h-[44px] items-center text-[15px] font-medium">
               Explore services{" "}
               <span aria-hidden="true" className="arrow ml-1">
-                →
+                <ArrowRight size="1em" strokeWidth={1.75} className="inline align-[-0.125em]" />
               </span>
             </Link>
           </div>
@@ -56,7 +57,9 @@ export default async function ServicesList() {
                 href="/services"
                 className="grid h-12 w-12 place-items-center self-start rounded-full border border-line transition-colors after:absolute after:inset-0 group-hover:border-transparent group-hover:bg-[rgb(var(--ink))] group-hover:text-white max-sm:absolute max-sm:right-0 max-sm:top-6 sm:row-start-1 sm:col-start-3 lg:col-start-4 lg:self-center"
               >
-                <span aria-hidden="true">→</span>
+                <span aria-hidden="true">
+                  <ArrowRight size="1em" strokeWidth={1.75} className="inline align-[-0.125em]" />
+                </span>
                 <span className="sr-only">{s.name}</span>
               </Link>
             </li>

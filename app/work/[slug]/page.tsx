@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, ArrowRight } from "lucide-react";
 import Link from "@/components/ui/SmartLink";
 import PageHero from "@/components/PageHero";
 import ClosingCta from "@/components/home/ClosingCta";
@@ -181,7 +181,7 @@ export default async function CaseStudy({ params }: { params: Params }) {
               aria-hidden="true"
               className="grid h-12 w-12 shrink-0 place-items-center rounded-pill hairline transition-transform duration-500 group-hover:-rotate-45"
             >
-              →
+              <ArrowRight size="1em" strokeWidth={1.75} className="inline align-[-0.125em]" />
             </span>
           </Link>
         </section>
