@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
 import Link from "@/components/ui/SmartLink";
@@ -26,7 +27,7 @@ export default async function ContactPage() {
             <Link href={site.clientLoginHref} className="arrow-link inline-flex min-h-[44px] items-center text-[24px] font-semibold tracking-[-0.02em]">
               Sign in{" "}
               <span aria-hidden="true" className="arrow ml-1">
-                ↗
+                <ArrowUpRight size="1em" strokeWidth={1.75} className="inline align-[-0.125em]" />
               </span>
             </Link>
           </div>

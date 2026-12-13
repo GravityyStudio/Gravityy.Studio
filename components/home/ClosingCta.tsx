@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "@/components/ui/SmartLink";
 import { LogoIcon } from "@/components/ui/Logo";
@@ -19,17 +20,12 @@ export default async function ClosingCta() {
       <div className="container-x">
         <div className="relative">
           <div data-grow-blur aria-hidden="true">
-            <p className="flex items-center justify-between gap-[0.15em] whitespace-nowrap text-[clamp(28px,9vw,200px)] font-semibold leading-[0.95] tracking-[-0.035em]">
+            <p className="flex items-center justify-center gap-[0.18em] whitespace-nowrap font-display text-[clamp(30px,10vw,200px)] font-semibold leading-[0.95] tracking-[-0.035em]">
               <span>Gravityy</span>
               <span className="logo-spin inline-grid h-[0.8em] w-[0.8em] shrink-0 place-items-center">
                 <LogoIcon className="h-full w-auto" />
               </span>
               <span>Studio</span>
-            </p>
-            <p className="mt-4 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted max-sm:flex-col max-sm:items-start max-sm:gap-1 max-sm:text-[10px]">
-              <span>Design · Engineering · Automation</span>
-              <span className="h-px flex-1 bg-line max-sm:hidden" />
-              <span>Websites, apps and growth systems</span>
             </p>
           </div>
 
@@ -52,13 +48,13 @@ export default async function ClosingCta() {
               >
                 Start a project
                 <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-[rgb(var(--ink))] text-[rgb(var(--brand-green))]">
-                  →
+                  <ArrowRight size="1em" strokeWidth={1.75} className="inline align-[-0.125em]" />
                 </span>
               </Link>
               <Link href="/contact#audit" className="arrow-link inline-flex min-h-[48px] items-center px-3 text-[15px] font-medium">
                 Get a free audit{" "}
                 <span aria-hidden="true" className="arrow ml-1">
-                  →
+                  <ArrowRight size="1em" strokeWidth={1.75} className="inline align-[-0.125em]" />
                 </span>
               </Link>
             </div>

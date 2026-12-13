@@ -8,7 +8,7 @@ import { getContent } from "@/lib/content";
  * do on the right, three promises (fixed price, timeline, aftercare), the intro, and a "Let's talk" card.
  */
 export default async function HomeHero() {
-  const facts = ["Fixed-price quotes", "Live in 6–8 weeks", "30 days of post-launch care"];
+  const facts = ["Get a custom quote", "Live in 6–8 weeks", "30 days of post-launch care"];
   return (
     <section id="top" aria-labelledby="hero-h" className="overflow-hidden pt-2">
       <div data-theme="dark" className="relative mx-2 overflow-hidden rounded-[var(--r-lg)] bg-black sm:mx-3">
@@ -21,11 +21,20 @@ export default async function HomeHero() {
 
         <div className="relative flex flex-col gap-10 px-5 pb-6 pt-[104px] sm:px-8 lg:px-12 lg:pb-8 lg:pt-[120px]">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <h1 id="hero-h" className="text-[clamp(56px,calc(25vw-16px),240px)] font-semibold leading-[1.04] tracking-[-0.035em] lg:col-span-8 lg:text-[min(13.4vw,240px)]">
-              <span className="hero-line">
-                <span>Gravityy</span>
+            <h1
+              id="hero-h"
+              className="text-[clamp(56px,calc(25vw-16px),240px)] font-semibold leading-[1.04] tracking-[-0.035em] lg:col-span-8 lg:text-[min(13.4vw,240px)]"
+            >
+              {/* "Studio" at ~0.76 of "Gravityy", its right edge under the end of "Gravityy" */}
+              <span className="inline-flex flex-col items-end">
+                <span className="hero-line">
+                  <span>Gravityy</span>
+                </span>
+                <span className="hero-line -mt-[0.06em] text-[0.76em] leading-[1.04]">
+                  <span>Studio</span>
+                </span>
               </span>
-              <span className="sr-only"> Studio: websites and apps that convert</span>
+              <span className="sr-only">: websites and apps that convert</span>
             </h1>
             <p className="max-w-[24ch] text-[clamp(20px,1.9vw,26px)] font-medium leading-[1.2] tracking-[-0.02em] lg:col-span-4 lg:pb-[2%]">
               We design, engineer and automate websites, apps and growth systems for ambitious brands.

@@ -1,3 +1,4 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "@/components/ui/SmartLink";
 import { getContent } from "@/lib/content";
@@ -26,7 +27,7 @@ export default async function WorkFolders({ id = "work", eyebrow = "Work", title
           <Link href="/work" className="arrow-link inline-flex min-h-[44px] items-center text-[15px] font-medium">
             All work{" "}
             <span aria-hidden="true" className="arrow ml-1">
-              ↗
+              <ArrowUpRight size="1em" strokeWidth={1.75} className="inline align-[-0.125em]" />
             </span>
           </Link>
         </div>
@@ -86,7 +87,9 @@ export default async function WorkFolders({ id = "work", eyebrow = "Work", title
                       {...(live ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[rgb(var(--ink))] text-white transition-colors after:absolute after:inset-0 after:rounded-[inherit] hover:bg-[rgb(var(--accent))] hover:text-[rgb(var(--ink))]"
                     >
-                      <span aria-hidden="true">↗</span>
+                      <span aria-hidden="true">
+                        <ArrowUpRight size="1em" strokeWidth={1.75} className="inline align-[-0.125em]" />
+                      </span>
                       <span className="sr-only">
                         {name}
                         {live ? ", live site (opens in a new tab)" : ", case study"}
@@ -118,7 +121,7 @@ export default async function WorkFolders({ id = "work", eyebrow = "Work", title
                 >
                   Start a project
                   <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-[rgb(var(--ink))] text-[rgb(var(--brand-green))]">
-                    →
+                    <ArrowRight size="1em" strokeWidth={1.75} className="inline align-[-0.125em]" />
                   </span>
                 </Link>
               </div>

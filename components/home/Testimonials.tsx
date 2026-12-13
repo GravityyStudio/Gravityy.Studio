@@ -70,7 +70,7 @@ export default function Testimonials({ more = true }: { title?: string; more?: b
               >
                 All testimonials{" "}
                 <span aria-hidden="true" className="arrow ml-1">
-                  →
+                  <ArrowRight size="1em" strokeWidth={1.75} className="inline align-[-0.125em]" />
                 </span>
               </Link>
             )}

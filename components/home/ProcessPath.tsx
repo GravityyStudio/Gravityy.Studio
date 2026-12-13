@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { BarChart3, ClipboardList, Code2, Lightbulb, PenTool, Rocket, TrendingUp, Workflow, type LucideIcon } from "lucide-react";
+import { BarChart3, ClipboardList, Code2, Lightbulb, PenTool, Rocket, TrendingUp, Workflow, type LucideIcon, ArrowRight } from "lucide-react";
 import Link from "@/components/ui/SmartLink";
 import { ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { prefersReduced } from "@/lib/motion";
@@ -30,7 +30,7 @@ export default function ProcessPath({ link = true }: { link?: boolean }) {
     () => {
       const el = root.current!;
       const box = el.querySelector<HTMLElement>("[data-path-box]")!;
-      const svg = el.querySelector<SVGSVGElement>("svg")!;
+      const svg = box.querySelector<SVGSVGElement>(":scope > svg")!;
       const path = svg.querySelector<SVGPathElement>("path")!;
       const head = svg.querySelector<SVGCircleElement>("circle")!;
       const steps = Array.from(el.querySelectorAll<HTMLElement>("[data-step]"));
@@ -105,7 +105,7 @@ export default function ProcessPath({ link = true }: { link?: boolean }) {
           <Link href="/process" className="arrow-link mt-5 inline-flex min-h-[44px] items-center text-[15px] font-medium text-[rgb(var(--accent))]">
             See how we work{" "}
             <span aria-hidden="true" className="arrow ml-1">
-              →
+              <ArrowRight size="1em" strokeWidth={1.75} className="inline align-[-0.125em]" />
             </span>
           </Link>
         )}
