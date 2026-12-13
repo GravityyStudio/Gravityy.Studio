@@ -31,6 +31,7 @@ const schema = z.object({
   notes: text(2000),
   issued_on: date,
   due_on: date.optional().or(z.literal("")),
+  advance_amount: z.coerce.number().int().min(1).max(100_000_000).optional().or(z.literal("")),
   items: z.string().transform((s, ctx) => {
     const r = z
       .array(item)
@@ -61,6 +62,7 @@ export async function saveDocument(form: FormData) {
     notes: d.notes || null,
     issued_on: d.issued_on,
     due_on: d.due_on || null,
+    advance_amount: d.advance_amount || null,
   };
   const res = d.id
     ? await supabase.from("documents").update(row).eq("id", d.id).select("id").single()
@@ -138,4 +140,18 @@ export async function setDocumentStatus(form: FormData) {
   await audit(supabase, user, "status", "documents", id, { status });
   revalidatePath("/admin/documents");
   redirect(`/admin/documents/${id}?done=updated`);
+}
+
+/** Opens (or closes) the balance payment on the client's link: done when the project is complete. Sends nothing. */
+export async function setBalanceOpen(form: FormData) {
+  const { supabase, user } = await requireAdmin();
+  const { id, open } = z.object({ id: z.string().uuid(), open: z.enum(["1", "0"]) }).parse(Object.fromEntries(form));
+  const { error } = await supabase
+    .from("documents")
+    .update({ balance_open: open === "1" })
+    .eq("id", id);
+  if (error) back(`/admin/documents/${id}`, error.message);
+  await audit(supabase, user, open === "1" ? "balance_open" : "balance_close", "documents", id);
+  revalidatePath("/admin/documents");
+  redirect(`/admin/documents/${id}?done=${open === "1" ? "balance" : "updated"}`);
 }

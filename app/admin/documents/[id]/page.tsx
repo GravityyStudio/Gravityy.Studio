@@ -2,12 +2,17 @@ import { notFound } from "next/navigation";
 import Link from "@/components/ui/SmartLink";
 import DocSheet from "@/components/docs/DocSheet";
 import { requireAdmin } from "@/lib/auth";
-import { STATUSES, fmtDate, type Doc } from "@/lib/docs";
-import { convertToInvoice, sendDocument, setDocumentStatus } from "../actions";
+import { STATUSES, fmtDate, money, paySchedule, totals, type Doc } from "@/lib/docs";
+import { convertToInvoice, sendDocument, setBalanceOpen, setDocumentStatus } from "../actions";
 
 export const metadata = { title: "Document" };
 
-const DONE: Record<string, string> = { saved: "Saved.", sent: "Sent to the client.", updated: "Status updated." };
+const DONE: Record<string, string> = {
+  saved: "Saved.",
+  sent: "Sent to the client.",
+  updated: "Updated.",
+  balance: "Final payment opened: the client can now pay the balance from their link.",
+};
 
 export default async function DocumentView({
   params,
@@ -21,7 +26,26 @@ export default async function DocumentView({
   const { done, error } = await searchParams;
   const { data } = await supabase.from("documents").select("*").eq("id", id).maybeSingle();
   if (!data) notFound();
-  const doc = { ...(data as unknown as Doc & { id: string; token: string; sent_at: string | null; quote_id: string | null }), tax_rate: Number(data.tax_rate) };
+  const doc = {
+    ...(data as unknown as Doc & {
+      id: string;
+      token: string;
+      sent_at: string | null;
+      quote_id: string | null;
+      advance_amount: number | null;
+      balance_open: boolean;
+    }),
+    tax_rate: Number(data.tax_rate),
+  };
+  const { data: pays } = await supabase
+    .from("document_payments")
+    .select("stage, amount_minor, payment_id, paid_at")
+    .eq("document_id", id)
+    .eq("status", "paid")
+    .order("paid_at");
+  const total = totals(doc).total;
+  const sched = paySchedule(total, doc.advance_amount);
+  const paid = Math.round((pays ?? []).reduce((a, p) => a + p.amount_minor, 0) / 100);
   const link = `/d/${doc.token}`;
   const email = doc.client.email;
 
@@ -92,6 +116,43 @@ export default async function DocumentView({
           <button className="btn btn-ghost">Save status</button>
         </form>
       </div>
+      <section aria-labelledby="pay-h" className="rounded-[20px] border border-[rgb(var(--line-strong))] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="pay-h" className="text-lg font-medium">
+            Payments · {money(paid)} of {money(total)} paid
+          </h2>
+          {paid < total && (
+            <form action={setBalanceOpen}>
+              <input type="hidden" name="id" value={doc.id} />
+              <input type="hidden" name="open" value={doc.balance_open ? "0" : "1"} />
+              <button
+                className={doc.balance_open ? "btn btn-ghost" : "btn btn-primary"}
+                title="Lets the client pay the balance from their link. Sends nothing."
+              >
+                {doc.balance_open ? "Close final payment" : "Project complete: open final payment"}
+              </button>
+            </form>
+          )}
+        </div>
+        <p className="mt-2 text-sm text-muted">
+          Advance {money(sched.advance)}
+          {doc.advance_amount ? "" : " (50%)"} · balance {money(sched.balance)}{" "}
+          {paid >= total ? "· fully paid" : doc.balance_open ? "· balance open on the client link" : "· balance opens when you mark the project complete"}.
+          Change the advance under Edit.
+        </p>
+        {!!pays?.length && (
+          <ul className="mt-3 grid gap-1 text-sm">
+            {pays.map((p) => (
+              <li key={p.payment_id} className="flex flex-wrap justify-between gap-2">
+                <span className="capitalize">
+                  {p.stage} · {fmtDate(p.paid_at!.slice(0, 10))} · <span className="font-mono text-muted">{p.payment_id}</span>
+                </span>
+                <span className="tabular-nums">{money(p.amount_minor / 100)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
       <div className="overflow-x-auto rounded-[20px] bg-[#e9e9e4] p-6">
         <div className="w-fit shadow-xl">
           <DocSheet doc={doc} gstin={process.env.STUDIO_GSTIN} />

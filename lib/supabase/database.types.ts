@@ -441,8 +441,46 @@ export type Database = {
           },
         ]
       }
+      document_payments: {
+        Row: {
+          amount_minor: number
+          created_at: string
+          document_id: string
+          id: string
+          order_id: string
+          paid_at: string | null
+          payment_id: string | null
+          stage: string
+          status: string
+        }
+        Insert: {
+          amount_minor: number
+          created_at?: string
+          document_id: string
+          id?: string
+          order_id: string
+          paid_at?: string | null
+          payment_id?: string | null
+          stage: string
+          status?: string
+        }
+        Update: {
+          amount_minor?: number
+          created_at?: string
+          document_id?: string
+          id?: string
+          order_id?: string
+          paid_at?: string | null
+          payment_id?: string | null
+          stage?: string
+          status?: string
+        }
+        Relationships: []
+      }
       documents: {
         Row: {
+          advance_amount: number | null
+          balance_open: boolean
           client: Json
           created_at: string
           created_by: string | null
@@ -464,6 +502,8 @@ export type Database = {
           updated_at: string
         }
                 Insert: {
+          advance_amount?: number | null
+          balance_open?: boolean
           client?: Json
           created_at?: string
           created_by?: string | null
@@ -485,6 +525,8 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          advance_amount?: number | null
+          balance_open?: boolean
           client?: Json
           created_at?: string
           created_by?: string | null

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { verifyRazorpaySignature } from "@/lib/webhook-verify";
 import { recordPayment } from "@/lib/payments";
+import { markDocPaid } from "@/lib/doc-payments";
 
 // Razorpay → signature-verified webhook → invoice + snapshot (Postgres) → invoice email (Resend).
 export async function POST(req: Request) {
@@ -19,6 +20,12 @@ export async function POST(req: Request) {
   const payment = event.payload.payment?.entity;
 
   if (event.event === "payment.captured" && payment) {
+    // A quote / invoice payment (advance or balance): matched by the order we created for it. Idempotent with the
+    // checkout callback, so whichever arrives second changes nothing.
+    if (payment.order_id) {
+      const doc = await markDocPaid(payment.order_id, payment.id, payment.amount);
+      if (doc !== "unknown") return NextResponse.json({ received: true, result: doc });
+    }
     const result = await recordPayment({
       provider: "razorpay",
       // Razorpay sends a unique id per delivery in this header; fall back to the payment id.
