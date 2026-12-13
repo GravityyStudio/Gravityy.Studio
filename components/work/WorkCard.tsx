@@ -9,7 +9,7 @@ const host = (u?: string) => (u ? u.replace(/^https?:\/\/(www\.)?/, "").replace(
 
 /**
  * Case card: the screenshot whole (its own aspect, nothing cropped) in a browser frame, then name, sector, summary and
- * stack, and two actions: the case study and, for a project that is live elsewhere, the live site. On hover the card
+ * stack, and a button to the case study. On hover the card
  * lifts and the screenshot eases in a little. A project without a picture shows a skeleton tile with its name.
  */
 export default function WorkCard({ c, priority = false }: { c: Case; priority?: boolean }) {
@@ -63,20 +63,9 @@ export default function WorkCard({ c, priority = false }: { c: Case; priority?: 
             href={study}
             className="group/arrow inline-flex min-h-[44px] items-center gap-2 rounded-pill bg-[rgb(var(--ink))] px-5 text-[14px] font-medium text-white transition-colors duration-300 hover:bg-[rgb(var(--brand-green))] hover:text-[rgb(var(--ink))]"
           >
-            View case study <ArrowSwap icon={ArrowRight} />
+            Case study <ArrowSwap icon={ArrowRight} />
             <span className="sr-only">: {name}</span>
           </Link>
-          {live && (
-            <a
-              href={live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group/arrow inline-flex min-h-[44px] items-center gap-2 rounded-pill border border-line px-5 text-[14px] font-medium transition-colors duration-300 hover:border-fg"
-            >
-              Live site <ArrowSwap />
-              <span className="sr-only">: {name} (opens in a new tab)</span>
-            </a>
-          )}
         </div>
       </div>
     </article>

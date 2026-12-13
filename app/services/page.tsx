@@ -6,6 +6,7 @@ import ExpandVideo from "@/components/ui/ExpandVideo";
 import HomeServices from "@/components/home/HomeServices";
 import Configurator from "@/components/Configurator";
 import JsonLd from "@/components/JsonLd";
+import ScopeCompare from "@/components/ScopeCompare";
 import { cmsPageMeta, getContent } from "@/lib/content";
 import { breadcrumbLd } from "@/lib/seo";
 
@@ -16,7 +17,7 @@ export default async function ServicesPage() {
   return (
     <main id="main">
       <JsonLd data={breadcrumbLd([["Services", "/services"]])} />
-      <PageHero crumbs={[["Services", "/services"]]} title={pages.services.title} lede={pages.services.lede} />
+      <PageHero crumbs={[["Services", "/services"]]} title="Services" lede={`${pages.services.title} ${pages.services.lede}`} />
       <ExpandVideo label="Circuit board lights (stock footage, Pexels)" sources={[{ src: VIDEOS.services, type: "video/mp4" }]} />
       <HomeServices
         eyebrow="Services"
@@ -26,6 +27,7 @@ export default async function ServicesPage() {
       />
       <WorkFolders id="recent" limit={2} />
       <Configurator />
+      <ScopeCompare services={services} />
       <ClosingCta />
     </main>
   );
